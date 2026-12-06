@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Fresh Nest Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly local cleaning company that shows its price before you ask
+   IDEA the house itself: rooms light up as you add them, the price tag hangs on the door
+   PICTURE a live illustrated house whose bedrooms, bathrooms and extras change with the calculator, price on a tag
+   COLOUR white ground, deep ink #0f2a2e, fresh mint #12b886 as the dominant field, lemon #ffe45c accent, mint mist bands
+   TYPE Fredoka (round, friendly) + Inter
+   LAYOUT laptop: calculator left, live house + price right (sticky); phone: title, house + price strip, calculator */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1b);--ink:light-dark(#0f2a2e,#e9f5f1);--mute:light-dark(#53686b,#9fb5b2);--mint:#12b886;--mintd:#0a8f68;--lemon:#ffe45c;--mist:light-dark(#e8f8f1,#14302a);--line:light-dark(#d7e7e2,#2a4440);--card:light-dark(#ffffff,#132322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.disc{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+.top{background:var(--mint);color:#06281f}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{font:700 26px/1 Fredoka,sans-serif;display:flex;gap:10px;align-items:center;color:#06281f;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:#06281f;text-decoration:none;font-weight:600}
+.hero{padding-block:clamp(12px,2vw,24px) clamp(20px,3vw,32px)}
+h1{font:700 clamp(32px,4.2vw,48px)/1.04 Fredoka,sans-serif;letter-spacing:-.01em;margin:0 0 8px;max-width:22ch}
+.sub{margin:0;max-width:52ch;font-size:17px}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);padding-block:clamp(24px,4vw,44px);align-items:start}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.q{font-weight:700;margin:16px 0 8px;font-size:15px}
+.q:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;min-height:42px;text-align:left}
+.chip small{display:block;color:var(--mute);font-size:12px}
+.chip:hover{border-color:var(--mintd)}
+.chip[aria-pressed=true]{border-color:var(--mint);background:var(--mist);box-shadow:inset 0 0 0 1px var(--mint)}
+.steppers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stp{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;gap:8px}
+.stp b{font-size:15px}
+.stp div{display:flex;align-items:center;gap:8px}
+.stp button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.stp output{font:700 20px Fredoka,sans-serif;min-width:20px;text-align:center}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ex{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ex input{width:20px;height:20px;accent-color:var(--mint)}
+.ex span{flex:1;font-size:14px}
+.ex em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+input[type=text],input[type=tel],input[type=email],input[type=date],select{font:16px Inter,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--mintd);outline-offset:2px}
+.pc{font-size:13px;margin-top:6px}
+.pc.ok{color:var(--mintd)}.pc.no{color:#c2410c}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+.fig{position:relative;height:260px;border-radius:18px;background:var(--mist);overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px}
+.tag .lbl{font-size:13px;opacity:.75}
+.price{font:700 clamp(44px,6vw,60px)/1 Fredoka,sans-serif;margin:4px 0}
+.price small{font-size:18px;font-weight:600;opacity:.8}
+.lines{font-size:14px;display:grid;gap:3px;margin:10px 0 14px;opacity:.92}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines span:last-child{white-space:nowrap}
+.save{background:var(--lemon);color:#3a2f00;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;display:inline-block}
+.btn{font:700 16px Inter,sans-serif;background:var(--lemon);color:#2a2300;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;min-height:48px;width:100%}
+.btn:hover{filter:brightness(.95)}
+.btn.mint{background:var(--mint);color:#04261c}
+.done{background:var(--mist);color:var(--ink);border-radius:14px;padding:14px;margin-top:12px}
+.done h3{margin:0 0 4px;font:700 20px Fredoka,sans-serif}
+.done p{margin:0;font-size:14px}
+.err{color:#c2410c;font-size:13px;margin-top:6px}
+.band{padding-block:clamp(32px,5vw,60px)}
+.mistb{background:var(--mist)}
+h2{font:700 clamp(28px,3.6vw,40px)/1.05 Fredoka,sans-serif;margin:0 0 16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.how div{background:var(--card);border-radius:16px;padding:18px;border:1.5px solid var(--line)}
+.how b{display:block;font:700 19px Fredoka,sans-serif;margin-bottom:4px}
+.how b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#04261c;margin-right:8px;font-size:16px}
+.how p{margin:0;color:var(--mute);font-size:15px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.info h3{margin:0 0 6px;font:700 20px Fredoka,sans-serif}
+.info p{margin:0}
+footer{background:var(--ink);color:var(--bg);padding-block:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+footer b{font-family:Fredoka,sans-serif;font-size:20px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border:0;border-radius:28px;padding:14px 18px;font:600 15px Inter,sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center;z-index:20}
+.fab i{width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(80px,calc(env(safe-area-inset-bottom,0px) + 80px));width:min(370px,calc(100vw - 32px));height:min(520px,calc(100svh - 120px));background:var(--card);border:2px solid var(--ink);border-radius:18px;display:flex;flex-direction:column;z-index:21;overflow:hidden}
+.hint{margin:10px 0 0;color:var(--mute);font-size:14px}
+.hcta{display:flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap;color:#06281f}
+.hbtn{background:#06281f;color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ctas .btn{width:auto;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:#06281f;box-shadow:inset 0 0 0 2px #06281f}
+.inc{margin-top:10px;background:var(--mist);border-radius:12px;padding:10px 12px;font-size:14px}
+.inc b{display:block;margin-bottom:4px}
+.inc ul{margin:0;padding-left:18px;columns:2;column-gap:20px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:12px;opacity:.95}
+.trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px}
+@media(max-width:860px){.hcta span{display:none}}
+@media(max-width:480px){.inc ul{columns:1}}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.more summary{cursor:pointer;font-weight:600;color:var(--mintd);min-height:40px;display:flex;align-items:center}
+.call{margin:12px 0 0;font-size:16px}
+.call button{font:700 16px Inter,sans-serif;background:#06281f;color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;margin-left:4px}
+#form[hidden]{display:none!important}
+.stp button{width:48px;height:48px;font-size:24px}
+.stp output{font-size:26px}
+.mbar{display:none}
+@media(max-width:860px){.side{order:0}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--ink);color:var(--bg);align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}.mbar b{font:700 26px Fredoka,sans-serif}.mbar small{display:block;font-size:12px;opacity:.75}.mbar .btn{width:auto}.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.chat{bottom:calc(150px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100svh - 190px))}body{padding-bottom:76px}}
+.chat[hidden],.done[hidden],.err[hidden]{display:none!important}
+.ch{background:var(--mint);color:#04261c;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.ch b{display:block}.ch small{opacity:.8}
+.ch button{background:none;border:0;color:#04261c;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;white-space:pre-line}
+.m.bot{background:var(--mist);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.m.typing{color:var(--mute)}
+.msgs .btn{width:auto;align-self:flex-start;padding:8px 14px;min-height:40px;font-size:14px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.quick button{font:500 13px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:6px 10px;cursor:pointer}
+.ci{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.ci input{flex:1}
+.ci .btn{width:auto;padding:10px 14px;min-height:44px}
+@media(max-width:860px){.calc,.how,.info{grid-template-columns:1fr}.side{position:static;order:1}.fig{height:220px}}
+@media(max-width:480px){.steppers,.extras,.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="disc">Demo website by <a href="index.html" style="color:inherit">Owlbook</a> · the company, prices and contact details are made up</div>
+<div class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 L31 15 V30 H3 V15Z" fill="#fff" stroke="#06281f" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 13 l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#12b886"/></svg>Fresh Nest Cleaning</a>
+    <nav><a href="#quote">Instant price</a><a href="#how">How it works</a><a href="#area">Areas</a></nav><div class="hcta"><span>0161 555 0199</span><a class="hbtn" href="#quote">Get my price</a></div>
+  </div>
+  <div class="wrap hero" id="top">
+    <h1>See your cleaning price in 10 seconds</h1>
+    <p class="sub">Home, deep and end-of-tenancy cleans across Manchester. Tap your number of rooms and see the exact price. No hidden extras.</p>
+    <div class="ctas"><a class="btn" href="#quote">Calculate my price</a><button type="button" class="btn ghost" id="bk">Book a clean</button></div>
+    <p class="call">Prefer to talk? Call <b>0161 555 0199</b> or <button type="button" id="cb">get a call back</button></p>
+  </div>
+</div>
+
+<main>
+<section class="wrap calc" id="quote">
+  <div class="panel">
+    <div class="q">1. What kind of clean?</div>
+    <div class="chips" id="type"></div>
+    <div class="inc" id="inc"></div>
+    <div class="q">2. How big is your home?</div>
+    <div class="steppers">
+      <div class="stp"><b>Bedrooms</b><div><button type="button" data-s="bed" data-d="-1" aria-label="Fewer bedrooms">−</button><output id="bed">2</output><button type="button" data-s="bed" data-d="1" aria-label="More bedrooms">+</button></div></div>
+      <div class="stp"><b>Bathrooms</b><div><button type="button" data-s="bath" data-d="-1" aria-label="Fewer bathrooms">−</button><output id="bath">1</output><button type="button" data-s="bath" data-d="1" aria-label="More bathrooms">+</button></div></div>
+    </div>
+    <p class="hint">That's it. Your price is on the right.</p>
+    <details class="more"><summary>Add extras or a regular plan (optional)</summary>
+      <div class="q">Extras</div>
+      <div class="extras" id="extras"></div>
+      <div class="q">How often?</div>
+      <div class="chips" id="freq"></div>
+    </details>
+    <div id="form" hidden>
+      <div class="q">3. When and where?</div>
+      <div class="row2">
+        <label>Date<input type="date" id="date"></label>
+        <label>Arrival time<select id="slot"><option>8:00–10:00</option><option selected>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option></select></label>
+        <label>Postcode<input type="text" id="pc" placeholder="M14 5AB" autocomplete="postal-code"></label>
+        <label>Name<input type="text" id="nm" autocomplete="name" placeholder="Your name"></label>
+        <label>Mobile<input type="tel" id="ph" autocomplete="tel" placeholder="07700 900123"></label>
+      </div>
+      <div class="pc" id="pcm"></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="tag" aria-live="polite">
+      <div class="lbl" id="tl">Your price</div>
+      <div class="price" id="price">£0</div>
+      <div id="savewrap"></div>
+      <div class="lines" id="lines"></div>
+      <button class="btn" id="go" type="button">Book this clean</button>
+      <div class="trust"><span>Insured</span><span>DBS-checked cleaners</span><span>Free re-clean within 48 h</span><span>Pay after the clean</span></div>
+      <div class="err" id="er" hidden></div>
+      <div class="done" id="ok" hidden></div>
+    </div>
+  <div class="fig" aria-hidden="true"><svg id="house" viewBox="0 0 420 300" preserveAspectRatio="xMidYMax meet"></svg></div>
+    </aside>
+</section>
+
+<section class="band mistb" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="how">
+    <div><b>Price it</b><p>Pick your rooms and extras above. The price you see is the price you pay.</p></div>
+    <div><b>Book it</b><p>Choose a day and a 2-hour arrival window. We text you the evening before.</p></div>
+    <div><b>Relax</b><p>Two vetted cleaners bring all products and equipment. Not happy? We come back within 48 hours, free.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="area"><div class="wrap info">
+  <div><h3>Areas we cover</h3><p>Manchester, Salford, Stockport and Trafford. Postcodes M, SK and most of WA14–WA15.</p></div>
+  <div><h3>Opening hours</h3><p>Cleans Mon–Sat, 8:00–18:00<br>Office phone Mon–Fri, 9:00–17:00</p></div>
+  <div><h3>Contact</h3><p>0161 555 0199<br>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><b>Fresh Nest Cleaning</b><br>Demo website. Want instant prices on your website too?</div><div>Made by <b>Owlbook</b><br>Website + price calculator + AI assistant</div></div></footer>
+
+<div class="mbar" aria-hidden="true"><div><small>Your price</small><b id="mprice">£0</b></div><button class="btn" type="button" id="mgo" tabindex="-1">Book this clean</button></div>
+<button class="fab" id="fab" type="button"><i></i>Questions? Ask here</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Chat with Fresh Nest">
+  <div class="ch"><div><b>Fresh Nest assistant</b><small>Answers instantly, any time</small></div><button id="x" type="button" aria-label="Close chat">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="ci" id="cf"><input id="cm" type="text" placeholder="Type a question…" autocomplete="off"><button class="btn mint" type="submit">Send</button></form>
+</div>
+
+<script>{
+const TYPES=[
+ {id:'reg',name:'Regular clean',base:40,bed:12,bath:10,note:'Kitchen, bathrooms, dusting, floors',inc:['Kitchen surfaces and sink','Bathrooms and toilets','Dusting all rooms','Vacuum and mop floors','Make beds','Empty bins']},
+ {id:'deep',name:'Deep clean',base:70,bed:22,bath:18,note:'Inside cupboards, skirting, limescale',inc:['Everything in a regular clean','Inside cupboards and drawers','Skirting boards and doors','Limescale removal','Behind and under furniture','Light switches and handles']},
+ {id:'eot',name:'End of tenancy',base:110,bed:35,bath:22,note:'Checklist that letting agents use',inc:['Everything in a deep clean','Oven and hob','Inside fridge and freezer','Inside windows','Walls spot-cleaned','Free re-clean if your agent flags anything']}];
+const EXTRAS=[{id:'oven',name:'Oven clean',p:40},{id:'fridge',name:'Inside fridge',p:20},{id:'win',name:'Inside windows',p:25},{id:'carpet',name:'Carpet steam (per room)',p:30,perBed:true},{id:'iron',name:'Ironing (1 hour)',p:18},{id:'balc',name:'Balcony or patio',p:15}];
+const FREQ=[{id:'once',name:'One-off',d:0},{id:'month',name:'Monthly',d:5},{id:'fort',name:'Every 2 weeks',d:10},{id:'week',name:'Weekly',d:15}];
+const AREAS=['M','SK','WA14','WA15'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={type:'reg',bed:2,bath:1,ex:new Set(),freq:'once'};
+const pad=n=>String(n).padStart(2,'0');
+const t0=new Date();t0.setDate(t0.getDate()+2);if(t0.getDay()===0)t0.setDate(t0.getDate()+1);
+$('date').value=`${t0.getFullYear()}-${pad(t0.getMonth()+1)}-${pad(t0.getDate())}`;
+const tmin=new Date();tmin.setDate(tmin.getDate()+1);$('date').min=`${tmin.getFullYear()}-${pad(tmin.getMonth()+1)}-${pad(tmin.getDate())}`;
+function quote(){const t=TYPES.find(x=>x.id===st.type),f=FREQ.find(x=>x.id===st.freq);const lines=[[`${t.name} base`,t.base],[`${st.bed} bedroom${st.bed===1?'':'s'}`,st.bed*t.bed],[`${st.bath} bathroom${st.bath===1?'':'s'}`,st.bath*t.bath]];
+ for(const e of EXTRAS)if(st.ex.has(e.id))lines.push([e.perBed?`${e.name.replace(' (per room)','')} × ${Math.max(st.bed,1)}`:e.name,e.perBed?e.p*Math.max(st.bed,1):e.p]);
+ const sub=lines.reduce((s,l)=>s+l[1],0);const disc=st.type==='eot'?0:Math.round(sub*f.d/100);const total=sub-disc;const hours=Math.max(2,Math.round(total/26*2)/2);return{t,f,lines,sub,disc,total,hours}}
+function house(q){const beds=st.bed,baths=st.bath,W=420;const rooms=[];for(let i=0;i<beds;i++)rooms.push('bed');for(let i=0;i<baths;i++)rooms.push('bath');rooms.push('kitchen');
+ const cols=Math.min(4,Math.max(2,Math.ceil(rooms.length/2))),rowsN=Math.ceil(rooms.length/cols),hw=60+cols*64,hx=(W-hw)/2,base=270,rh=58,hy=base-rowsN*rh-16;
+ let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mist)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs><rect width="420" height="300" fill="url(#sky)"/><rect y="${base}" width="420" height="30" fill="var(--mint)" opacity=".35"/>`;
+ s+=`<path d="M${hx-14} ${hy+4} L${W/2} ${hy-62} L${hx+hw+14} ${hy+4}Z" fill="var(--ink)"/><rect x="${hx}" y="${hy}" width="${hw}" height="${base-hy}" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>`;
+ rooms.forEach((r,i)=>{const c=i%cols,ro=Math.floor(i/cols),x=hx+30+c*64,y=hy+14+ro*rh;const fill=r==='bed'?'var(--mint)':r==='bath'?'#6ec6ff':'var(--lemon)';
+  s+=`<rect x="${x}" y="${y}" width="52" height="44" rx="6" fill="${fill}" opacity=".9" stroke="var(--ink)" stroke-width="2"/>`;
+  if(r==='bed')s+=`<rect x="${x+8}" y="${y+22}" width="36" height="12" rx="3" fill="#fff"/><rect x="${x+8}" y="${y+16}" width="12" height="8" rx="2" fill="#fff"/>`;
+  if(r==='bath')s+=`<path d="M${x+8} ${y+22} h36 v6 q0 8 -8 8 h-20 q-8 0 -8 -8z" fill="#fff"/><path d="M${x+12} ${y+22} v-10 h6" stroke="#fff" stroke-width="3" fill="none"/>`;
+  if(r==='kitchen')s+=`<rect x="${x+8}" y="${y+12}" width="36" height="24" rx="3" fill="#fff"/><circle cx="${x+18}" cy="${y+20}" r="3.5" fill="var(--ink)"/><circle cx="${x+34}" cy="${y+20}" r="3.5" fill="var(--ink)"/>${st.ex.has('oven')?`<path d="M${x+40} ${y+6} l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="var(--ink)"/>`:''}`;});
+ const sp=[[60,60],[360,80],[80,200],[350,220]];sp.forEach(([x,y],i)=>{if(i<st.ex.size+1)s+=`<path d="M${x} ${y-10} l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="var(--lemon)" stroke="var(--ink)" stroke-width="1.5"/>`});
+ s+=`<g transform="translate(${hx+hw-6} ${hy+8}) rotate(8)"><line x1="0" y1="-14" x2="0" y2="0" stroke="var(--ink)" stroke-width="2"/><rect x="-34" y="0" width="68" height="28" rx="6" fill="var(--lemon)" stroke="var(--ink)" stroke-width="2"/><text x="0" y="19" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#2a2300">£${q.total}</text></g>`;
+ $('house').innerHTML=s}
+function render(){
+ $('type').innerHTML=TYPES.map(t=>`<button type="button" class="chip" data-v="${t.id}" aria-pressed="${st.type===t.id}">${esc(t.name)}<small>${esc(t.note)}</small></button>`).join('');
+ $('extras').innerHTML=EXTRAS.map(e=>`<label class="ex"><input type="checkbox" data-e="${e.id}" ${st.ex.has(e.id)?'checked':''}><span>${esc(e.name)}</span><em>+£${e.p}</em></label>`).join('');
+ $('freq').innerHTML=FREQ.map(f=>`<button type="button" class="chip" data-f="${f.id}" aria-pressed="${st.freq===f.id}" ${st.type==='eot'&&f.id!=='once'?'disabled':''}>${esc(f.name)}${f.d?`<small>save ${f.d}%</small>`:'<small>no plan</small>'}</button>`).join('');
+ {const t=TYPES.find(x=>x.id===st.type);$('inc').innerHTML=`<b>What's included in a ${esc(t.name.toLowerCase())}</b><ul>${t.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;}
+ $('bed').textContent=st.bed;$('bath').textContent=st.bath;
+ const q=quote();$('price').innerHTML=`£${q.total}<small>${q.f.d&&st.type!=='eot'?' per clean':''}</small>`;
+ $('mprice').textContent=`£${q.total}`;$('savewrap').innerHTML=q.disc?`<span class="save">You save £${q.disc} with ${esc(q.f.name.toLowerCase())}</span>`:'';
+ $('lines').innerHTML=q.lines.map(l=>`<div><span>${esc(l[0])}</span><span>£${l[1]}</span></div>`).join('')+(q.disc?`<div><span>Discount</span><span>−£${q.disc}</span></div>`:'')+`<div><span>Time on site</span><span>about ${q.hours} h, 2 cleaners</span></div>`;
+ house(q);}
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c&&!c.disabled){if(c.dataset.v){st.type=c.dataset.v;if(st.type==='eot')st.freq='once'}if(c.dataset.f)st.freq=c.dataset.f;$('ok').hidden=true;render();return}
+ const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s,min=k==='bed'?0:1,max=k==='bed'?6:4;st[k]=Math.min(max,Math.max(min,st[k]+(+s.dataset.d)));$('ok').hidden=true;render()}});
+document.addEventListener('change',e=>{const x=e.target.closest('[data-e]');if(x){x.checked?st.ex.add(x.dataset.e):st.ex.delete(x.dataset.e);render()}});
+function pcCheck(){const v=$('pc').value.toUpperCase().replace(/\s+/g,'');const m=$('pcm');if(!v){m.textContent='';m.className='pc';return null}
+ const area=v.match(/^[A-Z]+\d*/);const ok=!!area&&(AREAS.includes(area[0].replace(/\d+$/,''))&&area[0].replace(/\d+$/,'')!=='WA'||['WA14','WA15'].includes(area[0]));
+ m.textContent=ok?'Great, we clean in your area.':'Sorry, we don\'t cover that postcode yet. Ask in the chat and we\'ll let you know when we do.';m.className='pc '+(ok?'ok':'no');return ok}
+$('pc').addEventListener('input',pcCheck);
+$('go').addEventListener('click',()=>{if($('form').hidden){$('form').hidden=false;$('go').textContent='Confirm booking';$('form').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('pc').focus({preventScroll:true}),400);return}
+ const n=$('nm').value.trim(),p=$('ph').value.trim(),ok=pcCheck(),q=quote();
+ const miss=[];if(ok!==true)miss.push('a postcode we cover');if(n.length<2)miss.push('your name');if(p.replace(/\D/g,'').length<9)miss.push('a mobile number');if(!$('date').value)miss.push('a date');
+ if(miss.length){$('er').hidden=false;$('er').textContent='Please add '+miss.join(', ')+'.';$('ok').hidden=true;return}
+ $('er').hidden=true;const d=new Date($('date').value+'T12:00');const dl=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ $('ok').hidden=false;$('ok').innerHTML=`<h3>Booked, ${esc(n.split(' ')[0])}!</h3><p>${esc(q.t.name)} on ${esc(dl)}, arriving ${esc($('slot').value)}. Price £${q.total}${q.f.d&&st.type!=='eot'?', then '+esc(q.f.name.toLowerCase())+' at the same price':''}. We'll text ${esc(p)} the evening before.</p><p style="margin-top:6px;font-size:13px;opacity:.8">Demo: no real booking was made.</p>`});
+$('mgo').addEventListener('click',()=>$('go').click());
+$('bk').addEventListener('click',()=>{$('quote').scrollIntoView({behavior:'smooth'});if($('form').hidden)$('go').click()});
+$('cb').addEventListener('click',()=>{const c=$('chat');c.hidden=false;if(!opened){opened=true}ask('Talk to someone')});
+render();
+
+/* ---- chatbot ---- */
+const fromPrice=t=>t.base+t.bed+t.bath;
+const RULES=[
+ {n:'Prices',k:['price','cost','how much','£','pound','cheap','expensive','quote','charge'],a:()=>`Prices start from:\n${TYPES.map(t=>`${t.name}: from £${fromPrice(t)} (1 bed, 1 bath)`).join('\n')}\n\nThe calculator on this page shows your exact price as you pick rooms.`,go:true},
+ {n:'Areas',k:['area','where','cover','postcode','manchester','salford','stockport','trafford','location','come to'],a:()=>'We clean across Manchester, Salford, Stockport and Trafford (postcodes M, SK, WA14 and WA15). Type your postcode in the form and it tells you right away.'},
+ {n:'Free dates',k:['when','availab','free','tomorrow','soon','earliest','next','date','weekend','saturday'],a:()=>{const d=new Date();d.setDate(d.getDate()+1);if(d.getDay()===0)d.setDate(d.getDate()+1);return `Our earliest free slot is ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}, arriving 10:00–12:00. We clean Monday to Saturday, 8:00–18:00.`},go:true},
+ {n:'What is included',sp:1,k:['include','included','checklist','what do you clean','what does','what\'s in'],a:()=>TYPES.map(t=>`${t.name}: ${t.inc.join(', ')}.`).join('\n\n')},
+ {n:'Same cleaner',sp:1,k:['same cleaner','same person','same team','who will come','who comes'],a:()=>'On a regular plan you get the same cleaners every visit, so they learn how you like your home.'},
+ {n:'Products',k:['product','supplies','equipment','bring','vacuum','hoover','eco','chemical','green'],a:()=>'We bring everything: vacuum, mops and products. We use eco-friendly products by default. Want us to use yours? Just say so when you book.'},
+ {n:'Pets',sp:1,k:['pet','dog','cat','animal','allerg'],a:()=>'Pets are welcome! Our cleaners love animals. Tell us about allergies or a pet that needs to stay in one room, and we\'ll plan around it.'},
+ {n:'Keys',sp:1,k:['key','not home','not be home','away','access','let in','lockbox','safe'],a:()=>'You don\'t need to be home. Most customers leave a key in a lockbox or with a neighbour. Keys are stored coded, never with your address.'},
+ {n:'End of tenancy',sp:1,k:['tenancy','moving','move out','deposit','landlord','agent','inventory'],a:()=>'Our end-of-tenancy clean follows the checklist letting agents use. If your agent flags anything within 48 hours, we come back and fix it free.'},
+ {n:'Trust and insurance',k:['insur','trust','safe','dbs','check','vetted','damage','broke'],a:()=>'All cleaners are DBS-checked and we carry full public liability insurance. If anything is damaged, we fix or pay for it.'},
+ {n:'Opening hours',k:['open','opening','office hours','your hours','what hours','work hours','sunday','closed'],a:()=>'We clean Monday to Saturday, 8:00–18:00. The office phone is open Monday to Friday, 9:00–17:00. This chat answers any time.'},
+ {n:'Duration',k:['how long','duration','take long','long does','long will','how many hours'],a:()=>`A 2-bedroom regular clean takes about ${Math.max(2,Math.round((40+24+10)/26*2)/2)} hours with 2 cleaners. The calculator shows the time for your home.`},
+ {n:'Paying',k:['pay','card','cash','invoice','bank','transfer','deposit up'],a:()=>'You pay by card after the clean, once you\'re happy. Regular plans are charged automatically after each visit. No deposit needed.'},
+ {n:'Cancel or change',k:['cancel','change','resched','move my','postpone'],a:()=>'Free to change or cancel up to 24 hours before. Reply to the reminder text or call 0161 555 0199.'},
+ {n:'Hello',k:['hello','hi','hey','yo','sup','hiya','heya','good morning','good evening'],a:()=>'Hi! How can I help? I can tell you prices, which areas we cover, the earliest free date, or how a clean works.'},
+ {n:'Thanks',k:['thank','cheers','great','perfect'],a:()=>'You\'re welcome! Enjoy the fresh home.'},
+ {n:'A real person',sp:1,k:['human','person','someone','staff','real person','speak','talk to','manager','owner','call me','phone me','ring me'],a:()=>{waitingPhone=true;return 'Of course! Call us on 0161 555 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.'}},
+ {n:'Help',k:['help','question','problem','support','assist'],a:()=>'Happy to help! What do you need? Pick one below, or just type your question.',opts:['Prices','Areas we cover','Earliest free date','Do you bring products?'],human:true}];
+const QUICK=['Prices','Areas we cover','Earliest free date','Do you bring products?'];
+const words=t=>t.toLowerCase().replace(/[^a-z0-9£ ]/g,' ').split(/\s+/).filter(Boolean);
+function lev(x,y){if(Math.abs(x.length-y.length)>1)return 9;const d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]}
+function hit(k,t,ws){if(k.includes(' ')||k==='£')return t.includes(k.trim());if(k.length<=3)return ws.includes(k);return ws.some(w=>w.startsWith(k))||t.includes(k)}
+function near(k,ws){if(k.includes(' ')||k.length<5)return false;return ws.some(w=>w.length>=5&&lev(w.slice(0,k.length+1),k)<=1)}
+let waitingPhone=false;
+function answer(q){const t=' '+q.toLowerCase()+' ',ws=words(q);let best=null,score=0;
+ for(const r of RULES){let s=r.k.filter(k=>hit(k,t,ws)).length;if(s&&r.sp)s+=0.5;if(s>score){score=s;best=r}}
+ if(best)return best;
+ if(/\d{3}.*\d{3}/.test(q)&&waitingPhone){waitingPhone=false;return{a:()=>'Thanks! I\'ve passed your number to the office. We\'ll call you back today (Mon–Fri, 9:00–17:00).'}}
+ let fz=null,fs=0;for(const r of RULES){const s=r.k.filter(k=>near(k,ws)).length;if(s>fs){fs=s;fz=r}}
+ if(fz)return{a:()=>`I think you're asking about ${fz.n.toLowerCase()}:\n\n${fz.a()}`,go:fz.go,more:true};
+ return{a:()=>'Sorry, I didn\'t quite get that. Is it one of these? If not, I can bring in a real person.',opts:['Prices','Areas we cover','Earliest free date','Do you bring products?'],human:true}}
+function add(text,who){const m=document.createElement('div');m.className='m '+who;m.textContent=text;$('msgs').appendChild(m);$('msgs').scrollTop=$('msgs').scrollHeight;return m}
+function btn(label,fn,primary){const b=document.createElement('button');b.type='button';b.className=primary?'btn mint':'chip';if(!primary)b.style.cssText='align-self:flex-start;min-height:38px;padding:6px 10px';b.textContent=label;b.onclick=fn;return b}
+function ask(q){add(q,'me');const r=answer(q);const t=add('typing…','bot typing');setTimeout(()=>{t.classList.remove('typing');t.textContent=r.a();const box=$('msgs');
+ if(r.go)box.appendChild(btn('Get my exact price',()=>{$('chat').hidden=true;$('quote').scrollIntoView({behavior:'smooth'})},true));
+ if(r.opts){const row=document.createElement('div');row.className='chips';row.style.alignSelf='flex-start';r.opts.forEach(o=>row.appendChild(btn(o,()=>ask(o))));box.appendChild(row)}
+ if(r.human||r.more)box.appendChild(btn('Talk to a person',()=>{add('Talk to a person','me');waitingPhone=true;const m=add('typing…','bot typing');setTimeout(()=>{m.classList.remove('typing');m.textContent='Sure! Call us on 0161 555 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.';box.scrollTop=box.scrollHeight},600)},true));
+ box.scrollTop=box.scrollHeight},650)}
+$('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('cm').value.trim();if(!v)return;$('cm').value='';ask(v)});
+let opened=false;
+$('fab').addEventListener('click',()=>{const c=$('chat');c.hidden=!c.hidden;if(!c.hidden&&!opened){opened=true;add('Hi! I\'m the Fresh Nest assistant. Ask me about prices, areas, free dates, or how a clean works.','bot')}if(!c.hidden)$('cm').focus()});
+$('x').addEventListener('click',()=>{$('chat').hidden=true});
+}</script>
+
+</body>
+</html>
