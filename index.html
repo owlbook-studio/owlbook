@@ -133,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    <h1>Your front desk, open all night.</h1>
    <p>Websites with online booking and an AI assistant that answers your customers while you're busy or closed. Made for barbers, salons, cleaners, groomers and other small businesses.</p>
    <div class="ctas"><a class="btn" href="#contact">Get a free preview</a><a class="btn ghost" href="#demos">See the demos</a></div>
-   <div class="facts"><span><b>24/7</b> answers and bookings</span><span><b>From $149</b>, one-time</span><span><b>About 7 days</b> to go live</span></div>
+   <div class="facts"><span><b>24/7</b> answers and bookings</span><span><b>From $149</b>, one-time</span><span><b>Target: 7 days</b> to go live</span></div>
   </div>
   <div class="scene" aria-hidden="true">
    <svg viewBox="0 0 560 520" preserveAspectRatio="xMidYMax slice">
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band soft" id="prices"><div class="wrap">
  <h2>Simple prices</h2>
  <p class="lead">One-time price for the website. Hosting and care are optional and can be cancelled any month.</p>
- <div class="offer"><div><b>Launch offer: 40% off for the first 5 businesses</b><br>The prices below already include it. Free preview first, pay only if you like it.</div><a class="btn" href="#contact">Claim a spot</a></div>
+ <div class="offer"><div><b>First 3 businesses: free website</b><br>Free in exchange for honest feedback and permission to show it as an example. Everyone else gets 40% off during launch. The prices below already include that. Free preview first, pay only if you like it.</div><a class="btn" href="#contact">Claim a spot</a></div>
  <div class="prices" id="plans"></div>
  <p class="care"><b>Hosting and care: $25 a month.</b> Hosting, security updates, assistant updates and small text or price changes. Optional, cancel any time.</p>
 </div></section>
@@ -275,8 +275,8 @@ $('cf2').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.
 /* chat */
 const RULES=[
  {n:'Prices',k:['price','cost','how much','cheap','expensive','pay','\\$','dollar','euro'],a:()=>`Websites start at $149 one-time (Starter), $349 with booking and the AI assistant (Smart), or $549 fully done for you (Complete). Those include the 40% launch discount. Hosting and care is $25 a month, optional.`,go:'#prices'},
- {n:'Free preview',sp:1,k:['preview','free','try','trial','see first'],a:()=>`Yes! Send your business details and you'll get a free preview of your own site within 3 days. You only pay if you want to go live.`,go:'#contact'},
- {n:'How long',k:['how long','when ready','time','fast','days','week'],a:()=>`The preview is ready within 3 days. Most sites go live about a week after that.`},
+ {n:'Free preview',sp:1,k:['preview','free','try','trial','see first'],a:()=>`Yes! Send your business details and we aim to send you a free preview of your own site within 3 days. You only pay if you want to go live.`,go:'#contact'},
+ {n:'How long',k:['how long','when ready','time','fast','days','week'],a:()=>`We aim to have the preview ready within 3 days, and to go live about a week after that.`},
  {n:'Demos',k:['demo','example','portfolio','see','show'],a:()=>`There are three demos: a barber, a cleaning company and a dog groomer. Open one and try booking, it's the real thing.`,go:'#demos'},
  {n:'Assistant',sp:1,k:['ai','assistant','chatbot','bot','owl','wrong'],a:()=>`I'm an example! Your site gets an assistant like me, trained only on your prices, hours and rules. It answers 24/7, and when it isn't sure it passes the customer to you.`},
  {n:'Booking',sp:1,k:['booking','book','calendar','appointment','fresha','booksy','calendly'],a:()=>`Customers pick a service and a free time right on your site. Already using Fresha, Booksy or Calendly? I can connect that instead.`},
