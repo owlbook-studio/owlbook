@@ -229,6 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="row2"><label>Your name<input id="fn" required autocomplete="name"></label><label>Business name<input id="fb" required></label></div>
   <div class="row2"><label>Email<input id="fe" type="email" required autocomplete="email"></label><label>Type of business<select id="ft"><option>Barber or hair salon</option><option>Beauty or nails</option><option>Cleaning</option><option>Dog grooming or pets</option><option>Trades or repairs</option><option>Other</option></select></label></div>
   <label>Anything I should know?<textarea id="fm" rows="4" placeholder="Website you have now, your city, what customers ask most…"></textarea></label>
+  <input id="fh" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
   <button class="btn" type="submit">Request my free preview</button>
   <div class="note" id="fok" hidden></div>
  </form>
@@ -267,11 +268,18 @@ $('plans').innerHTML=P.map(p=>`<div class="plan${p.pop?' pop':''}"><h3>${p.n}</h
 const Q=[['Do I pay before I see anything?','No. You get a free preview of your own site first. You only pay if you want to go live with it.'],['How long does it take?','The preview is ready within 3 days of getting your details. Most sites go live about a week after that, depending on how many changes you want.'],['What if I already use a booking app?','No problem. If it has a booking link, like Fresha, Booksy or Calendly, I connect it to your new site instead.'],['Can the assistant give wrong answers?','It only answers from the information you give me: your prices, hours and rules. When it isn\'t sure, it offers to pass the customer to you.'],['Which languages?','The website and assistant can be in English and most other languages, including Norwegian and Lithuanian.'],['Do I own the website?','Yes. The web address is yours and stays yours. If you ever leave the care plan, I hand everything over.']];
 $('faqlist').innerHTML=Q.map((q,i)=>`<details${i?'':' open'}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a)$('fm').value=`I'm interested in the ${a.dataset.plan} package. `});
-$('cf2').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim(),b=$('fb').value.trim(),em=$('fe').value.trim();
+$('cf2').addEventListener('submit',async e=>{e.preventDefault();const n=$('fn').value.trim(),b=$('fb').value.trim(),em=$('fe').value.trim();
+ if($('fh')&&$('fh').value)return;
  const body=`Name: ${n}\nBusiness: ${b} (${$('ft').value})\nEmail: ${em}\n\n${$('fm').value}`;
  const link=`mailto:hello@getowlbook.com?subject=${encodeURIComponent('Free preview for '+b)}&body=${encodeURIComponent(body)}`;
- $('fok').hidden=false;$('fok').innerHTML=`Thanks, ${esc(n)}! Your email app should open with your request ready to send. If it doesn't, email <b>hello@getowlbook.com</b> with your business name and I'll reply within 24 hours. <a href="${link}">Open email again</a>`;
- location.href=link});
+ const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+ let ok=false;
+ try{const r=await fetch('https://formsubmit.co/ajax/hello@getowlbook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  body:JSON.stringify({_subject:'Owlbook lead: '+b,_template:'table',_captcha:'false',name:n,business:b,type:$('ft').value,email:em,message:$('fm').value,page:location.href})});
+  const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){}
+ $('fok').hidden=false;
+ if(ok){$('fok').innerHTML=`Thanks, ${esc(n)}! Your request is in. You'll get a reply at <b>${esc(em)}</b> within 24 hours, usually much sooner.`;e.target.reset();btn.textContent='Sent ✓'}
+ else{btn.disabled=false;btn.textContent='Request my free preview';$('fok').innerHTML=`Thanks, ${esc(n)}! Your email app should open with your request ready to send. If it doesn't, email <b>hello@getowlbook.com</b> with your business name and I'll reply within 24 hours. <a href="${link}">Open email again</a>`;location.href=link}});
 /* chat */
 const RULES=[
  {n:'Prices',k:['price','cost','how much','cheap','expensive','pay','\\$','dollar','euro'],a:()=>`Websites start at $149 one-time (Starter), $349 with booking and the AI assistant (Smart), or $549 fully done for you (Complete). Those include the 40% launch discount. Hosting and care is $25 a month, optional.`,go:'#prices'},
