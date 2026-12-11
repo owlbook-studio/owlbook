@@ -274,7 +274,7 @@ $('cf2').addEventListener('submit',async e=>{e.preventDefault();const n=$('fn').
  const link=`mailto:hello@getowlbook.com?subject=${encodeURIComponent('Free preview for '+b)}&body=${encodeURIComponent(body)}`;
  const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
  let ok=false;
- try{const r=await fetch('https://formsubmit.co/ajax/hello@getowlbook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+ try{const r=await fetch('https://formsubmit.co/ajax/2539490d3969b4ec43b087d8d37630e8',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
   body:JSON.stringify({_subject:'Owlbook lead: '+b,_template:'table',_captcha:'false',name:n,business:b,type:$('ft').value,email:em,message:$('fm').value,page:location.href})});
   const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){}
  $('fok').hidden=false;
