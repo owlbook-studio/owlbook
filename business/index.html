@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brightside Electric | Local electricians (demo business site by Owlbook)</title>
+<meta name="description" content="Demo business website built by Owlbook: services, how it works, service areas, FAQ and a quote form. The company, prices and contact details are made up.">
+<link rel="canonical" href="https://getowlbook.com/business/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Brightside Electric: demo business site by Owlbook"><meta property="og:image" content="https://getowlbook.com/img/business-desktop.webp"><meta property="og:type" content="website">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;font-weight:400 800;font-display:swap;src:url(/fonts/bricolage.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
+/* VOICE a local electrician: straight-talking, tidy, reassuring
+   COLOUR night navy #0f1d3a in big fields, bulb yellow #ffd23f accent, paper #f7f5ef, ink #111827
+   TYPE Bricolage Grotesque display + Inter
+   LAYOUT navy hero with lit house, services grid, stats band, steps, areas, FAQ, quote form */
+:root{--navy:#0f1d3a;--navy2:#16294f;--yel:#ffd23f;--yel2:#f5c211;--bg:#f7f5ef;--card:#fff;--ink:#111827;--mute:#566074;--line:#e3e0d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel2);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:Bricolage,Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+.lead{color:var(--mute);font-size:19px;max-width:58ch;margin:0 0 36px}
+.disc{background:#000;color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px}
+.logo{display:flex;gap:10px;align-items:center;font:800 22px Bricolage,sans-serif;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:24px}
+.nav nav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+.nav nav a:hover{opacity:1}
+.btn{font:700 16px Inter,sans-serif;background:var(--yel);color:var(--navy);border:0;border-radius:12px;padding:13px 20px;min-height:48px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--yel2)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--navy2);border-radius:30px;padding:6px 14px;font-size:14px;margin-bottom:20px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#4ade80}
+.hero h1{font-size:clamp(40px,5.2vw,68px)}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:20px;opacity:.85;max-width:46ch;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:28px;font-size:15px;opacity:.85}
+.badges span::before{content:"✓ ";color:var(--yel);font-weight:800}
+.house{width:100%;height:auto}
+.band{padding-block:clamp(64px,8vw,112px)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.s .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center;margin-bottom:8px}
+.s .ic svg{width:26px;height:26px}
+.s h3{font-size:22px}
+.s p{margin:0;color:var(--mute);font-size:15.5px;flex:1}
+.s b{font-size:15px}
+.stats{background:var(--yel)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:44px}
+.stats b{display:block;font:800 clamp(34px,4.4vw,52px)/1 Bricolage,sans-serif;letter-spacing:-.03em}
+.stats span{font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--navy);padding-top:18px}
+.steps li::before{content:"0" counter(s);font:800 15px Bricolage,sans-serif;color:var(--mute)}
+.steps h3{font-size:23px;margin:8px 0 6px}
+.steps p{margin:0;color:var(--mute)}
+.dark{background:var(--navy);color:#fff}
+.dark .lead{color:#fff;opacity:.8}
+.areas{display:flex;gap:10px;flex-wrap:wrap}
+.areas span{background:var(--navy2);border-radius:30px;padding:9px 16px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;font-size:18px}
+details p{color:var(--mute);margin:8px 0 0}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:block}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;margin-top:6px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .btn{justify-content:center;background:var(--navy);color:#fff}
+form .btn:hover{background:var(--navy2)}
+.ok{background:#e7f7ec;color:#14532d;border-radius:12px;padding:12px 14px;font-size:15px}
+.tel{font:800 clamp(28px,3.4vw,40px) Bricolage,sans-serif;text-decoration:none;display:block;margin:8px 0 18px}
+.hours{list-style:none;padding:0;margin:0;color:var(--mute)}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;max-width:340px}
+footer{background:#0a142a;color:#cbd5e1;font-size:14.5px;padding-block:32px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.nav nav{display:none}}
+@media(max-width:560px){.svc,.row2{grid-template-columns:1fr}.nav .btn{padding:10px 12px;font-size:14px;min-height:42px}}
+</style>
+</head>
+<body>
+<div class="disc">Demo website by <a href="/">Owlbook</a> · the company, prices and contact details are made up</div>
+<header class="hdr"><div class="wrap nav">
+ <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ffd23f"/><path d="M17 4l-8 13h5l-1 9 8-13h-5z" fill="#0f1d3a"/></svg>Brightside Electric</a>
+ <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
+ <a class="btn" href="#quote">Get a free quote</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <div class="pill"><i></i>Taking bookings this week in Leeds</div>
+  <h1>Electrical work, done <span>right the first time.</span></h1>
+  <p>Rewires, fuse boards, EV chargers and fault finding for homes and small businesses across Leeds. Fixed quotes, tidy work, certified on completion.</p>
+  <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="tel:01135550148">Call 0113 555 0148</a></div>
+  <div class="badges"><span>Fully insured</span><span>Fixed written quotes</span><span>12-month guarantee</span></div>
+ </div>
+ <svg class="house" viewBox="0 0 480 400" aria-hidden="true">
+  <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="380" cy="70" r="26" fill="#fff" opacity=".9"/><circle cx="392" cy="62" r="24" fill="#0f1d3a"/>
+  <g fill="#fff" opacity=".7"><circle cx="60" cy="50" r="2"/><circle cx="150" cy="90" r="1.5"/><circle cx="250" cy="40" r="2"/><circle cx="440" cy="150" r="1.5"/><circle cx="30" cy="150" r="1.5"/></g>
+  <circle cx="240" cy="250" r="190" fill="url(#glow)"/>
+  <rect x="0" y="360" width="480" height="40" fill="#0a142a"/>
+  <path d="M90 360V190l150-100 150 100v170z" fill="#223a6b"/>
+  <path d="M70 200l170-114 170 114" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="300" y="110" width="30" height="50" fill="#223a6b"/>
+  <rect x="130" y="220" width="70" height="60" rx="6" fill="#ffd23f"/><path d="M165 220v60M130 250h70" stroke="#223a6b" stroke-width="5"/>
+  <rect x="280" y="220" width="70" height="60" rx="6" fill="#ffd23f"/><path d="M315 220v60M280 250h70" stroke="#223a6b" stroke-width="5"/>
+  <rect x="210" y="290" width="60" height="70" rx="5" fill="#0f1d3a"/><circle cx="258" cy="328" r="4" fill="#ffd23f"/>
+  <circle cx="240" cy="160" r="22" fill="#ffd23f"/><path d="M243 146l-9 15h6l-2 12 9-15h-6z" fill="#0f1d3a"/>
+  <rect x="398" y="300" width="26" height="60" rx="5" fill="#fff"/><rect x="404" y="308" width="14" height="14" rx="3" fill="#4ade80"/><path d="M424 330q22 0 22 30" fill="none" stroke="#fff" stroke-width="4"/>
+ </svg>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+ <h2>What we do</h2>
+ <p class="lead">From a broken socket to a full rewire. Every job gets a written, fixed quote before we start.</p>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="stats"><div class="wrap">
+ <div><b>15+</b><span>years on the tools</span></div><div><b>24h</b><span>quote turnaround</span></div><div><b>12 mo</b><span>guarantee on all work</span></div><div><b>£0</b><span>call-out fee for quotes</span></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>How it works</h2>
+ <p class="lead">Three steps, no surprises on the invoice.</p>
+ <ol class="steps">
+  <li><h3>Tell us the job</h3><p>Use the form or call. A couple of photos help us quote faster.</p></li>
+  <li><h3>Get a fixed quote</h3><p>Within 24 hours, in writing. The price you see is the price you pay.</p></li>
+  <li><h3>We do the work</h3><p>On the agreed day, tidy and certified. You get the paperwork by email.</p></li>
+ </ol>
+</div></section>
+
+<section class="band dark" id="areas"><div class="wrap">
+ <h2>Where we work</h2>
+ <p class="lead">Based in Headingley and covering Leeds and the towns around it.</p>
+ <div class="areas"><span>Leeds city centre</span><span>Headingley</span><span>Horsforth</span><span>Roundhay</span><span>Pudsey</span><span>Morley</span><span>Otley</span><span>Wetherby</span><span>Garforth</span></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap two">
+ <div><h2>Common questions</h2><p class="lead">Not here? Call us, we are happy to talk it through.</p></div>
+ <div>
+  <details open><summary>Do you charge for quotes?</summary><p>No. Quotes are free and there is no call-out fee to come and look at a job.</p></details>
+  <details><summary>How soon can you come?</summary><p>Small jobs are usually done within a week. Emergencies such as no power are seen the same day where possible.</p></details>
+  <details><summary>Will I get a certificate?</summary><p>Yes. All notifiable work is certified and you receive the certificate by email.</p></details>
+  <details><summary>Do you work for landlords and businesses?</summary><p>Yes. We carry out electrical safety reports (EICR), PAT testing and maintenance for landlords, shops and offices.</p></details>
+ </div>
+</div></section>
+
+<section class="band" id="quote" style="background:#efece3"><div class="wrap two">
+ <div>
+  <h2>Get a free quote</h2>
+  <p class="lead" style="margin-bottom:14px">Tell us about the job and we reply within 24 hours.</p>
+  <a class="tel" href="tel:01135550148">0113 555 0148</a>
+  <ul class="hours"><li><span>Mon to Fri</span><span>7:30 to 18:00</span></li><li><span>Saturday</span><span>8:00 to 13:00</span></li><li><span>Emergencies</span><span>24 hours</span></li></ul>
+ </div>
+ <form id="qf">
+  <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
+  <div class="row2"><label>Postcode<input name="postcode" required autocomplete="postal-code"></label><label>Type of job<select name="job"><option>Fault or repair</option><option>Fuse board upgrade</option><option>EV charger</option><option>Rewire</option><option>Lighting</option><option>Safety report (EICR)</option><option>Something else</option></select></label></div>
+  <label>What needs doing?<textarea name="msg" rows="3" placeholder="e.g. Kitchen sockets keep tripping"></textarea></label>
+  <button class="btn" type="submit">Send my request</button>
+  <div class="ok" id="ok" hidden role="status">Thanks. This is a demo, so nothing was sent. On a real site this lands in your inbox and the customer gets a confirmation.</div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>Brightside Electric</b> · 22 Otley Road, Leeds</div><div>hello@brightside-electric.example · Demo website by <a href="/">Owlbook</a></div></div></footer>
+<script>{
+const I={fault:'<circle cx="13" cy="13" r="9" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M13 8v6M13 17.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',board:'<rect x="4" y="5" width="18" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 10v6M13 10v6M17 10v6" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>',ev:'<rect x="6" y="4" width="10" height="18" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9l-2.5 4h3L10 17" stroke="#ffd23f" stroke-width="2" fill="none"/><path d="M16 12h3v6a1.5 1.5 0 0 0 3 0" stroke="#fff" stroke-width="2" fill="none"/>',wire:'<path d="M4 20c6 0 4-14 9-14s3 14 9 14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="4" cy="20" r="2" fill="#ffd23f"/><circle cx="22" cy="20" r="2" fill="#ffd23f"/>',light:'<path d="M13 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 13 3z" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M10 22h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',report:'<rect x="5" y="3" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l3 3 5-6" stroke="#ffd23f" stroke-width="2.4" fill="none"/>'};
+const S=[['fault','Fault finding and repairs','Tripping circuits, dead sockets and flickering lights traced and fixed.','From £75'],['board','Fuse board upgrades','Old fuse boxes replaced with modern consumer units and surge protection.','From £480'],['ev','EV charger installation','Home and workplace chargers fitted, tested and registered.','From £850'],['wire','Rewires','Full and partial rewires for houses, flats and extensions.','Quoted per home'],['light','Lighting','Downlights, outdoor and garden lighting, smart switches.','From £120'],['report','Safety reports (EICR)','Landlord and homebuyer electrical safety reports.','From £160']];
+document.getElementById('svc').innerHTML=S.map(s=>`<div class="s"><div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></div>`).join('');
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
+}</script>
+<script>window.OWL_DEMO={name:"Brightside Electric",city:["Leeds city centre","Leeds"]}</script><script src="../personalize.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marlow Clay | Small-batch ceramics (demo shop by Owlbook)</title>
+<meta name="description" content="Demo online shop built by Owlbook: product grid, filters, quick view and a working cart. The shop, products and prices are made up.">
+<link rel="canonical" href="https://getowlbook.com/shop/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Marlow Clay: demo online shop by Owlbook"><meta property="og:image" content="https://getowlbook.com/img/shop-desktop.webp"><meta property="og:type" content="website">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:400 800;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
+/* VOICE a small pottery studio shop: warm, calm, tactile
+   COLOUR oat #f6efe6 ground, clay ink #2c211b, terracotta #c4532d accent, sage and glaze tints behind the pots
+   TYPE Fraunces display + Inter
+   LAYOUT hero strip, filter chips, product grid, slide-in cart */
+:root{--bg:#f6efe6;--card:#fffaf3;--ink:#2c211b;--mute:#75655a;--line:#e5d9ca;--terra:#c4532d;--terra2:#a8431f;--sage:#dfe5d3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+.disc{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.05;margin:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.logo{font:600 26px Fraunces,serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;font-weight:500;color:var(--mute)}
+.nav nav a:hover{color:var(--ink)}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:30px;padding:10px 16px;font-weight:600;display:flex;gap:8px;align-items:center;min-height:44px}
+.cartbtn b{background:var(--terra);border-radius:20px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(42px,6vw,78px)}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero p{font-size:19px;color:var(--mute);max-width:44ch;margin:18px 0 26px}
+.btn{background:var(--terra);color:#fff;border:0;border-radius:30px;padding:14px 24px;font-weight:700;min-height:50px;display:inline-flex;align-items:center;text-decoration:none}
+.btn:hover{background:var(--terra2)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.perks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--mute)}
+.perks span::before{content:"✓ ";color:var(--terra);font-weight:700}
+.shelf{background:var(--sage);border-radius:28px;aspect-ratio:5/4;position:relative;overflow:hidden}
+.shelf svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.bar h2{font-size:clamp(28px,3.4vw,40px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:30px;padding:8px 16px;font-weight:500;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-bottom:clamp(48px,7vw,88px)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.p .pic{aspect-ratio:1;display:grid;place-items:center;position:relative;border:0;padding:0;width:100%}
+.p .pic svg{width:70%;transition:transform .25s}
+.p:hover .pic svg{transform:translateY(-4px) rotate(-2deg)}
+@media(prefers-reduced-motion:reduce){.p .pic svg,.p:hover .pic svg{transition:none;transform:none}}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px}
+.p .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p h3{font-size:20px}
+.p small{color:var(--mute)}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.p .row b{font-size:17px}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:30px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.add:hover{background:var(--terra)}
+.story{background:var(--ink);color:var(--bg)}
+.story .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:clamp(40px,6vw,72px)}
+.story h3{font-size:24px;margin-bottom:8px;color:#f3c9a8}
+.story p{margin:0;opacity:.85}
+footer{padding-block:28px;font-size:14px;color:var(--mute);text-align:center}
+/* cart */
+.shade{position:fixed;inset:0;background:rgba(44,33,27,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--card);z-index:41;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(44,33,27,.25)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.x{background:none;border:0;font-size:28px;min-width:44px;min-height:44px}
+.items{flex:1;overflow-y:auto;padding:6px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.it .th svg{width:70%}
+.it b{display:block}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:20px;margin-top:6px}
+.qty button{background:none;border:0;width:34px;height:34px;font-size:18px}
+.qty span{min-width:20px;text-align:center;font-weight:600}
+.df{padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ship{font-size:14px;color:var(--mute);margin-bottom:10px}
+.meter{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.meter i{display:block;height:100%;background:var(--terra);width:0;transition:width .3s}
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:14px}
+.df .btn{width:100%;justify-content:center}
+.empty{color:var(--mute);text-align:center;padding:48px 0}
+.demo{background:var(--sage);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+/* quick view */
+.modal{position:fixed;inset:0;z-index:42;display:grid;place-items:center;padding:16px}
+.sheet{background:var(--card);border-radius:24px;max-width:760px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;position:relative;max-height:92svh;overflow-y:auto}
+.sheet .pic{display:grid;place-items:center;min-height:260px}
+.sheet .pic svg{width:62%}
+.sheet .info{padding:28px}
+.sheet h2{font-size:32px;margin-bottom:6px}
+.sheet .x{position:absolute;top:6px;right:8px}
+.sheet ul{padding-left:18px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:30px;padding:10px 18px;font-weight:600;z-index:50}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.story .wrap,.sheet{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nav nav{display:none}.p h3{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="disc">Demo shop by <a href="/" style="color:inherit">Owlbook</a> · the shop, products and prices are made up</div>
+<header class="wrap nav">
+ <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 8h18l-2 15a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#c4532d"/><path d="M6 8h18" stroke="#2c211b" stroke-width="2.5" stroke-linecap="round"/></svg>Marlow Clay</a>
+ <nav aria-label="Main"><a href="#shop">Shop</a><a href="#story">Our studio</a><a href="#story">Delivery</a></nav>
+ <button class="cartbtn" id="open" type="button" aria-label="Open cart">Cart <b id="count">0</b></button>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+ <div>
+  <h1>Pots made slowly, <em>for every day.</em></h1>
+  <p>Small-batch stoneware thrown by hand in our Bristol studio. Dishwasher safe, made to be used.</p>
+  <a class="btn" href="#shop">Shop the collection</a> <a class="btn line" href="#story">Our studio</a>
+  <div class="perks"><span>Free delivery over £60</span><span>Plastic-free packing</span><span>30-day returns</span></div>
+ </div>
+ <div class="shelf" aria-hidden="true"><svg viewBox="0 0 500 400" id="shelf"></svg></div>
+</section>
+
+<section class="wrap" id="shop">
+ <div class="bar"><h2>The collection</h2><div class="chips" id="chips" role="group" aria-label="Filter products"></div></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="story" id="story"><div class="wrap">
+ <div><h3>Made in small batches</h3><p>Each piece is thrown, trimmed and glazed by hand, so no two are exactly alike.</p></div>
+ <div><h3>Delivered safely</h3><p>Packed in recycled card and paper. UK delivery in 2 to 4 working days, free over £60.</p></div>
+ <div><h3>Easy returns</h3><p>Not right? Send it back within 30 days for a full refund.</p></div>
+</div></section>
+</main>
+<footer>Marlow Clay · 14 Kiln Lane, Bristol · hello@marlowclay.example · Demo website by <a href="/">Owlbook</a></footer>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-label="Your cart" aria-modal="true">
+ <div class="dh"><h2>Your cart</h2><button class="x" id="close" type="button" aria-label="Close cart">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="df">
+  <div class="ship" id="ship"></div><div class="meter"><i id="meter"></i></div>
+  <div class="sum"><span>Subtotal</span><span id="total">£0</span></div>
+  <button class="btn" id="pay" type="button">Checkout</button>
+  <div class="demo" id="paymsg" hidden>This is a demo, so nothing is charged. On a real shop this button opens secure card checkout.</div>
+ </div>
+</aside>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>{
+const $=id=>document.getElementById(id);
+const SH={
+ mug:c=>`<path d="M22 30h46v40a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z" fill="${c}"/><path d="M68 40h8a10 10 0 0 1 0 20h-8" fill="none" stroke="${c}" stroke-width="7"/><path d="M22 30h46" stroke="rgba(0,0,0,.18)" stroke-width="4"/><path d="M22 44h46" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`,
+ bowl:c=>`<path d="M12 42h76a38 34 0 0 1-76 0z" fill="${c}"/><rect x="38" y="74" width="24" height="8" rx="3" fill="${c}"/><path d="M12 42h76" stroke="rgba(0,0,0,.18)" stroke-width="4"/><path d="M22 54q28 10 56 0" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>`,
+ vase:c=>`<path d="M40 12h20v12c16 10 22 24 18 40a22 22 0 0 1-56 0c-4-16 2-30 18-40z" fill="${c}"/><path d="M40 12h20" stroke="rgba(0,0,0,.2)" stroke-width="4"/><path d="M30 52q20 8 40 0" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>`,
+ plate:c=>`<ellipse cx="50" cy="56" rx="42" ry="16" fill="${c}"/><ellipse cx="50" cy="53" rx="28" ry="9" fill="rgba(0,0,0,.12)"/><ellipse cx="50" cy="52" rx="28" ry="9" fill="rgba(255,255,255,.18)"/>`,
+ planter:c=>`<path d="M22 44h56l-7 38a6 6 0 0 1-6 5H35a6 6 0 0 1-6-5z" fill="${c}"/><rect x="18" y="38" width="64" height="10" rx="4" fill="${c}"/><path d="M18 46h64" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M50 38c0-16-10-22-18-24 0 12 6 20 18 24zm0 0c0-14 8-22 20-24-2 14-8 20-20 24z" fill="#5d7a4a"/>`,
+ jug:c=>`<path d="M30 20h32l8 8-6 6v34a16 16 0 0 1-16 16H44a16 16 0 0 1-16-16V26z" fill="${c}"/><path d="M28 36h-6a10 10 0 0 0 0 26h8" fill="none" stroke="${c}" stroke-width="7"/><path d="M30 44h34" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`};
+const svg=(s,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${SH[s](c)}</svg>`;
+const P=[
+ {id:1,n:'Morning mug',c:'Mugs',p:24,s:'mug',g:'#c4532d',bg:'#f3dccb',d:'350 ml · Terracotta glaze',tag:'Best seller'},
+ {id:2,n:'Speckled mug',c:'Mugs',p:26,s:'mug',g:'#e8e0cf',bg:'#dfe5d3',d:'350 ml · Oat speckle'},
+ {id:3,n:'Deep sea mug',c:'Mugs',p:26,s:'mug',g:'#2f5d73',bg:'#d6e3e8',d:'300 ml · Blue glaze'},
+ {id:4,n:'Breakfast bowl',c:'Bowls',p:28,s:'bowl',g:'#e8e0cf',bg:'#f3dccb',d:'16 cm · Oat speckle'},
+ {id:5,n:'Ramen bowl',c:'Bowls',p:38,s:'bowl',g:'#2f5d73',bg:'#d6e3e8',d:'20 cm · Blue glaze',tag:'New'},
+ {id:6,n:'Dinner plate',c:'Plates',p:32,s:'plate',g:'#c4532d',bg:'#efe2c9',d:'27 cm · Terracotta'},
+ {id:7,n:'Side plate',c:'Plates',p:22,s:'plate',g:'#7d8f6a',bg:'#dfe5d3',d:'20 cm · Sage glaze'},
+ {id:8,n:'Bud vase',c:'Vases',p:34,s:'vase',g:'#7d8f6a',bg:'#efe2c9',d:'14 cm tall · Sage glaze'},
+ {id:9,n:'Moon vase',c:'Vases',p:58,s:'vase',g:'#e8e0cf',bg:'#d6e3e8',d:'22 cm tall · Oat speckle',tag:'New'},
+ {id:10,n:'Herb planter',c:'Planters',p:30,s:'planter',g:'#c4532d',bg:'#dfe5d3',d:'12 cm · With drainage'},
+ {id:11,n:'Big planter',c:'Planters',p:48,s:'planter',g:'#3a3a3a',bg:'#efe2c9',d:'20 cm · Charcoal glaze'},
+ {id:12,n:'Water jug',c:'Jugs',p:44,s:'jug',g:'#2f5d73',bg:'#f3dccb',d:'1 litre · Blue glaze'}];
+/* hero shelf */
+$('shelf').innerHTML=`<rect x="0" y="300" width="500" height="14" fill="#b9a488"/><rect x="0" y="314" width="500" height="86" fill="#cfd8c0"/>`+
+ [[2,18,300-84*1.9,1.9],[8,150,300-86*2.2,2.2],[4,290,300-82*1.3,1.3],[11,372,300-84*1.5,1.5]].map(([i,x,y,k])=>{const p=P[i];return `<g transform="translate(${x} ${y}) scale(${k})">${SH[p.s](p.g)}</g>`}).join('');
+/* filters + grid */
+const cats=['All',...new Set(P.map(p=>p.c))];let cat='All';
+function chips(){$('chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
+function grid(){$('grid').innerHTML=P.filter(p=>cat==='All'||p.c===cat).map(p=>`<article class="p"><button class="pic" type="button" style="background:${p.bg}" data-view="${p.id}" aria-label="View ${p.n}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${svg(p.s,p.g)}</button><div class="t"><h3>${p.n}</h3><small>${p.d}</small><div class="row"><b>£${p.p}</b><button class="add" type="button" data-add="${p.id}">Add to cart</button></div></div></article>`).join('')}
+chips();grid();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;chips();grid()}});
+/* cart */
+let cart={};try{cart=JSON.parse(sessionStorage.getItem('mc_cart')||'{}')}catch(_){}
+const FREE=60;
+function draw(){const ids=Object.keys(cart);let n=0,t=0;
+ $('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id),q=cart[id];n+=q;t+=q*p.p;return `<div class="it"><div class="th" style="background:${p.bg}">${svg(p.s,p.g)}</div><div><b>${p.n}</b><small style="color:var(--mute)">${p.d}</small><br><span class="qty"><button type="button" data-q="-1" data-id="${id}" aria-label="One less ${p.n}">−</button><span>${q}</span><button type="button" data-q="1" data-id="${id}" aria-label="One more ${p.n}">+</button></span></div><b>£${q*p.p}</b></div>`}).join(''):'<p class="empty">Your cart is empty.<br>Add something nice.</p>';
+ $('count').textContent=n;$('total').textContent='£'+t;
+ $('ship').textContent=t>=FREE?'You have free delivery.':t?`Add £${FREE-t} more for free delivery.`:`Free delivery over £${FREE}.`;
+ $('meter').style.width=Math.min(100,t/FREE*100)+'%';$('pay').disabled=!n;$('pay').style.opacity=n?1:.5;
+ try{sessionStorage.setItem('mc_cart',JSON.stringify(cart))}catch(_){}}
+function open(v){$('drawer').hidden=$('shade').hidden=!v;$('paymsg').hidden=true;if(v)$('close').focus()}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1600)}
+function add(id){cart[id]=(cart[id]||0)+1;draw();toast('Added to cart')}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);if(!$('modal').hidden){$('modal').hidden=true;open(true)}return}
+ const q=e.target.closest('[data-q]');if(q){const id=q.dataset.id;cart[id]+=+q.dataset.q;if(cart[id]<=0)delete cart[id];draw();return}
+ const v=e.target.closest('[data-view]');if(v){const p=P.find(x=>x.id==v.dataset.view);
+  $('modal').innerHTML=`<div class="shade" data-x></div><div class="sheet" role="dialog" aria-label="${p.n}" aria-modal="true" style="z-index:43"><button class="x" type="button" data-x aria-label="Close">×</button><div class="pic" style="background:${p.bg}">${svg(p.s,p.g)}</div><div class="info"><small style="color:var(--mute)">${p.c}</small><h2>${p.n}</h2><b style="font-size:20px">£${p.p}</b><p>${p.d}. Hand-thrown stoneware with a food-safe glaze.</p><ul><li>Dishwasher and microwave safe</li><li>Made in Bristol</li><li>Ships in 2 working days</li></ul><button class="btn" type="button" data-add="${p.id}">Add to cart</button></div></div>`;
+  $('modal').hidden=false;$('modal').querySelector('.x').focus();return}
+ if(e.target.closest('[data-x]'))$('modal').hidden=true});
+$('open').onclick=()=>open(true);$('close').onclick=$('shade').onclick=()=>open(false);
+$('pay').onclick=()=>{$('paymsg').hidden=false};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);$('modal').hidden=true}});
+draw();
+}</script>
+<script>window.OWL_DEMO={name:"Marlow Clay",city:["Bristol"]}</script><script src="../personalize.js"></script>
+</body>
+</html>

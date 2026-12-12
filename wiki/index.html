@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kettle &amp; Co. Handbook | Team wiki (demo by Owlbook)</title>
+<meta name="description" content="Demo wiki built by Owlbook: a searchable team handbook with categories, articles and a table of contents. The company and content are made up.">
+<link rel="canonical" href="https://getowlbook.com/wiki/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Kettle &amp; Co. Handbook: demo wiki by Owlbook"><meta property="og:image" content="https://getowlbook.com/img/wiki-desktop.webp"><meta property="og:type" content="website">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;font-display:swap;src:url(/fonts/jbmono.woff2) format('woff2')}
+/* VOICE a café group's staff handbook: clear, friendly, scannable
+   COLOUR paper #fbfcfe, ink #14213d, sky #2563eb accent, pale sky #e8f0fe fields
+   TYPE Inter + JetBrains Mono for labels
+   LAYOUT top bar with search, sidebar of categories, article column, on-this-page rail */
+:root{--bg:#fbfcfe;--side:#f3f6fb;--ink:#14213d;--mute:#5a6781;--line:#dfe6f1;--sky:#2563eb;--pale:#e8f0fe;--note:#fff7df;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1524;--side:#141c2f;--ink:#e8edf7;--mute:#9aa7c0;--line:#243049;--sky:#7aa7ff;--pale:#1b2a4a;--note:#3a3216;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--sky)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mono{font:500 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.disc{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+.disc a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.logo small{font:500 12px "JetBrains Mono",monospace;background:var(--pale);color:var(--sky);border-radius:6px;padding:2px 7px}
+.search{flex:1;max-width:560px;margin-left:auto;position:relative}
+.search input{width:100%;font:16px Inter,sans-serif;padding:10px 14px 10px 40px;border:1.5px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.6}
+.res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px -20px rgba(20,33,61,.35);max-height:60vh;overflow:auto;padding:6px}
+.res a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.res a:hover,.res a.on{background:var(--pale)}
+.res b{display:block}
+.res small{color:var(--mute)}
+.res mark{background:#ffe58a;color:#14213d;border-radius:3px;padding:0 2px}
+.menu{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;min-width:44px;min-height:44px}
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr) 220px;max-width:1360px;margin:0 auto}
+.side{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto}
+.side h2{margin:18px 8px 6px}
+.side h2:first-child{margin-top:0}
+.side a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.side a:hover{background:var(--pale)}
+.side a[aria-current=page]{background:var(--sky);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){.side a[aria-current=page]{color:#0f1524}}
+main{padding:clamp(22px,4vw,48px) clamp(18px,4vw,56px) 80px;max-width:820px}
+.crumb{margin-bottom:14px}
+h1{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.025em;line-height:1.08;margin:0 0 10px;font-weight:800}
+.meta{color:var(--mute);font-size:14px;margin-bottom:26px;display:flex;gap:6px 16px;flex-wrap:wrap}
+main h2{font-size:24px;letter-spacing:-.015em;margin:38px 0 10px;scroll-margin-top:84px}
+main p{margin:0 0 14px}
+main ul,main ol{padding-left:22px;margin:0 0 16px}
+main li{margin:5px 0}
+.note{background:var(--note);border-left:4px solid #f0b429;border-radius:10px;padding:12px 16px;margin:18px 0}
+.tip{background:var(--pale);border-left:4px solid var(--sky);border-radius:10px;padding:12px 16px;margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);background:var(--bg);display:block}
+.card:hover{border-color:var(--sky);background:var(--pale)}
+.card b{display:block;font-size:17px;margin:8px 0 2px}
+.card span{color:var(--mute);font-size:14px}
+.card i{font-style:normal;font-size:24px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:48px;border-top:1px solid var(--line);padding-top:22px}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--sky)}
+.pn a:last-child{text-align:right}
+.pn b{display:block}
+.fb{margin-top:28px;color:var(--mute);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fb button{border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;min-height:36px}
+.toc{padding:48px 18px;position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto;font-size:14px}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--mute)}
+.toc a:hover{color:var(--ink);border-color:var(--sky)}
+@media(max-width:1100px){.lay{grid-template-columns:250px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.lay{grid-template-columns:1fr}.menu{display:block}.side{position:fixed;inset:0 auto 0 0;top:0;width:min(300px,86vw);height:100vh;z-index:30;transform:translateX(-102%);transition:transform .2s}.side.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.3)}.logo small{display:none}.cards,.pn{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body>
+<div class="disc">Demo wiki by <a href="/">Owlbook</a> · the company and its handbook are made up</div>
+<header class="top">
+ <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+ <a class="logo" href="#/"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2563eb"/><path d="M8 12h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="#fff"/><path d="M19 13h2a2.5 2.5 0 0 1 0 5h-2" stroke="#fff" stroke-width="2" fill="none"/><path d="M11 9q1-2 0-3M15 9q1-2 0-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>Kettle &amp; Co. <small>Handbook</small></a>
+ <div class="search" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="q" type="search" placeholder="Search the handbook…  try “milk” or “holiday”" aria-label="Search the handbook" autocomplete="off">
+  <div class="res" id="res" hidden></div></div>
+</header>
+<div class="lay">
+ <nav class="side" id="side" aria-label="Handbook sections"></nav>
+ <main id="main" tabindex="-1"></main>
+ <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+
+<script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A=[
+ {s:'welcome',c:'Start here',t:'Welcome to the team',u:'2 Dec 2026',m:3,h:`<p>Hello, and welcome to Kettle &amp; Co. This handbook is where we keep everything you need to run a great shift: how we open, how we make drinks, and what to do when something goes wrong.</p>
+ <h2>Your first week</h2><ol><li>Shadow a senior barista for two shifts.</li><li>Read <a href="#/opening">Opening the café</a> and <a href="#/espresso">Dialling in espresso</a>.</li><li>Complete the allergen training in <a href="#/allergens">Allergens and dietary requests</a>.</li><li>Ask your manager for a till login.</li></ol>
+ <div class="tip"><b>Tip.</b> Use the search bar at the top. It looks through every page, so “milk” or “refund” gets you there faster than the menu.</div>
+ <h2>Who to ask</h2><table><tr><th>Topic</th><th>Person</th><th>How</th></tr><tr><td>Rotas and holiday</td><td>Shift manager</td><td>Staff app</td></tr><tr><td>Pay</td><td>Office</td><td>office@kettleco.example</td></tr><tr><td>Machine faults</td><td>Head barista</td><td>Phone list by the till</td></tr></table>`},
+ {s:'values',c:'Start here',t:'How we treat guests',u:'18 Nov 2026',m:2,h:`<p>Three things matter more than latte art.</p><h2>Say hello first</h2><p>Greet every guest within ten seconds, even if you are busy. A nod and “with you in a moment” is enough.</p><h2>Fix it without a fuss</h2><p>If a drink is wrong, remake it. You never need a manager's permission to remake a drink.</p><h2>Leave it better</h2><p>Wipe the table you walk past. Refill the thing that is nearly empty.</p>`},
+ {s:'opening',c:'Daily routines',t:'Opening the café',u:'9 Dec 2026',m:4,h:`<p>The opening shift starts 45 minutes before the doors open. Tick these off as you go; the list resets each time you load the page.</p>
+ <h2>Before the doors open</h2><ul class="check"><li><input type="checkbox" id="o1"><label for="o1">Switch on the espresso machine and grinders (they need 25 minutes to heat).</label></li><li><input type="checkbox" id="o2"><label for="o2">Check fridge temperatures and write them on the log (must be 1 to 5 °C).</label></li><li><input type="checkbox" id="o3"><label for="o3">Count the till float: £150.</label></li><li><input type="checkbox" id="o4"><label for="o4">Put out pastries and label allergens.</label></li><li><input type="checkbox" id="o5"><label for="o5">Dial in the espresso. See <a href="#/espresso">Dialling in espresso</a>.</label></li><li><input type="checkbox" id="o6"><label for="o6">Chairs down, music on, sign out.</label></li></ul>
+ <div class="note"><b>Fridge above 5 °C?</b> Do not use the milk. Move stock to the back fridge and call the head barista.</div>
+ <h2>Opening times</h2><table><tr><th>Day</th><th>Doors</th><th>Opening shift</th></tr><tr><td>Mon to Fri</td><td>7:00</td><td>6:15</td></tr><tr><td>Saturday</td><td>8:00</td><td>7:15</td></tr><tr><td>Sunday</td><td>9:00</td><td>8:15</td></tr></table>`},
+ {s:'closing',c:'Daily routines',t:'Closing the café',u:'9 Dec 2026',m:3,h:`<p>Last orders are 15 minutes before closing. Start the close-down only when the last guest has been served.</p><h2>Machines</h2><ol><li>Backflush each group head with cleaning powder.</li><li>Soak portafilters and steam tips for ten minutes.</li><li>Empty and wash the grinder hoppers on Sundays.</li></ol><h2>Floor and till</h2><ol><li>Cash up and put the takings in the safe.</li><li>Mop the floor, bins out, chairs up.</li><li>Set the alarm. The code is in the staff app, never on paper.</li></ol>`},
+ {s:'espresso',c:'Drinks',t:'Dialling in espresso',u:'30 Nov 2026',m:4,h:`<p>We dial in every morning and again after lunch, because the beans change through the day.</p><h2>The recipe</h2><table><tr><th>Setting</th><th>Target</th></tr><tr><td>Dose in</td><td>18 g</td></tr><tr><td>Yield out</td><td>36 g</td></tr><tr><td>Time</td><td>27 to 32 seconds</td></tr></table>
+ <h2>If the shot runs fast</h2><p>Under 27 seconds tastes sour and thin. Make the grind one step finer and try again.</p><h2>If the shot runs slow</h2><p>Over 32 seconds tastes bitter. Make the grind one step coarser.</p><div class="tip"><b>Tip.</b> Change one thing at a time, and throw away the first shot after every grinder change.</div>`},
+ {s:'milk',c:'Drinks',t:'Steaming milk and alternatives',u:'21 Nov 2026',m:3,h:`<p>Good milk is glossy, with no big bubbles, at 60 to 65 °C.</p><h2>Jugs by milk type</h2><table><tr><th>Jug handle</th><th>Milk</th></tr><tr><td>Blue</td><td>Dairy</td></tr><tr><td>Green</td><td>Oat</td></tr><tr><td>Yellow</td><td>Soya</td></tr></table><div class="note"><b>Never share jugs.</b> An oat drink made in a dairy jug can make a guest ill. See <a href="#/allergens">Allergens and dietary requests</a>.</div><h2>Drink sizes</h2><ul><li>Flat white: 150 ml, double shot.</li><li>Latte: 240 ml, double shot.</li><li>Cappuccino: 180 ml, double shot, thicker foam.</li></ul>`},
+ {s:'allergens',c:'Food and safety',t:'Allergens and dietary requests',u:'5 Dec 2026',m:3,h:`<p>If a guest mentions an allergy, stop and take it seriously, every time.</p><h2>What to do</h2><ol><li>Check the allergen folder by the till. Do not guess.</li><li>Use clean tongs, a clean jug and a clean board.</li><li>If you are not sure, say so. “I can't guarantee that” is a good answer.</li></ol><h2>The 14 allergens</h2><p>Celery, cereals with gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, sesame, soya and sulphites.</p><div class="note"><b>Emergency.</b> If a guest has a reaction, call 999 and tell the shift manager.</div>`},
+ {s:'refunds',c:'Till and guests',t:'Refunds and complaints',u:'12 Nov 2026',m:2,h:`<p>Most problems are fixed with a fresh drink and a real apology.</p><h2>You can do this yourself</h2><ul><li>Remake any drink or swap any food item.</li><li>Refund up to £15 on the till.</li></ul><h2>Ask the shift manager</h2><ul><li>Refunds over £15.</li><li>Anything involving illness or injury.</li></ul>`},
+ {s:'holiday',c:'Working here',t:'Holiday and time off',u:'1 Dec 2026',m:2,h:`<p>Full-time staff get 28 days of paid holiday a year, including bank holidays. Part-time staff get the same, pro rata.</p><h2>How to book</h2><ol><li>Request dates in the staff app at least three weeks ahead.</li><li>Your shift manager replies within five days.</li></ol><h2>Sickness</h2><p>Phone the café before your shift starts. Please do not text. Stay home for 48 hours after any stomach bug.</p>`},
+ {s:'uniform',c:'Working here',t:'Uniform and appearance',u:'3 Oct 2026',m:1,h:`<p>We keep it simple.</p><h2>What we give you</h2><ul><li>Two aprons and a name badge.</li></ul><h2>What you bring</h2><ul><li>A plain dark top and closed, non-slip shoes.</li><li>Long hair tied back.</li></ul>`}];
+const cats=[...new Set(A.map(a=>a.c))];
+const ICON={'Start here':'👋','Daily routines':'🗓️','Drinks':'☕','Food and safety':'🥜','Till and guests':'💷','Working here':'🙂'};
+const DESC={'Start here':'New? Begin with these two pages.','Daily routines':'Opening and closing checklists.','Drinks':'Recipes and how we make them.','Food and safety':'Allergens and food hygiene.','Till and guests':'Refunds and complaints.','Working here':'Holiday, sickness and uniform.'};
+function side(cur){$('side').innerHTML=cats.map(c=>`<h2 class="mono">${c}</h2>`+A.filter(a=>a.c===c).map(a=>`<a href="#/${a.s}"${a.s===cur?' aria-current="page"':''}>${a.t}</a>`).join('')).join('')}
+function home(){document.title='Kettle & Co. Handbook';
+ $('main').innerHTML=`<div class="crumb mono">Handbook</div><h1>Everything you need for a great shift</h1><p style="color:var(--mute);font-size:18px">${A.length} pages on how we open, make drinks and look after guests. Search above, or pick a section.</p><div class="cards">${cats.map(c=>{const f=A.find(a=>a.c===c);return `<a class="card" href="#/${f.s}"><i aria-hidden="true">${ICON[c]}</i><b>${c}</b><span>${DESC[c]}</span></a>`}).join('')}</div><h2>Recently updated</h2><ul>${[...A].sort((a,b)=>new Date(b.u)-new Date(a.u)).slice(0,4).map(a=>`<li><a href="#/${a.s}">${a.t}</a> <span style="color:var(--mute)">· ${a.u}</span></li>`).join('')}</ul>`;
+ $('toc').innerHTML='';side('')}
+function page(a){const i=A.indexOf(a);document.title=a.t+' | Kettle & Co. Handbook';
+ $('main').innerHTML=`<div class="crumb mono"><a href="#/" style="color:inherit">Handbook</a> / ${a.c}</div><h1>${a.t}</h1><div class="meta"><span>Updated ${a.u}</span><span>${a.m} min read</span></div>${a.h}
+ <div class="fb"><span>Was this page helpful?</span><button type="button" data-fb>Yes</button><button type="button" data-fb>Not really</button></div>
+ <div class="pn">${i>0?`<a href="#/${A[i-1].s}"><span class="mono">← Previous</span><b>${A[i-1].t}</b></a>`:'<span></span>'}${i<A.length-1?`<a href="#/${A[i+1].s}"><span class="mono">Next →</span><b>${A[i+1].t}</b></a>`:'<span></span>'}</div>`;
+ const hs=[...$('main').querySelectorAll('h2')];hs.forEach((h,k)=>h.id='s'+k);
+ $('toc').innerHTML=hs.length?`<div class="mono" style="margin-bottom:8px">On this page</div>`+hs.map(h=>`<a href="#/${a.s}" data-go="${h.id}">${h.textContent}</a>`).join(''):'';side(a.s)}
+function route(){const s=location.hash.replace(/^#\/?/,'');const a=A.find(x=>x.s===s);a?page(a):home();window.scrollTo(0,0);$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth'})}
+ const f=e.target.closest('[data-fb]');if(f)f.parentNode.innerHTML='Thanks for the feedback.';
+ if(!e.target.closest('.search'))$('res').hidden=true});
+$('menu').onclick=()=>{const o=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
+/* search */
+const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ');
+const IDX=A.map(a=>({a,body:txt(a.h)}));
+function find(q){q=q.trim().toLowerCase();if(q.length<2)return[];const ws=q.split(/\s+/);
+ return IDX.map(({a,body})=>{const t=a.t.toLowerCase(),b=body.toLowerCase();let sc=0;for(const w of ws){if(t.includes(w))sc+=5;else if(b.includes(w))sc+=1;else return null}
+  const k=b.indexOf(ws[0]);const sn=k<0?body.slice(0,90):(k>40?'…':'')+body.slice(Math.max(0,k-40),k+70)+'…';return{a,sc,sn}}).filter(Boolean).sort((x,y)=>y.sc-x.sc).slice(0,6)}
+const hl=(s,q)=>{let o=esc(s);for(const w of q.trim().split(/\s+/)){if(w.length>1)o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')}return o};
+$('q').addEventListener('input',()=>{const q=$('q').value,r=find(q);$('res').hidden=q.trim().length<2;
+ $('res').innerHTML=r.length?r.map(x=>`<a href="#/${x.a.s}"><b>${hl(x.a.t,q)}</b><small>${x.a.c} · ${hl(x.sn,q)}</small></a>`).join(''):'<div style="padding:12px;color:var(--mute)">No pages match. Try a shorter word.</div>'});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('res').querySelector('a');if(f){location.hash=f.getAttribute('href');$('res').hidden=true;$('q').blur()}}if(e.key==='Escape')$('res').hidden=true});
+$('res').addEventListener('click',()=>{$('res').hidden=true;$('q').value=''});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+}</script>
+<script>window.OWL_DEMO={name:"Kettle & Co.",city:""}</script><script src="../personalize.js"></script>
+</body>
+</html>
