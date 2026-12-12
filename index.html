@@ -205,6 +205,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .sale b{font:800 21px Outfit,sans-serif}
 .sale span{opacity:.85;font-size:15.5px}
 .sale .pill{background:var(--coral);color:#fff;border-radius:30px;padding:4px 12px;font:700 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:1}
+.deal{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.deal li{background:var(--card,#fff);border:1px solid rgba(43,33,112,.14);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.deal b{font:700 16px Outfit,sans-serif}.deal span{font-size:14.5px;color:var(--mute)}
+.sale .why{font:700 15.5px inherit}
 .fine{font-size:14px;color:var(--mute);margin:24px 0 0}
 
 /* built properly */
@@ -283,7 +287,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <p class="eyebrow">Web studio · US &amp; UK</p>
  <h1>Any kind of website. <span>Built properly.</span></h1>
  <p class="sub">Shops, wikis, booking sites and ordinary business sites. New or redesigned. Looked after once they are live. Built by a programmer. You own the site.</p>
- <div class="ctas"><a class="btn" href="#contact">Get a free preview</a><a class="btn line" href="#work">See examples</a></div>
+ <div class="ctas"><a class="btn" href="#contact">Get a free preview</a><a class="btn line" href="#work">See example sites</a></div>
  <ul class="ticks"><li>Free preview before you pay</li><li>50% off while we open</li><li>Reply within one working day</li></ul>
  <div class="types" role="tablist" aria-label="Kind of website" id="types">
   <button type="button" role="tab" aria-selected="true" aria-controls="stage" data-t="business" style="--t:#d9b45f"><i></i>Business site</button>
@@ -321,9 +325,16 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <p class="eyebrow">Prices</p>
  <div class="ph"><div><h2>Fixed prices. No surprises.</h2><p class="lead">You see the price before any work starts. Care plans are month to month.</p></div>
   <div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="usd" aria-pressed="true">$ USD</button><button type="button" data-cur="gbp" aria-pressed="false">£ GBP</button></div></div>
- <div class="sale"><div><span class="pill">We just opened</span> <b>50% off every website until 31 January 2027</b><br><span>The prices below already include it. Regular prices apply from 1 February. Care plans are not discounted.</span></div><a class="btn" href="#contact">Get a free preview</a></div>
+ <div class="sale"><div><span class="pill">We just opened</span> <b>50% off every website until 31 January 2027</b><br><span>The prices below already include it. Regular prices apply from 1 February. Care plans are not discounted.</span><br><span><b class="why">Why so cheap?</b> We are new and have no reviews yet. Opening prices buy us our first portfolio. Same build, same ownership, same terms.</span></div><a class="btn" href="#contact">Get a free preview</a></div>
  <div class="plans" id="plans"></div>
  <div class="cares" id="cares"></div>
+ <ul class="deal" aria-label="Included with every website">
+  <li><b>Free preview first</b><span>Usually within 3 working days.</span></li>
+  <li><b>Pay only if you approve</b><span>Don't like the preview? You pay nothing.</span></li>
+  <li><b>Changes until you're happy</b><span>Before launch, at no extra cost.</span></li>
+  <li><b>Live fast</b><span>One-page sites within days of approval, full sites in 1 to 2 weeks.</span></li>
+  <li><b>You own it</b><span>Your domain and your files. No lock-in.</span></li>
+ </ul>
  <p class="fine">The opening offer applies to orders confirmed by 31 January 2027. Prices exclude sales tax or VAT where it applies. Domain names are registered in your name at cost (usually $10 to $20 a year).</p>
 </div></section>
 
@@ -401,8 +412,9 @@ $('cares').innerHTML=C.map(c=>`<div class="care"><h3>${c.n} plan</h3><div class=
 function setCur(c){CUR=c;document.querySelectorAll('[data-v]').forEach(el=>el.textContent=money(+el.dataset.v));document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===c)))}
 document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));setCur(CUR);
 /* faq */
-const Q=[['What kinds of websites do you build?','Any kind. Business sites, online shops, wikis and knowledge bases, booking sites, landing pages, portfolios and redesigns of sites you already have. If it runs in a browser, ask.'],
- ['Do I pay before I see anything?','No. You get a free preview link first. You approve the scope and the fixed price before any invoice.'],
+const Q=[['Why are the prices so low?','We just opened and have no reviews yet, so the first websites are half price until 31 January 2027. It is the same work, the same ownership and the same terms as at regular prices. You see a free preview first and pay only if you approve it.'],
+ ['What kinds of websites do you build?','Any kind. Business sites, online shops, wikis and knowledge bases, booking sites, landing pages, portfolios and redesigns of sites you already have. If it runs in a browser, ask.'],
+ ['Do I pay before I see anything?','No. You get a free preview link first. You approve the scope and the fixed price before any invoice. If you do not like the preview, you pay nothing.'],
  ['What does maintenance cover?','On the Care plan: hosting, HTTPS, backups, security checks and small edits such as text, prices and photos. Growth adds a monthly SEO note, Google Business updates and an hour of changes.'],
  ['Can you build the backend too?','Yes. Payments, calendars, CRMs, email, databases and admin dashboards are quoted as part of a custom project, and supported after launch.'],
  ['Can you redesign the site I already have?','Yes. We keep your domain and content, rebuild the site so it is fast and current, and move it over without downtime where possible.'],

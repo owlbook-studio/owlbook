@@ -137,13 +137,13 @@ footer b{font-family:Fredoka,sans-serif;font-size:20px}
 <div class="top">
   <div class="wrap nav">
     <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 L31 15 V30 H3 V15Z" fill="#fff" stroke="#06281f" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 13 l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#12b886"/></svg>Fresh Nest Cleaning</a>
-    <nav><a href="#quote">Instant price</a><a href="#how">How it works</a><a href="#area">Areas</a></nav><div class="hcta"><span>0161 555 0199</span><a class="hbtn" href="#quote">Get my price</a></div>
+    <nav><a href="#quote">Instant price</a><a href="#how">How it works</a><a href="#area">Areas</a></nav><div class="hcta"><span>0161 496 0199</span><a class="hbtn" href="#quote">Get my price</a></div>
   </div>
   <div class="wrap hero" id="top">
     <h1>See your cleaning price in 10 seconds</h1>
     <p class="sub">Home, deep and end-of-tenancy cleans across Manchester. Tap your number of rooms and see the exact price. No hidden extras.</p>
     <div class="ctas"><a class="btn" href="#quote">Calculate my price</a><button type="button" class="btn ghost" id="bk">Book a clean</button></div>
-    <p class="call">Prefer to talk? Call <b>0161 555 0199</b> or <button type="button" id="cb">get a call back</button></p>
+    <p class="call">Prefer to talk? Call <b>0161 496 0199</b> or <button type="button" id="cb">get a call back</button></p>
   </div>
 </div>
 
@@ -204,7 +204,7 @@ footer b{font-family:Fredoka,sans-serif;font-size:20px}
 <section class="band" id="area"><div class="wrap info">
   <div><h3>Areas we cover</h3><p>Manchester, Salford, Stockport and Trafford. Postcodes M, SK and most of WA14–WA15.</p></div>
   <div><h3>Opening hours</h3><p>Cleans Mon–Sat, 8:00–18:00<br>Office phone Mon–Fri, 9:00–17:00</p></div>
-  <div><h3>Contact</h3><p>0161 555 0199<br>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
+  <div><h3>Contact</h3><p>0161 496 0199<br>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
 </div></section>
 </main>
 
@@ -293,10 +293,10 @@ const RULES=[
  {n:'Opening hours',k:['open','opening','office hours','your hours','what hours','work hours','sunday','closed'],a:()=>'We clean Monday to Saturday, 8:00–18:00. The office phone is open Monday to Friday, 9:00–17:00. This chat answers any time.'},
  {n:'Duration',k:['how long','duration','take long','long does','long will','how many hours'],a:()=>`A 2-bedroom regular clean takes about ${Math.max(2,Math.round((40+24+10)/26*2)/2)} hours with 2 cleaners. The calculator shows the time for your home.`},
  {n:'Paying',k:['pay','card','cash','invoice','bank','transfer','deposit up'],a:()=>'You pay by card after the clean, once you\'re happy. Regular plans are charged automatically after each visit. No deposit needed.'},
- {n:'Cancel or change',k:['cancel','change','resched','move my','postpone'],a:()=>'Free to change or cancel up to 24 hours before. Reply to the reminder text or call 0161 555 0199.'},
+ {n:'Cancel or change',k:['cancel','change','resched','move my','postpone'],a:()=>'Free to change or cancel up to 24 hours before. Reply to the reminder text or call 0161 496 0199.'},
  {n:'Hello',k:['hello','hi','hey','yo','sup','hiya','heya','good morning','good evening'],a:()=>'Hi! How can I help? I can tell you prices, which areas we cover, the earliest free date, or how a clean works.'},
  {n:'Thanks',k:['thank','cheers','great','perfect'],a:()=>'You\'re welcome! Enjoy the fresh home.'},
- {n:'A real person',sp:1,k:['human','person','someone','staff','real person','speak','talk to','manager','owner','call me','phone me','ring me'],a:()=>{waitingPhone=true;return 'Of course! Call us on 0161 555 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.'}},
+ {n:'A real person',sp:1,k:['human','person','someone','staff','real person','speak','talk to','manager','owner','call me','phone me','ring me'],a:()=>{waitingPhone=true;return 'Of course! Call us on 0161 496 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.'}},
  {n:'Help',k:['help','question','problem','support','assist'],a:()=>'Happy to help! What do you need? Pick one below, or just type your question.',opts:['Prices','Areas we cover','Earliest free date','Do you bring products?'],human:true}];
 const QUICK=['Prices','Areas we cover','Earliest free date','Do you bring products?'];
 const words=t=>t.toLowerCase().replace(/[^a-z0-9£ ]/g,' ').split(/\s+/).filter(Boolean);
@@ -316,7 +316,7 @@ function btn(label,fn,primary){const b=document.createElement('button');b.type='
 function ask(q){add(q,'me');const r=answer(q);const t=add('typing…','bot typing');setTimeout(()=>{t.classList.remove('typing');t.textContent=r.a();const box=$('msgs');
  if(r.go)box.appendChild(btn('Get my exact price',()=>{$('chat').hidden=true;$('quote').scrollIntoView({behavior:'smooth'})},true));
  if(r.opts){const row=document.createElement('div');row.className='chips';row.style.alignSelf='flex-start';r.opts.forEach(o=>row.appendChild(btn(o,()=>ask(o))));box.appendChild(row)}
- if(r.human||r.more)box.appendChild(btn('Talk to a person',()=>{add('Talk to a person','me');waitingPhone=true;const m=add('typing…','bot typing');setTimeout(()=>{m.classList.remove('typing');m.textContent='Sure! Call us on 0161 555 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.';box.scrollTop=box.scrollHeight},600)},true));
+ if(r.human||r.more)box.appendChild(btn('Talk to a person',()=>{add('Talk to a person','me');waitingPhone=true;const m=add('typing…','bot typing');setTimeout(()=>{m.classList.remove('typing');m.textContent='Sure! Call us on 0161 496 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here and we\'ll call you back.';box.scrollTop=box.scrollHeight},600)},true));
  box.scrollTop=box.scrollHeight},650)}
 $('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
 $('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
