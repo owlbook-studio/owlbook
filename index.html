@@ -29,11 +29,11 @@
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"ProfessionalService","@id":"https://getowlbook.com/#studio","name":"Owlbook","url":"https://getowlbook.com/","logo":"https://getowlbook.com/apple-touch-icon.png","image":"https://getowlbook.com/og.png","email":"hello@tryowlbook.com","description":"Web studio that builds any kind of website for small businesses: business sites, online shops, wikis and booking sites, plus redesigns, backend and integrations, SEO, hosting and maintenance.","areaServed":["US","GB","CA","AU"],"priceRange":"$149-$1200+",
+ {"@type":"ProfessionalService","@id":"https://getowlbook.com/#studio","name":"Owlbook","url":"https://getowlbook.com/","logo":"https://getowlbook.com/apple-touch-icon.png","image":"https://getowlbook.com/og.png","email":"hello@tryowlbook.com","description":"Web studio that builds any kind of website for small businesses: business sites, online shops, wikis and booking sites, plus redesigns, backend and integrations, SEO, hosting and maintenance.","areaServed":["US","GB","CA","AU"],"priceRange":"$75-$790+",
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Website packages","itemListElement":[
-   {"@type":"Offer","name":"One-page website","description":"One page on your own domain with a contact form.","price":"149","priceCurrency":"USD"},
-   {"@type":"Offer","name":"Website","description":"Up to 5 pages, with online booking, a short wiki or a product list.","price":"490","priceCurrency":"USD"},
-   {"@type":"Offer","name":"Shop or custom website","description":"Online shops with cart and payments, integrations and backends. Fixed quote before work starts.","price":"1200","priceCurrency":"USD"},
+   {"@type":"Offer","name":"One-page website","description":"One page on your own domain with a contact form.","price":"75","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
+   {"@type":"Offer","name":"Website","description":"Up to 5 pages, with online booking, a short wiki or a product list.","price":"175","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
+   {"@type":"Offer","name":"Shop or custom website","description":"Online shops with cart and payments, integrations and backends. Fixed quote before work starts.","price":"395","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
    {"@type":"Offer","name":"Care plan","description":"Hosting, SSL, backups and small edits, monthly.","price":"25","priceCurrency":"USD"}]}},
  {"@type":"WebSite","@id":"https://getowlbook.com/#site","url":"https://getowlbook.com/","name":"Owlbook","publisher":{"@id":"https://getowlbook.com/#studio"},"inLanguage":"en"},
  {"@type":"FAQPage","mainEntity":[
@@ -199,6 +199,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .care .p{font:800 32px/1 Outfit,sans-serif;text-align:right;letter-spacing:-.02em}
 .care .p small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:4px}
 .care p{margin:0;color:var(--mute);font-size:15px;grid-column:1/-1}
+.plan .then{font-size:13.5px;font-weight:600;margin:0 0 8px;color:var(--coral2)}
+.plan.feat .then{color:#ffb39f}
+.sale{background:var(--indigo2);color:var(--onind);border-radius:18px;padding:16px 22px;display:flex;gap:10px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.sale b{font:800 21px Outfit,sans-serif}
+.sale span{opacity:.85;font-size:15.5px}
+.sale .pill{background:var(--coral);color:#fff;border-radius:30px;padding:4px 12px;font:700 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:1}
 .fine{font-size:14px;color:var(--mute);margin:24px 0 0}
 
 /* built properly */
@@ -278,7 +284,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <h1>Any kind of website. <span>Built properly.</span></h1>
  <p class="sub">Shops, wikis, booking sites and ordinary business sites. New or redesigned. Looked after once they are live. Built by a programmer. You own the site.</p>
  <div class="ctas"><a class="btn" href="#contact">Get a free preview</a><a class="btn line" href="#work">See examples</a></div>
- <ul class="ticks"><li>Free preview before you pay</li><li>Fixed price, agreed upfront</li><li>Reply within one working day</li></ul>
+ <ul class="ticks"><li>Free preview before you pay</li><li>50% off while we open</li><li>Reply within one working day</li></ul>
  <div class="types" role="tablist" aria-label="Kind of website" id="types">
   <button type="button" role="tab" aria-selected="true" aria-controls="stage" data-t="business" style="--t:#d9b45f"><i></i>Business site</button>
   <button type="button" role="tab" aria-selected="false" aria-controls="stage" data-t="shop" style="--t:#e8875b"><i></i>Online shop</button>
@@ -315,9 +321,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <p class="eyebrow">Prices</p>
  <div class="ph"><div><h2>Fixed prices. No surprises.</h2><p class="lead">You see the price before any work starts. Care plans are month to month.</p></div>
   <div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="usd" aria-pressed="true">$ USD</button><button type="button" data-cur="gbp" aria-pressed="false">£ GBP</button></div></div>
+ <div class="sale"><div><span class="pill">We just opened</span> <b>50% off every website until 31 January 2027</b><br><span>The prices below already include it. Regular prices apply from 1 February. Care plans are not discounted.</span></div><a class="btn" href="#contact">Get a free preview</a></div>
  <div class="plans" id="plans"></div>
  <div class="cares" id="cares"></div>
- <p class="fine">Prices exclude sales tax or VAT where it applies. Domain names are registered in your name at cost (usually $10 to $20 a year).</p>
+ <p class="fine">The opening offer applies to orders confirmed by 31 January 2027. Prices exclude sales tax or VAT where it applies. Domain names are registered in your name at cost (usually $10 to $20 a year).</p>
 </div></section>
 
 <section class="band alt" id="care"><div class="wrap">
@@ -381,15 +388,15 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* prices */
-const PR={149:120,490:390,1200:950,25:20,79:65};
+const PR={75:60,149:120,175:140,349:280,395:315,790:630,25:20,59:45};
 let CUR=/^en-gb/i.test(navigator.language||'')||/Europe\/London/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'gbp':'usd';
 const money=v=>CUR==='gbp'?'£'+PR[v].toLocaleString('en-GB'):'$'+v.toLocaleString('en-US');
 const M=v=>`<span data-v="${v}">${money(v)}</span>`;
-const P=[{n:'One-page',v:149,w:'A single page that gets you online',l:['One page on your own domain','Services, prices, hours and map','Contact form','HTTPS, SEO basics, made for phones'],note:'One page. No extra pages, shop or integrations.'},
- {n:'Website',v:490,w:'The full small-business site',f:1,l:['Up to 5 pages','Online booking, a short wiki or a product list','Contact and quote forms','Google Business Profile setup','30 days of free changes']},
- {n:'Shop or custom',v:1200,from:1,w:'Bigger builds, quoted fixed',l:['Online shop with cart and payments','Redesigns of larger sites','Backends, dashboards and integrations','Fixed quote before any work']}];
-$('plans').innerHTML=P.map(p=>`<div class="plan${p.f?' feat':''}"><span class="tag">${p.f?'Recommended':p.from?'Fixed quote':'Simple'}</span><h3>${p.n}</h3><div class="p">${p.from?'<small>from </small>':''}${M(p.v)}<small> one-time</small></div><p class="what">${esc(p.w)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<a class="btn${p.f?' inv':' line'}" href="#contact" data-plan="${p.n}">${p.from?'Ask for a quote':p.f?'Start a website':'Start with one page'}</a></div>`).join('');
-const C=[{n:'Care',v:25,d:'Hosting, SSL, backups, security checks and small text or price edits. Not marketing.'},{n:'Growth',v:79,d:'Everything in Care, plus a monthly SEO note, Google Business updates and one hour of changes.'}];
+const P=[{n:'One-page',v:75,r:149,w:'A single page that gets you online',l:['One page on your own domain','Services, prices, hours and map','Contact form','HTTPS, SEO basics, made for phones'],note:'One page. No extra pages, shop or integrations.'},
+ {n:'Website',v:175,r:349,w:'The full small-business site',f:1,l:['Up to 5 pages','Online booking, a short wiki or a product list','Contact and quote forms','Google Business Profile setup','30 days of free changes']},
+ {n:'Shop or custom',v:395,r:790,from:1,w:'Bigger builds, quoted fixed',l:['Online shop with cart and payments','Redesigns of larger sites','Backends, dashboards and integrations','Fixed quote before any work']}];
+$('plans').innerHTML=P.map(p=>`<div class="plan${p.f?' feat':''}"><span class="tag">${p.f?'Recommended':p.from?'Fixed quote':'Simple'}</span><h3>${p.n}</h3><div class="p">${p.from?'<small>from </small>':''}${M(p.v)}<small> one-time</small></div><p class="then">Opening price, 50% off · ${p.from?'from ':''}${M(p.r)} after 31 Jan 2027</p><p class="what">${esc(p.w)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<a class="btn${p.f?' inv':' line'}" href="#contact" data-plan="${p.n}">${p.from?'Ask for a quote':p.f?'Start a website':'Start with one page'}</a></div>`).join('');
+const C=[{n:'Care',v:25,d:'Hosting, SSL, backups, security checks and small text or price edits. Not marketing.'},{n:'Growth',v:59,d:'Everything in Care, plus a monthly SEO note, Google Business updates and one hour of changes.'}];
 $('cares').innerHTML=C.map(c=>`<div class="care"><h3>${c.n} plan</h3><div class="p">${M(c.v)}<small>per month</small></div><p>${esc(c.d)}</p></div>`).join('');
 function setCur(c){CUR=c;document.querySelectorAll('[data-v]').forEach(el=>el.textContent=money(+el.dataset.v));document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===c)))}
 document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));setCur(CUR);
