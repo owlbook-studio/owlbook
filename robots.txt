@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getowlbook.com/sitemap.xml
