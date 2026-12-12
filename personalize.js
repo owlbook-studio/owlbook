@@ -11,7 +11,8 @@
   for(var k=n.firstChild;k;k=k.nextSibling)walk(k)}
  function run(){document.title=fix(document.title);walk(document.body);
   var bar=document.createElement('div');bar.setAttribute('style','position:sticky;top:0;z-index:99;background:#2b2170;color:#fff3d1;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px');
-  bar.textContent='Free preview made for '+b+' by Owlbook. Like it? Reply to the email or visit getowlbook.com';
+  bar.textContent='Free preview made for '+b+' by Owlbook. Like it? Reply to the email or visit ';
+  var l=document.createElement('a');l.href='https://getowlbook.com/';l.textContent='getowlbook.com';l.setAttribute('style','color:#fff3d1;text-decoration:underline');bar.appendChild(l);
   document.body.insertBefore(bar,document.body.firstChild);
   new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(walk);if(x.type==='characterData')walk(x.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
