@@ -202,9 +202,9 @@ footer b{font-family:Fredoka,sans-serif;font-size:20px}
 </div></section>
 
 <section class="band" id="area"><div class="wrap info">
-  <div><h3>Areas we cover</h3><p>Manchester, Salford, Stockport and Trafford. Postcodes M, SK and most of WA14–WA15.</p></div>
+  <div><h3>Areas we cover</h3><p id="areatxt">Manchester, Salford, Stockport and Trafford. Postcodes M, SK and most of WA14–WA15.</p></div>
   <div><h3>Opening hours</h3><p>Cleans Mon–Sat, 8:00–18:00<br>Office phone Mon–Fri, 9:00–17:00</p></div>
-  <div><h3>Contact</h3><p>0161 496 0199<br>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
+  <div><h3>Contact</h3><p><span id="ctel">0161 496 0199<br></span>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
 </div></section>
 </main>
 
@@ -227,7 +227,10 @@ const TYPES=[
 const EXTRAS=[{id:'oven',name:'Oven clean',p:40},{id:'fridge',name:'Inside fridge',p:20},{id:'win',name:'Inside windows',p:25},{id:'carpet',name:'Carpet steam (per room)',p:30,perBed:true},{id:'iron',name:'Ironing (1 hour)',p:18},{id:'balc',name:'Balcony or patio',p:15}];
 const FREQ=[{id:'once',name:'One-off',d:0},{id:'month',name:'Monthly',d:5},{id:'fort',name:'Every 2 weeks',d:10},{id:'week',name:'Weekly',d:15}];
 const AREAS=['M','SK','WA14','WA15'];
+/* personal preview (?b=&c=): the lead's own town, so any postcode or ZIP is accepted and the Manchester areas/number are hidden */
+const LOCAL=(()=>{const q=new URLSearchParams(location.search);return q.get('b')&&q.get('c')?q.get('c').trim().slice(0,40):''})();
 const $=id=>document.getElementById(id);
+if(LOCAL){$('areatxt').textContent=LOCAL+' and the surrounding area. Type your postcode or ZIP in the booking form to check.';$('ctel').remove();$('pc').placeholder='Your postcode or ZIP'}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={type:'reg',bed:2,bath:1,ex:new Set(),freq:'once'};
 const pad=n=>String(n).padStart(2,'0');
@@ -263,6 +266,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c&&!c
  const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s,min=k==='bed'?0:1,max=k==='bed'?6:4;st[k]=Math.min(max,Math.max(min,st[k]+(+s.dataset.d)));$('ok').hidden=true;render()}});
 document.addEventListener('change',e=>{const x=e.target.closest('[data-e]');if(x){x.checked?st.ex.add(x.dataset.e):st.ex.delete(x.dataset.e);render()}});
 function pcCheck(){const v=$('pc').value.toUpperCase().replace(/\s+/g,'');const m=$('pcm');if(!v){m.textContent='';m.className='pc';return null}
+ if(LOCAL){const ok=v.length>=3;m.textContent=ok?'Great, we clean in your area.':'Please type your full postcode or ZIP.';m.className='pc '+(ok?'ok':'no');return ok}
  const area=v.match(/^[A-Z]+\d*/);const ok=!!area&&(AREAS.includes(area[0].replace(/\d+$/,''))&&area[0].replace(/\d+$/,'')!=='WA'||['WA14','WA15'].includes(area[0]));
  m.textContent=ok?'Great, we clean in your area.':'Sorry, we don\'t cover that postcode yet. Ask in the chat and we\'ll let you know when we do.';m.className='pc '+(ok?'ok':'no');return ok}
 $('pc').addEventListener('input',pcCheck);
@@ -281,7 +285,7 @@ render();
 const fromPrice=t=>t.base+t.bed+t.bath;
 const RULES=[
  {n:'Prices',k:['price','cost','how much','£','pound','cheap','expensive','quote','charge'],a:()=>`Prices start from:\n${TYPES.map(t=>`${t.name}: from £${fromPrice(t)} (1 bed, 1 bath)`).join('\n')}\n\nThe calculator on this page shows your exact price as you pick rooms.`,go:true},
- {n:'Areas',k:['area','where','cover','postcode','manchester','salford','stockport','trafford','location','come to'],a:()=>'We clean across Manchester, Salford, Stockport and Trafford (postcodes M, SK, WA14 and WA15). Type your postcode in the form and it tells you right away.'},
+ {n:'Areas',k:['area','where','cover','postcode','manchester','salford','stockport','trafford','location','come to'],a:()=>LOCAL?`We clean across ${LOCAL} and nearby areas. Type your postcode or ZIP in the form and it tells you right away.`:'We clean across Manchester, Salford, Stockport and Trafford (postcodes M, SK, WA14 and WA15). Type your postcode in the form and it tells you right away.'},
  {n:'Free dates',k:['when','availab','free','tomorrow','soon','earliest','next','date','weekend','saturday'],a:()=>{const d=new Date();d.setDate(d.getDate()+1);if(d.getDay()===0)d.setDate(d.getDate()+1);return `Our earliest free slot is ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}, arriving 10:00–12:00. We clean Monday to Saturday, 8:00–18:00.`},go:true},
  {n:'What is included',sp:1,k:['include','included','checklist','what do you clean','what does','what\'s in'],a:()=>TYPES.map(t=>`${t.name}: ${t.inc.join(', ')}.`).join('\n\n')},
  {n:'Same cleaner',sp:1,k:['same cleaner','same person','same team','who will come','who comes'],a:()=>'On a regular plan you get the same cleaners every visit, so they learn how you like your home.'},
