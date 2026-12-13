@@ -34,6 +34,7 @@
    {"@type":"Offer","name":"One-page website","description":"One page on your own domain with a contact form.","price":"25","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
    {"@type":"Offer","name":"Website","description":"Up to 5 pages, with online booking, a short wiki or a product list.","price":"50","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
    {"@type":"Offer","name":"Shop or custom website","description":"Online shops with cart and payments, integrations and backends. Fixed quote before work starts.","price":"125","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
+   {"@type":"Offer","name":"Google Maps listing setup","description":"Google Business Profile set up or tidied: hours, services, photos and a link to your site. Free with the Website plan.","price":"29","priceCurrency":"USD"},
    {"@type":"Offer","name":"Care plan","description":"Hosting, SSL, backups and small edits, monthly.","price":"10","priceCurrency":"USD"}]}},
  {"@type":"WebSite","@id":"https://getowlbook.com/#site","url":"https://getowlbook.com/","name":"Owlbook","publisher":{"@id":"https://getowlbook.com/#studio"},"inLanguage":"en"},
  {"@type":"FAQPage","mainEntity":[
@@ -328,6 +329,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <div class="sale"><div><span class="pill">We just opened</span> <b>50% off every website until 31 January 2027</b><br><span>The prices below already include it. Regular prices apply from 1 February. Care plans are not discounted.</span><br><span><b class="why">Why so cheap?</b> We are new and have no reviews yet. Opening prices buy us our first portfolio. Same build, same ownership, same terms.</span></div><a class="btn" href="#contact">Get a free preview</a></div>
  <div class="plans" id="plans"></div>
  <div class="cares" id="cares"></div>
+ <p class="fine" id="gbp"></p>
  <ul class="deal" aria-label="Included with every website">
   <li><b>Free preview first</b><span>Usually within 3 working days.</span></li>
   <li><b>Pay only if you approve</b><span>Don't like the preview? You pay nothing.</span></li>
@@ -399,7 +401,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* prices */
-const PR={10:8,25:20,50:40,100:80,125:100,250:200};
+const PR={10:8,25:20,29:25,50:40,100:80,125:100,250:200};
 let CUR=/^en-gb/i.test(navigator.language||'')||/Europe\/London/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'gbp':'usd';
 const money=v=>CUR==='gbp'?'£'+PR[v].toLocaleString('en-GB'):'$'+v.toLocaleString('en-US');
 const M=v=>`<span data-v="${v}">${money(v)}</span>`;
@@ -408,6 +410,7 @@ const P=[{n:'One-page',v:25,r:50,w:'A single page that gets you online',l:['One 
  {n:'Shop or custom',v:125,r:250,from:1,w:'Bigger builds, quoted fixed',l:['Online shop with cart and payments','Redesigns of larger sites','Backends, dashboards and integrations','Fixed quote before any work']}];
 $('plans').innerHTML=P.map(p=>`<div class="plan${p.f?' feat':''}"><span class="tag">${p.f?'Recommended':p.from?'Fixed quote':'Simple'}</span><h3>${p.n}</h3><div class="p">${p.from?'<small>from </small>':''}${M(p.v)}<small> one-time</small></div><p class="then">Opening price, 50% off · ${p.from?'from ':''}${M(p.r)} after 31 Jan 2027</p><p class="what">${esc(p.w)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<a class="btn${p.f?' inv':' line'}" href="#contact" data-plan="${p.n}">${p.from?'Ask for a quote':p.f?'Start a website':'Start with one page'}</a></div>`).join('');
 const C=[{n:'Care',v:10,d:'Hosting, SSL, backups, security checks and small text or price edits. Not marketing.'},{n:'Growth',v:25,d:'Everything in Care, plus a monthly SEO note, Google Business updates and one hour of changes.'}];
+$('gbp').innerHTML=`<b>Google Maps listing:</b> we set up or tidy your Google Business Profile (hours, services, photos, a link to your site) for ${M(29)} one-time. Free with the Website plan. You stay the owner and verify it yourself; we never ask for your password.`;
 $('cares').innerHTML=C.map(c=>`<div class="care"><h3>${c.n} plan</h3><div class="p">${M(c.v)}<small>per month</small></div><p>${esc(c.d)}</p></div>`).join('');
 function setCur(c){CUR=c;document.querySelectorAll('[data-v]').forEach(el=>el.textContent=money(+el.dataset.v));document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===c)))}
 document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));setCur(CUR);
@@ -416,6 +419,7 @@ const Q=[['Why are the prices so low?','We just opened and have no reviews yet, 
  ['What kinds of websites do you build?','Any kind. Business sites, online shops, wikis and knowledge bases, booking sites, landing pages, portfolios and redesigns of sites you already have. If it runs in a browser, ask.'],
  ['Do I pay before I see anything?','No. You get a free preview link first. You approve the scope and the fixed price before any invoice. If you do not like the preview, you pay nothing.'],
  ['What does maintenance cover?','On the Care plan: hosting, HTTPS, backups, security checks and small edits such as text, prices and photos. Growth adds a monthly SEO note, Google Business updates and an hour of changes.'],
+ ['Can you set up my Google Maps listing?','Yes. We set up or tidy your Google Business Profile for $29 (£25) one-time, or free with the Website plan. You add us as a manager and verify it yourself, so you stay the owner. Google decides verification and ranking, so nobody can promise a top spot.'],
  ['Can you build the backend too?','Yes. Payments, calendars, CRMs, email, databases and admin dashboards are quoted as part of a custom project, and supported after launch.'],
  ['Can you redesign the site I already have?','Yes. We keep your domain and content, rebuild the site so it is fast and current, and move it over without downtime where possible.'],
  ['How long does it take?','A preview usually arrives within 3 working days. A one-page site can go live within days of your approval. A full website usually takes one to two weeks. Shops and custom work are scheduled in the quote.'],
