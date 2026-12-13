@@ -106,7 +106,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="pill"><i></i>Taking bookings this week in Leeds</div>
   <h1>Electrical work, done <span>right the first time.</span></h1>
   <p>Rewires, fuse boards, EV chargers and fault finding for homes and small businesses across Leeds. Fixed quotes, tidy work, certified on completion.</p>
-  <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="tel:01134960148">Call 0113 496 0148</a></div>
+  <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="tel:01134960148" data-phone="Call " data-phone-alt="quote" data-phone-none="Call us">Call 0113 496 0148</a></div>
   <div class="badges"><span>Fully insured</span><span>Fixed written quotes</span><span>12-month guarantee</span></div>
  </div>
  <svg class="house" viewBox="0 0 480 400" aria-hidden="true">
@@ -148,8 +148,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="band dark" id="areas"><div class="wrap">
  <h2>Where we work</h2>
- <p class="lead">Based in Headingley and covering Leeds and the towns around it.</p>
- <div class="areas"><span>Leeds city centre</span><span>Headingley</span><span>Horsforth</span><span>Roundhay</span><span>Pudsey</span><span>Morley</span><span>Otley</span><span>Wetherby</span><span>Garforth</span></div>
+ <p class="lead">Based in Leeds and covering the towns around it.</p>
+ <div class="areas" data-local><span>Leeds city centre</span><span>Headingley</span><span>Horsforth</span><span>Roundhay</span><span>Pudsey</span><span>Morley</span><span>Otley</span><span>Wetherby</span><span>Garforth</span></div>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap two">
@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div>
   <h2>Get a free quote</h2>
   <p class="lead" style="margin-bottom:14px">Tell us about the job and we reply within 24 hours.</p>
-  <a class="tel" href="tel:01134960148">0113 496 0148</a>
+  <a class="tel" href="tel:01134960148" data-phone="" data-phone-hide>0113 496 0148</a>
   <ul class="hours"><li><span>Mon to Fri</span><span>7:30 to 18:00</span></li><li><span>Saturday</span><span>8:00 to 13:00</span></li><li><span>Emergencies</span><span>24 hours</span></li></ul>
  </div>
  <form id="qf">
@@ -178,13 +178,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  </form>
 </div></section>
 </main>
-<footer><div class="wrap"><div><b>Brightside Electric</b> · 22 Otley Road, Leeds</div><div>hello@brightside-electric.example · Demo website by <a href="/">Owlbook</a></div></div></footer>
+<footer><div class="wrap"><div><b>Brightside Electric</b> · <span data-local>22 Otley Road, </span>Leeds</div><div>hello@brightside-electric.example · Demo website by <a href="/">Owlbook</a></div></div></footer>
 <script>{
 const I={fault:'<circle cx="13" cy="13" r="9" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M13 8v6M13 17.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',board:'<rect x="4" y="5" width="18" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 10v6M13 10v6M17 10v6" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>',ev:'<rect x="6" y="4" width="10" height="18" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9l-2.5 4h3L10 17" stroke="#ffd23f" stroke-width="2" fill="none"/><path d="M16 12h3v6a1.5 1.5 0 0 0 3 0" stroke="#fff" stroke-width="2" fill="none"/>',wire:'<path d="M4 20c6 0 4-14 9-14s3 14 9 14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="4" cy="20" r="2" fill="#ffd23f"/><circle cx="22" cy="20" r="2" fill="#ffd23f"/>',light:'<path d="M13 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 13 3z" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M10 22h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',report:'<rect x="5" y="3" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l3 3 5-6" stroke="#ffd23f" stroke-width="2.4" fill="none"/>'};
 const S=[['fault','Fault finding and repairs','Tripping circuits, dead sockets and flickering lights traced and fixed.','From £75'],['board','Fuse board upgrades','Old fuse boxes replaced with modern consumer units and surge protection.','From £480'],['ev','EV charger installation','Home and workplace chargers fitted, tested and registered.','From £850'],['wire','Rewires','Full and partial rewires for houses, flats and extensions.','Quoted per home'],['light','Lighting','Downlights, outdoor and garden lighting, smart switches.','From £120'],['report','Safety reports (EICR)','Landlord and homebuyer electrical safety reports.','From £160']];
 document.getElementById('svc').innerHTML=S.map(s=>`<div class="s"><div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></div>`).join('');
 document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
 }</script>
-<script>window.OWL_DEMO={name:"Brightside Electric",city:["Leeds city centre","Leeds"]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Brightside Electric",city:["Leeds city centre","Leeds"],us:[["£","$"],["Postcode","ZIP code"],["Fuse board upgrades","Panel upgrades"],["Fuse board upgrade","Panel upgrade"],["fuse boxes replaced with modern consumer units","fuse boxes and old panels replaced with modern breaker panels"],["fuse boards","panel upgrades"],["Safety reports (EICR)","Safety inspections"],["Safety report (EICR)","Safety inspection"],["electrical safety reports (EICR), PAT testing and maintenance","electrical safety inspections and maintenance"],["Landlord and homebuyer electrical safety reports.","Electrical safety inspections for landlords and home buyers."]]}</script><script src="../personalize.js"></script>
 </body>
 </html>

@@ -1,13 +1,23 @@
 /* Owlbook demo helper.
    Every demo: a small bottom bar that says it is a demo and links to a free preview.
    ?b=Business+Name&c=City (unlisted personal previews): swaps in the name and city,
-   adds noindex, and shows a top bar with "Approve this preview" and "Ask a question". */
+   adds noindex, and shows a top bar with "Approve this preview" and "Ask a question".
+   Optional: &p=Phone shows the lead's own number on [data-phone] links (otherwise a neutral
+   "Call us" in personal previews, so nobody sees a foreign demo number); &m=us|uk sets the
+   market (guessed from c= when missing, e.g. "Austin, TX") and applies OWL_DEMO.us word swaps.
+   In personal previews with a city, [data-local] bits (demo street, demo suburbs) are hidden. */
 (function(){
  var MAIL='hello@tryowlbook.com';
  var q=new URLSearchParams(location.search),b=(q.get('b')||'').trim().slice(0,60),c=(q.get('c')||'').trim().slice(0,40);
  var cfg=window.OWL_DEMO||{};var personal=!!(b&&cfg.name);
+ var ph=(q.get('p')||'').replace(/[^0-9+()\-. ]/g,'').trim().slice(0,24);if(ph.replace(/\D/g,'').length<6)ph='';
+ var ST='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+ var USC=/\b(new york|los angeles|chicago|houston|phoenix|philadelphia|san antonio|san diego|dallas|austin|jacksonville|fort worth|columbus|charlotte|indianapolis|san francisco|seattle|denver|nashville|oklahoma city|el paso|boston|portland|las vegas|detroit|memphis|louisville|baltimore|milwaukee|albuquerque|tucson|fresno|sacramento|kansas city|mesa|atlanta|omaha|raleigh|miami|tampa|orlando|minneapolis|cleveland|pittsburgh|cincinnati|st\.? louis|salt lake city|boise|richmond|scottsdale|usa|united states)\b/i;
+ var mk=(q.get('m')||'').toLowerCase();
+ if(mk!=='us'&&mk!=='uk'){var st=(c.match(/,\s*([A-Za-z]{2})\.?$/)||[])[1];mk=(st&&ST.indexOf(st.toUpperCase())>-1)||USC.test(c)?'us':'uk'}
+ var us=personal&&mk==='us';
  var kind=(location.pathname.split('/')[1]||'demo');
- var pairs=[];if(personal){pairs.push([cfg.name,b]);if(c&&cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c])})}
+ var pairs=[];if(personal){pairs.push([cfg.name,b]);if(c&&cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c])});if(us&&cfg.us)pairs=pairs.concat(cfg.us)}
  function fix(s){pairs.forEach(function(p){s=s.split(p[0]).join(p[1])});return s}
  function walk(n){if(!pairs.length)return;if(n.nodeType===3){var v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||(n.hasAttribute&&n.hasAttribute('data-owl')))return;
@@ -19,6 +29,12 @@
  function run(){
   if(personal){
    var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m);
+   document.querySelectorAll('[data-phone]').forEach(function(a){
+    if(ph){a.href='tel:'+ph.replace(/[^0-9+]/g,'');a.textContent=(a.getAttribute('data-phone')||'')+ph}
+    else if(a.hasAttribute('data-phone-hide'))a.style.display='none';
+    else{a.href='#'+(a.getAttribute('data-phone-alt')||'top');a.textContent=a.getAttribute('data-phone-none')||'Call us'}
+    a.setAttribute('data-owl','')});
+   if(c)document.querySelectorAll('[data-local]').forEach(function(e){e.style.display='none'});
    document.title=fix(document.title);walk(document.body);
    var bar=el('div','position:sticky;top:0;z-index:99;background:#2b2170;color:#fff3d1;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px');
    bar.appendChild(el('span','margin-right:6px','Free preview made for '+b+' by Owlbook.'));
