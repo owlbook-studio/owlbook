@@ -35,6 +35,7 @@
    {"@type":"Offer","name":"Website","description":"Up to 5 pages, with online booking, a short wiki or a product list.","price":"50","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
    {"@type":"Offer","name":"Shop or custom website","description":"Online shops with cart and payments, integrations and backends. Fixed quote before work starts.","price":"125","priceCurrency":"USD","priceValidUntil":"2027-01-31"},
    {"@type":"Offer","name":"Google Maps listing setup","description":"Google Business Profile set up or tidied: hours, services, photos and a link to your site. Free with the Website plan.","price":"29","priceCurrency":"USD"},
+   {"@type":"Offer","name":"Website fix","description":"One fix to the website you already have: mobile layout, a working contact form or speed. One round of changes.","price":"49","priceCurrency":"USD"},
    {"@type":"Offer","name":"Care plan","description":"Hosting, SSL, backups and small edits, monthly.","price":"10","priceCurrency":"USD"}]}},
  {"@type":"WebSite","@id":"https://getowlbook.com/#site","url":"https://getowlbook.com/","name":"Owlbook","publisher":{"@id":"https://getowlbook.com/#studio"},"inLanguage":"en"},
  {"@type":"FAQPage","mainEntity":[
@@ -211,6 +212,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .deal li{background:var(--card,#fff);border:1px solid rgba(43,33,112,.14);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .deal b{font:700 16px Outfit,sans-serif}.deal span{font-size:14.5px;color:var(--mute)}
 .sale .why{font:700 15.5px inherit}
+.fix{margin-top:20px;border:1px dashed var(--line);border-radius:18px;padding:22px 28px;background:var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center}
+.fix .tag{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.fix h3{font-size:21px;margin:4px 0 6px}
+.fix p{margin:0;color:var(--mute);font-size:15px}
+.fixp{text-align:right}
+.fixp .p{font:800 32px/1 Outfit,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.fixp .p small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:4px}
+@media(max-width:860px){.fix{grid-template-columns:1fr}.fixp{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px}.fixp .p{margin:0}}
 .fine{font-size:14px;color:var(--mute);margin:24px 0 0}
 
 /* built properly */
@@ -330,6 +339,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
  <div class="sale"><div><span class="pill">We just opened</span> <b>50% off every website until 31 January 2027</b><br><span>The prices below already include it. Regular prices apply from 1 February. Care plans are not discounted.</span><br><span><b class="why">Why so cheap?</b> We are new and have no reviews yet. Opening prices buy us our first portfolio. Same build, same ownership, same terms.</span></div><a class="btn" href="#contact">Get a free preview</a></div>
  <div class="plans" id="plans"></div>
  <div class="cares" id="cares"></div>
+ <div class="fix" id="fix"></div>
  <p class="fine" id="gbp"></p>
  <ul class="deal" aria-label="Included with every website">
   <li><b>Free preview first</b><span>Usually within 3 working days.</span></li>
@@ -382,7 +392,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   <div class="row2"><label for="fn">Your name<input id="fn" name="name" required autocomplete="name"></label><label for="fb">Business name<input id="fb" name="business" required autocomplete="organization"></label></div>
   <div class="row2"><label for="fe">Email<input id="fe" name="email" type="email" required autocomplete="email"></label><label for="fcity">City and country<input id="fcity" name="city" placeholder="e.g. Austin, US" autocomplete="address-level2"></label></div>
   <div class="row2"><label for="ft">What does your business do?<input id="ft" name="type" placeholder="e.g. plumber, café, online store"></label>
-  <label for="fs">What kind of website?<select id="fs" name="needs"><option>Business site</option><option>Online shop</option><option>Wiki or knowledge base</option><option>Booking site</option><option>Redesign of my current site</option><option>Backend or integrations</option><option>Something else</option><option>Not sure yet</option></select></label></div>
+  <label for="fs">What kind of website?<select id="fs" name="needs"><option>Business site</option><option>Online shop</option><option>Wiki or knowledge base</option><option>Booking site</option><option>Redesign of my current site</option><option>Fix one thing on my current site</option><option>Backend or integrations</option><option>Something else</option><option>Not sure yet</option></select></label></div>
   <label for="fw">Current website <span>(optional)</span><input id="fw" name="website" inputmode="url" placeholder="yourbusiness.com" autocomplete="url"></label>
   <label for="fm">Anything else? <span>(optional)</span><textarea id="fm" name="message" rows="3" placeholder="What customers ask most, what you want to change…"></textarea></label>
   <input id="fh" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
@@ -402,7 +412,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* prices */
-const PR={10:8,25:20,29:25,50:40,100:80,125:100,250:200};
+const PR={10:8,25:20,29:25,49:39,50:40,100:80,125:100,250:200};
 let CUR=/^en-gb/i.test(navigator.language||'')||/Europe\/London/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'gbp':'usd';
 const money=v=>CUR==='gbp'?'£'+PR[v].toLocaleString('en-GB'):'$'+v.toLocaleString('en-US');
 const M=v=>`<span data-v="${v}">${money(v)}</span>`;
@@ -411,6 +421,7 @@ const P=[{n:'One-page',v:25,r:50,w:'A single page that gets you online',l:['One 
  {n:'Shop or custom',v:125,r:250,from:1,w:'Bigger builds, quoted fixed',l:['Online shop with cart and payments','Redesigns of larger sites','Backends, dashboards and integrations','Fixed quote before any work']}];
 $('plans').innerHTML=P.map(p=>`<div class="plan${p.f?' feat':''}"><span class="tag">${p.f?'Recommended':p.from?'Fixed quote':'Simple'}</span><h3>${p.n}</h3><div class="p">${p.from?'<small>from </small>':''}${M(p.v)}<small> one-time</small></div><p class="then">Opening price, 50% off · ${p.from?'from ':''}${M(p.r)} after 31 Jan 2027</p><p class="what">${esc(p.w)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<a class="btn${p.f?' inv':' line'}" href="#contact" data-plan="${p.n}">${p.from?'Ask for a quote':p.f?'Start a website':'Start with one page'}</a></div>`).join('');
 const C=[{n:'Care',v:10,d:'Hosting, SSL, backups, security checks and small text or price edits. Not marketing.'},{n:'Growth',v:25,d:'Everything in Care, plus a monthly SEO note, Google Business updates and one hour of changes.'}];
+$('fix').innerHTML=`<div><span class="tag">Already have a website?</span><h3>Website fix</h3><p>Keep your site and we fix the one thing that costs you calls: <b>a layout that breaks on phones</b>, <b>a contact form that doesn't work</b>, or <b>a slow first load</b>. One fix, one round of changes, fixed price. You see it working before you pay.</p></div><div class="fixp"><div class="p">${M(49)}<small>one-time</small></div><a class="btn line" href="#contact" data-plan="Website fix">Fix my site</a></div>`;
 $('gbp').innerHTML=`<b>Google Maps listing:</b> we set up or tidy your Google Business Profile (hours, services, photos, a link to your site) for ${M(29)} one-time. Free with the Website plan. You stay the owner and verify it yourself; we never ask for your password.`;
 $('cares').innerHTML=C.map(c=>`<div class="care"><h3>${c.n} plan</h3><div class="p">${M(c.v)}<small>per month</small></div><p>${esc(c.d)}</p></div>`).join('');
 function setCur(c){CUR=c;document.querySelectorAll('[data-v]').forEach(el=>el.textContent=money(+el.dataset.v));document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===c)))}
@@ -421,6 +432,7 @@ const Q=[['Why are the prices so low?','We just opened and have no reviews yet, 
  ['Do I pay before I see anything?','No. You get a free preview link first. You approve the scope and the fixed price before any invoice. If you do not like the preview, you pay nothing.'],
  ['What does maintenance cover?','On the Care plan: hosting, HTTPS, backups, security checks and small edits such as text, prices and photos. Growth adds a monthly SEO note, Google Business updates and an hour of changes.'],
  ['Can you set up my Google Maps listing?','Yes. We set up or tidy your Google Business Profile for $29 (£25) one-time, or free with the Website plan. You add us as a manager and verify it yourself, so you stay the owner. Google decides verification and ranking, so nobody can promise a top spot.'],
+ ['My site works, it just looks bad on phones. Can you fix only that?','Yes. The Website fix is $49 (£39) one-time: we fix one thing on the site you already have, such as the mobile layout, a contact form that does not send, or a slow first load. One round of changes is included, and you pay only after you see it working. If your site needs more than one fix, a rebuild is often cheaper.'],
  ['Can you build the backend too?','Yes. Payments, calendars, CRMs, email, databases and admin dashboards are quoted as part of a custom project, and supported after launch.'],
  ['Can you redesign the site I already have?','Yes. We keep your domain and content, rebuild the site so it is fast and current, and move it over without downtime where possible.'],
  ['How long does it take?','A preview usually arrives within 3 working days. A one-page site can go live within days of your approval. A full website usually takes one to two weeks. Shops and custom work are scheduled in the quote.'],
