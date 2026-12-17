@@ -454,7 +454,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.t));
  b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length].dataset.t,true)}})});
 show('business');
 /* form */
-document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a){const m=$('fm');if(!m.value)m.value=`Interested in: ${a.dataset.plan}. `}});
+const PK={'One-page':'Business site','Website':'Business site','Shop or custom':'Online shop','Website fix':'Fix one thing on my current site'};document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a){const m=$('fm'),k=PK[a.dataset.plan];if(k)$('fs').value=k;if(!m.value||/^Interested in: [^.]*\. $/.test(m.value))m.value=`Interested in: ${a.dataset.plan}. `}});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(!f.checkValidity()){f.reportValidity();return}
  if($('fh').value)return;
