@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Owlbook for barbershops | Website, Google profile and reviews, looked after monthly</title>
+<meta name="description" content="One monthly plan for barbershops: a website with your booking button, your Google profile kept up to date, and every new Google review answered. Cancel any month.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- TEST PAGE: noindex until the barber plan has been tested with real outreach. Remove noindex + add to sitemap when the owner decides to keep it. -->
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://getowlbook.com/barbers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#fffaf0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Owlbook">
+<meta property="og:url" content="https://getowlbook.com/barbers/">
+<meta property="og:title" content="Owlbook for barbershops">
+<meta property="og:description" content="Website, Google profile and review replies for barbershops. One monthly price. Cancel any month.">
+<meta property="og:image" content="https://getowlbook.com/og.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Barbershop plan","serviceType":"Website, Google Business Profile and review management for barbershops","provider":{"@type":"ProfessionalService","name":"Owlbook","url":"https://getowlbook.com/"},"areaServed":["US","GB"],
+ "offers":{"@type":"Offer","price":"59","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"59","priceCurrency":"USD","unitText":"MONTH"}}}
+</script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/outfit.woff2) format('woff2')}
+/* Same voice and palette as the homepage: cream ground, ink, indigo accents, coral only on primary buttons. */
+:root{--bg:#fffaf0;--bg2:#f5efe2;--card:#fff;--ink:#17132b;--mute:#5b566e;--line:#e7dfcf;--indigo:#2b2170;--indigo2:#1d1650;--coral:#ff6a4d;--coral2:#e8512f;--onind:#fff7e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12101c;--bg2:#1a1729;--card:#1d1a2e;--ink:#f4efe6;--mute:#b9b2c9;--line:#2f2a45;--indigo:#3b2f99;--indigo2:#251d66;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px;line-height:1.2}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+section{padding-block:clamp(60px,8vw,104px)}
+.lead{color:var(--mute);font-size:19px;max-width:60ch;margin:0 0 36px}
+.btn{font:700 16px Inter,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:14px 22px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--coral2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.nav b{font:800 22px Outfit,sans-serif;text-decoration:none}
+.nav a{text-decoration:none}
+.hero{padding-top:40px}
+.kicker{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo);background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:5px 12px;margin-bottom:22px}
+@media(prefers-color-scheme:dark){.kicker{color:#c9c2ff}}
+.hero h1{font-size:clamp(42px,6.6vw,82px);max-width:15ch;margin-bottom:22px}
+.hero .lead{font-size:20px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card p{color:var(--mute);margin:0}
+.card .n{font:800 15px Outfit,sans-serif;color:var(--coral2);display:block;margin-bottom:10px}
+.alt{background:var(--bg2)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px;padding:0;margin:0;list-style:none}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
+.list b{display:block}
+.list span{color:var(--mute)}
+.price{background:var(--indigo2);color:var(--onind);border-radius:28px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.price h2{color:#fff}
+.price .p{font:800 clamp(56px,8vw,88px) Outfit,sans-serif;line-height:1}
+.price .p small{font:600 18px Inter,sans-serif;opacity:.8}
+.price ul{margin:16px 0 0;padding-left:20px}
+.price li{margin:4px 0}
+.price .fine{opacity:.75;font-size:15px;margin-top:14px}
+.cur{margin-top:14px;font-size:14px;opacity:.85}
+.cur button{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:20px;padding:3px 10px;cursor:pointer;font:600 13px Inter,sans-serif}
+.cur button[aria-pressed=true]{background:#fff;color:var(--indigo2)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rules div{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;font-size:18px}
+details p{color:var(--mute);margin:10px 0 0;max-width:64ch}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label span{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.consent{font-size:14px;color:var(--mute);margin:0}
+.okmsg{font-size:15px}
+footer{padding-block:40px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:860px){.grid3,.price,.split,.list,.rules{grid-template-columns:1fr}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.ctas .btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a href="/"><b>Owlbook</b></a><a class="btn" href="#start">Free preview</a></header>
+<main>
+<section class="hero"><div class="wrap">
+ <span class="kicker">For barbershops</span>
+ <h1>Your barbershop on Google, looked after every month.</h1>
+ <p class="lead">Most new clients find a barber on Google Maps, read the reviews, then tap "Book". We keep all three working for you: a website with your booking button, a Google profile that's up to date, and a reply to every new review. One monthly price. Cancel any month.</p>
+ <div class="ctas"><a class="btn" href="#start">Get a free preview of your site</a><a class="btn ghost" href="/barber/">See an example barbershop site</a></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>Three things that bring in walk-ins and bookings</h2>
+ <p class="lead">You cut hair. We handle the online side, without you learning any tools.</p>
+ <div class="grid3">
+  <div class="card"><span class="n">01 · Website</span><h3>A site that books</h3><p>Services and prices, your barbers, photos of real cuts, hours and a map. Your booking button is on every page. Built for phones.</p></div>
+  <div class="card"><span class="n">02 · Google profile</span><h3>Found on Maps</h3><p>We set up or tidy your Google Business Profile: hours, services, prices, photos and your booking link. Two new posts a month and holiday hours kept right.</p></div>
+  <div class="card"><span class="n">03 · Reviews</span><h3>Every review answered</h3><p>We reply to each new Google review within two working days, in your shop's voice. You also get a printable counter card that asks every client for a review.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Everything in the plan</h2>
+ <p class="lead">No setup fee. No contract. You own your domain.</p>
+ <ul class="list">
+  <li><b>Barbershop website, up to 5 pages</b><span>Services and prices, team, gallery, find us, plus a contact form.</span></li>
+  <li><b>Works with your booking app</b><span>Booksy, Fresha, Square, Setmore or similar. No app yet? We add a simple booking page.</span></li>
+  <li><b>Google Business Profile set up and kept current</b><span>We work as a manager you invite. You stay the owner.</span></li>
+  <li><b>2 Google posts a month</b><span>A new cut, an opening time, a price change. Send us a photo by text or email.</span></li>
+  <li><b>Replies to every new Google review</b><span>Within two working days. Negative ones too, politely and without arguing.</span></li>
+  <li><b>Review counter card</b><span>A QR card to print for the counter and mirror. Same card for every client.</span></li>
+  <li><b>Small edits within two working days</b><span>New prices, new barber, holiday hours.</span></li>
+  <li><b>Hosting, HTTPS and backups</b><span>And a short monthly note: calls, direction requests and booking clicks from Google.</span></li>
+ </ul>
+</div></section>
+
+<section><div class="wrap">
+ <div class="price" id="price">
+  <div>
+   <h2>One plan. One price.</h2>
+   <p>The website, the Google profile and the review replies, together.</p>
+   <ul><li>No setup fee</li><li>Cancel any month, no contract</li><li>Free preview of your site before you pay anything</li></ul>
+   <p class="fine">Prices in USD or GBP. Invoiced monthly. Your domain and your Google profile stay in your name.</p>
+  </div>
+  <div>
+   <div class="p"><span id="pp">$59</span><small> a month</small></div>
+   <div class="cur" role="group" aria-label="Currency">Show in <button type="button" data-c="usd">USD</button> <button type="button" data-c="gbp">GBP</button></div>
+   <p style="margin-top:22px"><a class="btn" href="#start">Get a free preview</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>How it works</h2>
+ <div class="grid3" style="margin-top:28px">
+  <div class="card"><span class="n">Step 1</span><h3>Free preview</h3><p>Tell us your shop name and city. Within one working day you get a link to a preview of your site.</p></div>
+  <div class="card"><span class="n">Step 2</span><h3>You say yes</h3><p>Send your prices and a few photos. You invite us as a manager on your Google profile. We go live within about a week.</p></div>
+  <div class="card"><span class="n">Step 3</span><h3>We look after it</h3><p>Posts, review replies and edits every month. You get one short note a month and nothing else to do.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>What we won't do</h2>
+ <p class="lead">Some "Google experts" break Google's rules. That can get a profile suspended. We don't.</p>
+ <div class="rules">
+  <div><b>No fake or bought reviews.</b> Ever.</div>
+  <div><b>No picking who gets asked.</b> The review card goes to every client, happy or not, as Google requires.</div>
+  <div><b>No ranking promises.</b> Nobody can promise first place on Google Maps. We do the work that helps.</div>
+  <div><b>No keyword stuffing.</b> Your profile keeps your real shop name.</div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>Questions</h2>
+ <div id="faq" style="margin-top:24px">
+  <details><summary>I already have a website. Do I still need this?</summary><p>Keep it if it works on phones and has a booking button. Then the plan is mainly Google profile and reviews, at the same price, and we fix small things on your site when needed. If your site is weak, we rebuild it as part of the plan.</p></details>
+  <details><summary>I already use Booksy or Fresha. Is that a problem?</summary><p>No. Keep it. We put your booking link on your website and on your Google profile, so more people reach it.</p></details>
+  <details><summary>Who answers my reviews?</summary><p>We do, in your shop's voice. You can read every reply, and tell us anything you want said differently. For a serious complaint, we ask you first.</p></details>
+  <details><summary>What if I cancel?</summary><p>Cancel any month by email. Your domain and Google profile are yours. We hand over the website files, and you can keep the site anywhere you like.</p></details>
+  <details><summary>Do you work outside the US and UK?</summary><p>For now we work with barbershops in the US and UK. Everything is done by email or a short call.</p></details>
+ </div>
+</div></section>
+
+<section id="start"><div class="wrap split">
+ <div>
+  <h2>See your shop's site first</h2>
+  <p class="lead">Free and without obligation. No payment details needed. Reply within one working day.</p>
+  <p>Prefer email? <a href="mailto:hello@tryowlbook.com"><b>hello@tryowlbook.com</b></a></p>
+ </div>
+ <form id="cf" novalidate>
+  <div class="row2"><label for="fn">Your name<input id="fn" name="name" required autocomplete="name"></label><label for="fb">Shop name<input id="fb" name="business" required autocomplete="organization"></label></div>
+  <div class="row2"><label for="fe">Email<input id="fe" name="email" type="email" required autocomplete="email"></label><label for="fcity">City<input id="fcity" name="city" placeholder="e.g. Leeds, UK" autocomplete="address-level2"></label></div>
+  <label for="fbk">Booking app <span>(optional)</span><input id="fbk" name="booking" placeholder="e.g. Booksy, Fresha, none yet"></label>
+  <label for="fw">Current website or Google Maps link <span>(optional)</span><input id="fw" name="website" inputmode="url"></label>
+  <input id="fh" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+  <p class="consent">We use your details only to reply to you. See the <a href="/privacy/">privacy policy</a>.</p>
+  <button class="btn" type="submit">Send me a free preview</button>
+  <div class="okmsg" id="fok" role="status" hidden></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div><b style="font:800 20px Outfit,sans-serif;color:var(--ink)">Owlbook</b><br>Websites for small businesses, built properly.</div>
+ <nav aria-label="Footer"><a href="/">Home</a><a href="/barber/">Example site</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+</div></footer>
+<script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRICE={usd:'$59',gbp:'£49'};
+let cur=/^en-gb/i.test(navigator.language||'')||/Europe\/London/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'gbp':'usd';
+const q=new URLSearchParams(location.search).get('m');if(q==='uk')cur='gbp';if(q==='us')cur='usd';
+function setCur(c){cur=c;$('pp').textContent=PRICE[c];document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)))}
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.c)));setCur(cur);
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){f.reportValidity();return}
+ if($('fh').value)return;
+ const v=id=>$(id).value.trim(),n=v('fn'),b=v('fb'),em=v('fe');
+ const body=`Name: ${n}\nShop: ${b}\nCity: ${v('fcity')}\nBooking app: ${v('fbk')}\nWebsite/Maps: ${v('fw')}\nEmail: ${em}\nPlan: Barbershop plan ${PRICE[cur]}/mo`;
+ const link=`mailto:hello@tryowlbook.com?subject=${encodeURIComponent('Barbershop preview for '+b)}&body=${encodeURIComponent(body)}`;
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ let ok=false;
+ try{const r=await fetch('https://formsubmit.co/ajax/hello@tryowlbook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  body:JSON.stringify({_subject:'Owlbook BARBER plan request: '+b,_template:'table',_captcha:'false',_replyto:em,name:n,business:b,type:'Barbershop',needs:'Barbershop plan '+PRICE[cur]+'/mo',city:v('fcity'),booking:v('fbk'),website:v('fw'),email:em,page:location.href})});
+  const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){}
+ $('fok').hidden=false;
+ if(ok){$('fok').innerHTML=`Thanks, ${esc(n)}. Your request is in. You'll get a reply at <b>${esc(em)}</b> within one working day.`;f.reset();btn.textContent='Sent ✓'}
+ else{$('fok').innerHTML=`Couldn't send automatically. <a href="${link}">Email it to us instead</a>.`;btn.disabled=false;btn.textContent='Send me a free preview'}
+});
+}</script>
+</body>
+</html>
