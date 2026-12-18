@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#fffaf0">
+<meta name="theme-color" content="#0f0e0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owlbook">
 <meta property="og:url" content="https://getowlbook.com/barbers/">
@@ -29,117 +29,217 @@
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/outfit.woff2) format('woff2')}
-/* Same voice and palette as the homepage: cream ground, ink, indigo accents, coral only on primary buttons. */
-:root{--bg:#fffaf0;--bg2:#f5efe2;--card:#fff;--ink:#17132b;--mute:#5b566e;--line:#e7dfcf;--indigo:#2b2170;--indigo2:#1d1650;--coral:#ff6a4d;--coral2:#e8512f;--onind:#fff7e6;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#12101c;--bg2:#1a1729;--card:#1d1a2e;--ink:#f4efe6;--mute:#b9b2c9;--line:#2f2a45;--indigo:#3b2f99;--indigo2:#251d66;color-scheme:dark}}
+/* Barbershop edition of Owlbook: dark shop-floor ground, warm brass accents, coral only on primary buttons, real shop photos. */
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1d1a16;--ink:#f3ede2;--mute:#b3aa9b;--line:#2e2a24;--brass:#d4af72;--coral:#ff6a4d;--coral2:#e8512f;--paper:#fffaf0;--pink:#17132b;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
-h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,4.8vw,58px);margin-bottom:14px}
 h3{font-size:21px;margin-bottom:6px;line-height:1.2}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
-section{padding-block:clamp(60px,8vw,104px)}
-.lead{color:var(--mute);font-size:19px;max-width:60ch;margin:0 0 36px}
-.btn{font:700 16px Inter,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:14px 22px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--coral2)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--ink)}
-.nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
-.nav b{font:800 22px Outfit,sans-serif;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+section{padding-block:clamp(64px,9vw,120px)}
+.eyebrow{font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 16px}
+.lead{color:var(--mute);font-size:19px;max-width:58ch;margin:0 0 36px}
+.btn{font:700 16px Inter,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:15px 26px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--coral2);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.nav b{font:800 22px Outfit,sans-serif}
 .nav a{text-decoration:none}
-.hero{padding-top:40px}
-.kicker{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo);background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:5px 12px;margin-bottom:22px}
-@media(prefers-color-scheme:dark){.kicker{color:#c9c2ff}}
-.hero h1{font-size:clamp(42px,6.6vw,82px);max-width:15ch;margin-bottom:22px}
-.hero .lead{font-size:20px}
+.nav .btn{min-height:42px;padding:10px 18px;font-size:15px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;transform:scale(1.04);animation:drift 22s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,14,12,.55) 0%,rgba(15,14,12,.35) 35%,rgba(15,14,12,.92) 78%,var(--bg) 100%),linear-gradient(90deg,rgba(15,14,12,.75),transparent 70%)}
+.hero h1{font-size:clamp(46px,7.6vw,104px);max-width:13ch;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero .lead{color:#ddd3c4;font-size:20px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;color:#d9cfbf;font-size:15px}
+.proof b{display:block;font:800 26px Outfit,sans-serif;color:var(--ink)}
+/* showcase: what a client sees */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.stack{position:relative;min-height:540px;max-width:560px}
+.phone{position:absolute;left:0;top:14px;width:min(255px,46%);aspect-ratio:9/19;border-radius:40px;background:#000;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px #3a352d}
+.screen{width:100%;height:100%;border-radius:31px;overflow:hidden;background:#12100d;position:relative;font-size:11px;line-height:1.4}
+.screen .top{position:relative;height:46%}
+.screen .top img{width:100%;height:100%;object-fit:cover}
+.screen .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#12100d)}
+.screen .t{position:absolute;left:14px;right:14px;bottom:10px;z-index:1}
+.screen .t b{font:800 22px/1 Outfit,sans-serif;display:block}
+.screen .t span{color:var(--brass);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.screen .bk{margin:10px 14px;background:var(--coral);color:#fff;text-align:center;border-radius:20px;padding:9px;font-weight:700}
+.screen .row{display:flex;justify-content:space-between;margin:0 14px;padding:8px 0;border-bottom:1px solid #2a261f;color:#d8cebf}
+.screen .row i{font-style:normal;color:var(--ink);font-weight:700}
+.screen .gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:10px 14px}
+.screen .gal img{aspect-ratio:1;object-fit:cover;border-radius:6px}
+.maps{position:absolute;right:0;top:70px;width:min(290px,52%);background:#fff;color:#202124;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;font:13px/1.45 Inter,Arial,sans-serif}
+.maps img{height:120px;width:100%;object-fit:cover}
+.maps .in{padding:12px 14px}
+.maps h4{margin:0;font:600 17px Inter,Arial,sans-serif}
+.maps .st{color:#5f6368}
+.maps .st b{color:#202124}
+.stars{color:#fbbc04;letter-spacing:1px}
+.maps .acts{display:flex;gap:6px;margin:10px 0}
+.maps .acts span{border:1px solid #dadce0;border-radius:16px;padding:4px 10px;color:#1a73e8;font-weight:600;font-size:12px}
+.maps .acts span:first-child{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.rev{border-top:1px solid #eee;padding-top:10px;margin-top:6px}
+.rev p{margin:2px 0}
+.reply{margin:8px 0 0 12px;padding:8px 10px;background:#f1f3f4;border-radius:10px;font-size:12px}
+.reply b{display:block;font-size:11.5px}
+.tagpill{position:absolute;z-index:2;background:var(--brass);color:#1a1510;font:700 12px Inter,sans-serif;border-radius:999px;padding:6px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.p1{left:-6px;top:0}.p2{right:10px;top:54px}.p3{right:20px;top:452px}
+.points{display:grid;gap:22px;margin-top:8px}
+.points>div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.points .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font:800 16px Outfit,sans-serif}
+.points p{color:var(--mute);margin:4px 0 0}
+/* photo band */
+.band{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.band figure{margin:0;position:relative;border-radius:20px;overflow:hidden}
+.band figure:first-child{grid-row:span 2}
+.band img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.band figure:hover img{transform:scale(1.04)}
+.band figcaption{position:absolute;left:14px;bottom:12px;font:600 14px Inter,sans-serif;background:rgba(15,14,12,.7);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+/* plan */
+.alt{background:var(--bg2)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;padding:0;margin:0;list-style:none}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.45em;width:15px;height:8px;border-left:2.5px solid var(--brass);border-bottom:2.5px solid var(--brass);transform:rotate(-45deg)}
+.list b{display:block}
+.list span{color:var(--mute)}
+.price{position:relative;border-radius:30px;overflow:hidden;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;isolation:isolate;border:1px solid var(--line)}
+.price>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35}
+.price::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,14,12,.95),rgba(15,14,12,.7))}
+.price .p{font:800 clamp(64px,9vw,104px) Outfit,sans-serif;line-height:1;color:var(--ink)}
+.price .p small{font:600 18px Inter,sans-serif;color:var(--mute)}
+.price ul{margin:16px 0 0;padding-left:20px;color:#ddd3c4}
+.price li{margin:4px 0}
+.price .fine{color:var(--mute);font-size:15px;margin-top:14px}
+.cur{margin-top:14px;font-size:14px;color:var(--mute)}
+.cur button{background:none;border:1px solid var(--line);color:inherit;border-radius:20px;padding:3px 10px;cursor:pointer;font:600 13px Inter,sans-serif}
+.cur button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
 .card p{color:var(--mute);margin:0}
-.card .n{font:800 15px Outfit,sans-serif;color:var(--coral2);display:block;margin-bottom:10px}
-.alt{background:var(--bg2)}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px;padding:0;margin:0;list-style:none}
-.list li{padding-left:30px;position:relative}
-.list li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
-.list b{display:block}
-.list span{color:var(--mute)}
-.price{background:var(--indigo2);color:var(--onind);border-radius:28px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
-.price h2{color:#fff}
-.price .p{font:800 clamp(56px,8vw,88px) Outfit,sans-serif;line-height:1}
-.price .p small{font:600 18px Inter,sans-serif;opacity:.8}
-.price ul{margin:16px 0 0;padding-left:20px}
-.price li{margin:4px 0}
-.price .fine{opacity:.75;font-size:15px;margin-top:14px}
-.cur{margin-top:14px;font-size:14px;opacity:.85}
-.cur button{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:20px;padding:3px 10px;cursor:pointer;font:600 13px Inter,sans-serif}
-.cur button[aria-pressed=true]{background:#fff;color:var(--indigo2)}
+.card .n{font:800 15px Outfit,sans-serif;color:var(--brass);display:block;margin-bottom:10px}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.rules div{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-details{border-bottom:1px solid var(--line);padding:16px 0}
+.rules div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--mute)}
+.rules b{color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
 details:first-child{border-top:1px solid var(--line)}
 summary{font-weight:600;cursor:pointer;font-size:18px}
 details p{color:var(--mute);margin:10px 0 0;max-width:64ch}
 form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 label span{font-weight:400;color:var(--mute)}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
+input{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus{outline:2px solid var(--brass);outline-offset:1px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .split{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
 .consent{font-size:14px;color:var(--mute);margin:0}
 .okmsg{font-size:15px}
-footer{padding-block:40px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line)}
+footer{padding-block:40px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:860px){.grid3,.price,.split,.list,.rules{grid-template-columns:1fr}}
-@media(max-width:520px){.row2{grid-template-columns:1fr}.ctas .btn{width:100%}}
+@media(max-width:900px){.show,.price,.split,.list,.rules,.grid3{grid-template-columns:1fr}.band{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}.band figure:first-child{grid-column:span 2;grid-row:auto}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.ctas .btn{width:100%}.stack{min-height:720px}.phone{width:60%}.maps{width:66%;top:250px}.p2{top:234px}.p3{top:655px;right:10px}.maps .acts span:nth-child(3){display:none}.hero{padding-bottom:48px}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a href="/"><b>Owlbook</b></a><a class="btn" href="#start">Free preview</a></header>
+<header class="nav"><div class="wrap"><a href="/"><b>Owlbook</b></a><a class="btn" href="#start">Free preview</a></div></header>
 <main>
-<section class="hero"><div class="wrap">
- <span class="kicker">For barbershops</span>
- <h1>Your barbershop on Google, looked after every month.</h1>
- <p class="lead">Most new clients find a barber on Google Maps, read the reviews, then tap "Book". We keep all three working for you: a website with your booking button, a Google profile that's up to date, and a reply to every new review. One monthly price. Cancel any month.</p>
- <div class="ctas"><a class="btn" href="#start">Get a free preview of your site</a><a class="btn ghost" href="/barber/">See an example barbershop site</a></div>
-</div></section>
+<section class="hero">
+ <img src="img/hero.webp" alt="A classic barbershop with leather chairs, wooden mirrors and a checkered floor" width="1600" height="2844" fetchpriority="high">
+ <div class="wrap">
+  <p class="eyebrow">Owlbook for barbershops</p>
+  <h1>Your shop, looking as good online as <em>your cuts.</em></h1>
+  <p class="lead">Most new clients pick a barber on their phone: Google Maps, the photos, the reviews. We make that first look count, and we keep it that way every month, so you can stay behind the chair.</p>
+  <div class="ctas"><a class="btn" href="#start">See a free preview of your shop</a><a class="btn ghost" href="#look">What clients will see</a></div>
+  <div class="proof"><div><b>$59</b>a month, all in</div><div><b>0</b>setup fee</div><div><b>2 days</b>max to answer a review</div></div>
+ </div>
+</section>
 
-<section class="alt"><div class="wrap">
- <h2>Three things that bring in walk-ins and bookings</h2>
- <p class="lead">You cut hair. We handle the online side, without you learning any tools.</p>
- <div class="grid3">
-  <div class="card"><span class="n">01 · Website</span><h3>A site that books</h3><p>Services and prices, your barbers, photos of real cuts, hours and a map. Your booking button is on every page. Built for phones.</p></div>
-  <div class="card"><span class="n">02 · Google profile</span><h3>Found on Maps</h3><p>We set up or tidy your Google Business Profile: hours, services, prices, photos and your booking link. Two new posts a month and holiday hours kept right.</p></div>
-  <div class="card"><span class="n">03 · Reviews</span><h3>Every review answered</h3><p>We reply to each new Google review within two working days, in your shop's voice. You also get a printable counter card that asks every client for a review.</p></div>
+<section id="look"><div class="wrap show">
+ <div><div class="stack" aria-hidden="true">
+  <span class="tagpill p1">Your website</span>
+  <div class="phone"><div class="screen">
+   <div class="top"><img src="img/crew.webp" alt=""><div class="t"><span>Est. 2016 · East London</span><b>Harbour Cuts</b></div></div>
+   <div class="bk">Book a chair</div>
+   <div class="row">Skin fade <i>£24</i></div>
+   <div class="row">Cut + beard <i>£32</i></div>
+   <div class="row">Hot towel shave <i>£20</i></div>
+   <div class="gal"><img src="img/fade.webp" alt=""><img src="img/chairs.webp" alt=""><img src="img/window.webp" alt=""></div>
+  </div></div>
+  <span class="tagpill p2">Your Google profile</span>
+  <div class="maps">
+   <img src="img/modern.webp" alt="">
+   <div class="in">
+    <h4>Harbour Cuts</h4>
+    <div class="st"><b>4.9</b> <span class="stars">★★★★★</span> (212) · Barber shop</div>
+    <div class="st">Open · Closes 7 pm</div>
+    <div class="acts"><span>Book</span><span>Directions</span><span>Call</span><span>Website</span></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>"Best fade I've had in years. Quick and no fuss."</p>
+     <div class="reply"><b>Response from the owner</b>Thanks Sam! See you in three weeks, same chair.</div></div>
+   </div>
+  </div>
+  <span class="tagpill p3">Every review answered</span>
+ </div><p class="note">Example shop. Harbour Cuts is our demo, not a real client.</p></div>
+
+ <div>
+  <p class="eyebrow">What clients see before they walk in</p>
+  <h2>Three screens decide if they book.</h2>
+  <p class="lead">We look after all three. You send photos from your phone, we do the rest.</p>
+  <div class="points">
+   <div><span class="n">1</span><div><h3>A website that feels like your shop</h3><p>Your photos, your barbers, your prices, and your booking button on every page. Built for phones, because that's where clients are.</p></div></div>
+   <div><span class="n">2</span><div><h3>A Google profile that's never out of date</h3><p>Hours, services, prices, fresh photos and two posts a month. Holiday hours fixed before the holiday, not after.</p></div></div>
+   <div><span class="n">3</span><div><h3>A reply under every review</h3><p>Within two working days, in your shop's voice. Good ones and bad ones, politely.</p></div></div>
+  </div>
  </div>
 </div></section>
 
+<section class="alt"><div class="wrap">
+ <p class="eyebrow">Built around your photos</p>
+ <h2>Your chairs. Your cuts. Your crew.</h2>
+ <p class="lead">No stock-photo barbers on your site. Send us 10 phone photos of your shop and your work, and we crop, colour and lay them out so the shop looks like it does on a good day.</p>
+ <div class="band">
+  <figure><img src="img/hero.webp" alt="Barbershop interior with two chairs" loading="lazy"><figcaption>The shop</figcaption></figure>
+  <figure><img src="img/fade.webp" alt="Close-up of a skin fade being cut with clippers" loading="lazy"><figcaption>The work</figcaption></figure>
+  <figure><img src="img/crew.webp" alt="Barbers at work on two clients" loading="lazy"><figcaption>The crew</figcaption></figure>
+  <figure><img src="img/window.webp" alt="Vintage barber chair by a bright window" loading="lazy"><figcaption>The chair</figcaption></figure>
+  <figure><img src="img/modern.webp" alt="Modern barbershop with pendant lights" loading="lazy"><figcaption>The vibe</figcaption></figure>
+ </div>
+ <p class="note">Photos on this page are free stock samples from Pexels. Your site uses your own.</p>
+</div></section>
+
 <section><div class="wrap">
- <h2>Everything in the plan</h2>
- <p class="lead">No setup fee. No contract. You own your domain.</p>
+ <p class="eyebrow">The plan</p>
+ <h2>Everything, for one monthly price</h2>
+ <p class="lead">No setup fee. No contract. Your domain and your Google profile stay in your name.</p>
  <ul class="list">
   <li><b>Barbershop website, up to 5 pages</b><span>Services and prices, team, gallery, find us, plus a contact form.</span></li>
   <li><b>Works with your booking app</b><span>Booksy, Fresha, Square, Setmore or similar. No app yet? We add a simple booking page.</span></li>
   <li><b>Google Business Profile set up and kept current</b><span>We work as a manager you invite. You stay the owner.</span></li>
-  <li><b>2 Google posts a month</b><span>A new cut, an opening time, a price change. Send us a photo by text or email.</span></li>
-  <li><b>Replies to every new Google review</b><span>Within two working days. Negative ones too, politely and without arguing.</span></li>
-  <li><b>Review counter card</b><span>A QR card to print for the counter and mirror. Same card for every client.</span></li>
+  <li><b>2 Google posts a month</b><span>A new cut, an opening time, a price change. Send a photo by text or email.</span></li>
+  <li><b>Replies to every new Google review</b><span>Within two working days. Serious complaints go to you first.</span></li>
+  <li><b>Review counter card</b><span>A QR card for the counter and mirror. Same card for every client.</span></li>
   <li><b>Small edits within two working days</b><span>New prices, new barber, holiday hours.</span></li>
-  <li><b>Hosting, HTTPS and backups</b><span>And a short monthly note: calls, direction requests and booking clicks from Google.</span></li>
+  <li><b>Hosting, HTTPS, backups and a monthly note</b><span>Calls, direction requests and booking clicks from Google, in plain words.</span></li>
  </ul>
-</div></section>
-
-<section><div class="wrap">
- <div class="price" id="price">
+ <div class="price" id="price" style="margin-top:56px">
+  <img src="img/chairs.webp" alt="" loading="lazy">
   <div>
    <h2>One plan. One price.</h2>
-   <p>The website, the Google profile and the review replies, together.</p>
    <ul><li>No setup fee</li><li>Cancel any month, no contract</li><li>Free preview of your site before you pay anything</li></ul>
-   <p class="fine">Prices in USD or GBP. Invoiced monthly. Your domain and your Google profile stay in your name.</p>
+   <p class="fine">Prices in USD or GBP. Invoiced monthly.</p>
   </div>
   <div>
    <div class="p"><span id="pp">$59</span><small> a month</small></div>
@@ -150,16 +250,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 </div></section>
 
 <section class="alt"><div class="wrap">
- <h2>How it works</h2>
+ <p class="eyebrow">How it works</p>
+ <h2>Live in about a week</h2>
  <div class="grid3" style="margin-top:28px">
   <div class="card"><span class="n">Step 1</span><h3>Free preview</h3><p>Tell us your shop name and city. Within one working day you get a link to a preview of your site.</p></div>
-  <div class="card"><span class="n">Step 2</span><h3>You say yes</h3><p>Send your prices and a few photos. You invite us as a manager on your Google profile. We go live within about a week.</p></div>
-  <div class="card"><span class="n">Step 3</span><h3>We look after it</h3><p>Posts, review replies and edits every month. You get one short note a month and nothing else to do.</p></div>
+  <div class="card"><span class="n">Step 2</span><h3>You say yes</h3><p>Send prices and photos. Invite us as a manager on your Google profile. We go live within about a week.</p></div>
+  <div class="card"><span class="n">Step 3</span><h3>We look after it</h3><p>Posts, review replies and edits every month. One short note a month, nothing else for you to do.</p></div>
  </div>
 </div></section>
 
 <section><div class="wrap">
- <h2>What we won't do</h2>
+ <p class="eyebrow">What we won't do</p>
+ <h2>No tricks that get shops banned</h2>
  <p class="lead">Some "Google experts" break Google's rules. That can get a profile suspended. We don't.</p>
  <div class="rules">
   <div><b>No fake or bought reviews.</b> Ever.</div>
@@ -171,17 +273,19 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 
 <section class="alt"><div class="wrap">
  <h2>Questions</h2>
- <div id="faq" style="margin-top:24px">
+ <div style="margin-top:24px">
   <details><summary>I already have a website. Do I still need this?</summary><p>Keep it if it works on phones and has a booking button. Then the plan is mainly Google profile and reviews, at the same price, and we fix small things on your site when needed. If your site is weak, we rebuild it as part of the plan.</p></details>
-  <details><summary>I already use Booksy or Fresha. Is that a problem?</summary><p>No. Keep it. We put your booking link on your website and on your Google profile, so more people reach it.</p></details>
-  <details><summary>Who answers my reviews?</summary><p>We do, in your shop's voice. You can read every reply, and tell us anything you want said differently. For a serious complaint, we ask you first.</p></details>
-  <details><summary>What if I cancel?</summary><p>Cancel any month by email. Your domain and Google profile are yours. We hand over the website files, and you can keep the site anywhere you like.</p></details>
+  <details><summary>I already use Booksy or Fresha. Is that a problem?</summary><p>No. Keep it. We put your booking link on your website and your Google profile, so more people reach it.</p></details>
+  <details><summary>I don't have good photos.</summary><p>Phone photos are fine. We tell you which 10 shots to take (the shop, each chair, a few fresh cuts, the front door) and we edit them.</p></details>
+  <details><summary>Who answers my reviews?</summary><p>We do, in your shop's voice. You can read every reply and tell us anything you want said differently. For a serious complaint, we ask you first.</p></details>
+  <details><summary>What if I cancel?</summary><p>Cancel any month by email. Your domain and Google profile are yours. We hand over the website files.</p></details>
   <details><summary>Do you work outside the US and UK?</summary><p>For now we work with barbershops in the US and UK. Everything is done by email or a short call.</p></details>
  </div>
 </div></section>
 
 <section id="start"><div class="wrap split">
  <div>
+  <p class="eyebrow">Free preview</p>
   <h2>See your shop's site first</h2>
   <p class="lead">Free and without obligation. No payment details needed. Reply within one working day.</p>
   <p>Prefer email? <a href="mailto:hello@tryowlbook.com"><b>hello@tryowlbook.com</b></a></p>
@@ -199,7 +303,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 </div></section>
 </main>
 <footer><div class="wrap">
- <div><b style="font:800 20px Outfit,sans-serif;color:var(--ink)">Owlbook</b><br>Websites for small businesses, built properly.</div>
+ <div><b style="font:800 20px Outfit,sans-serif;color:var(--ink)">Owlbook</b><br>Websites and Google profiles for barbershops. Sample photos: Pexels.</div>
  <nav aria-label="Footer"><a href="/">Home</a><a href="/barber/">Example site</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
 </div></footer>
 <script>{
