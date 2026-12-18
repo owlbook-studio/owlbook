@@ -116,14 +116,14 @@ footer b{font-family:"Big Shoulders Display",sans-serif;font-size:22px}
 <div class="disc">Demo website by <a href="/" style="color:inherit">Owlbook</a> · the shop, prices and contact details are made up</div>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><i></i>Harbour Cuts</a>
-  <nav><a href="#services">Prices</a><a href="#team">Barbers</a><a href="#visit">Find us</a></nav><div class="hcta"><span>01 555 0142</span><a class="btn" href="#book">Book now</a></div>
+  <nav><a href="#services">Prices</a><a href="#team">Barbers</a><a href="#visit">Find us</a></nav><div class="hcta"><span>020 7946 0142</span><a class="btn" href="#book">Book now</a></div>
 </div></header>
 
 <main id="top">
 <section class="wrap hero">
   <div>
     <h1>Fresh cut. Booked in 20 seconds.</h1>
-    <p class="sub">Classic and modern cuts, hot towel shaves and beard work in Dublin 2. Pick a time below, no phone calls needed.</p>
+    <p class="sub">Classic and modern cuts, hot towel shaves and beard work in London E1. Pick a time below, no phone calls needed.</p>
     <div class="book" id="book">
       <h2>Book a chair</h2>
       <div class="step">1. Service</div><div class="chips" id="svc"></div>
@@ -190,7 +190,7 @@ footer b{font-family:"Big Shoulders Display",sans-serif;font-size:22px}
   <div>
     <h2 class="sec">Prices</h2>
     <div class="menu" id="menu"></div>
-    <div class="deal"><div><b>Kids, students, 65+</b><span>€5 off any cut, Mon–Thu</span></div><div><b>Weddings and groups</b><span>4+ people, we open early for you. Ask in the chat.</span></div><div><b>Loyalty card</b><span>Every 8th cut is free</span></div></div>
+    <div class="deal"><div><b>Kids, students, 65+</b><span>£5 off any cut, Mon–Thu</span></div><div><b>Weddings and groups</b><span>4+ people, we open early for you. Ask in the chat.</span></div><div><b>Loyalty card</b><span>Every 8th cut is free</span></div></div>
   </div>
   <div id="team">
     <h2 class="sec">Barbers</h2>
@@ -199,9 +199,9 @@ footer b{font-family:"Big Shoulders Display",sans-serif;font-size:22px}
 </div></section>
 
 <section class="band" id="visit"><div class="wrap info">
-  <div><h3>Find us</h3><p style="margin:0">14 Harbour Lane<br>Dublin 2, Ireland<br>2 minutes from the Luas stop</p></div>
+  <div><h3>Find us</h3><p style="margin:0"><span data-local>14 Harbour Lane<br></span>London E1<br>2 minutes from the station</p></div>
   <div><h3>Opening hours</h3><div class="hours" id="hrs"></div></div>
-  <div><h3>Contact</h3><p style="margin:0">Phone: 01 555 0142<br>Email: hello@harbourcuts.example<br>Walk-ins welcome when a chair is free</p></div>
+  <div><h3>Contact</h3><p style="margin:0">Phone: 020 7946 0142<br>Email: hello@harbourcuts.example<br>Walk-ins welcome when a chair is free</p></div>
 </div></section>
 </main>
 
@@ -225,7 +225,7 @@ const SERVICES=[
  {id:'kids',name:'Kids cut (under 12)',min:25,price:18,note:'Patient barbers, no rush'}];
 const BARBERS=[
  {id:'any',name:'Any barber',role:'First free chair',c:'#5d5a55'},
- {id:'sean',name:'Seán',role:'Fades and modern cuts',days:'Tue–Sat',c:'#d3242c'},
+ {id:'sean',name:'Sean',role:'Fades and modern cuts',days:'Tue–Sat',c:'#d3242c'},
  {id:'tomas',name:'Tomas',role:'Beards and hot towel shaves',days:'Mon–Fri',c:'#1f4fa8'},
  {id:'aoife',name:'Aoife',role:'Classic cuts and kids',days:'Mon, Wed–Sat',c:'#151515'}];
 const HOURS=[['Mon','9:00–18:00'],['Tue','9:00–18:00'],['Wed','9:00–19:00'],['Thu','9:00–19:00'],['Fri','9:00–19:00'],['Sat','9:00–17:00'],['Sun','Closed']];
@@ -239,13 +239,13 @@ const closeHour=d=>({0:0,6:17,3:19,4:19,5:19}[d.getDay()]??18);
 function slots(d){const end=closeHour(d);if(!end)return[];const out=[];for(let h=9;h<end;h++)for(const m of[0,30])out.push(`${h}:${m?'30':'00'}`);return out}
 function taken(d,t){const key=d.toDateString()+t+st.brb;if(st.booked[key])return true;let s=(d.getDate()*97+parseInt(t)*31+(t.endsWith('30')?7:0)+st.brb.length*13)%100;const now=new Date();if(d.getTime()===today.getTime()){const [h,m]=t.split(':').map(Number);if(h*60+m<=now.getHours()*60+now.getMinutes()+15)return true}return s<38}
 function render(){
- $('svc').innerHTML=SERVICES.map(s=>`<button type="button" class="chip" data-v="${s.id}" aria-pressed="${st.svc===s.id}">${esc(s.name)}<small>${s.min} min · €${s.price}</small></button>`).join('');
+ $('svc').innerHTML=SERVICES.map(s=>`<button type="button" class="chip" data-v="${s.id}" aria-pressed="${st.svc===s.id}">${esc(s.name)}<small>${s.min} min · £${s.price}</small></button>`).join('');
  $('brb').innerHTML=BARBERS.map(b=>`<button type="button" class="chip" data-v="${b.id}" aria-pressed="${st.brb===b.id}">${esc(b.name)}</button>`).join('');
  $('day').innerHTML=days.map((d,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="${st.day===i}" ${slots(d).length?'':'disabled'}>${i===0?'Today':wd(d)}<small>${d.getDate()}</small></button>`).join('');
  const d=days[st.day],sl=slots(d);
  $('tm').innerHTML=sl.length?sl.map(t=>`<button type="button" class="chip" data-v="${t}" aria-pressed="${st.time===t}" ${taken(d,t)?'disabled':''}>${t}</button>`).join(''):'<span class="sum">Closed this day. Pick another.</span>';
  const s=SERVICES.find(x=>x.id===st.svc),b=BARBERS.find(x=>x.id===st.brb);
- $('sum').innerHTML=st.time?`<b>${esc(s.name)}</b> with <b>${esc(b.name)}</b>, ${st.day===0?'today':wd(d)+' '+d.getDate()} at <b>${st.time}</b> · ${s.min} min · <b>€${s.price}</b>`:'Pick a time to see your booking.';
+ $('sum').innerHTML=st.time?`<b>${esc(s.name)}</b> with <b>${esc(b.name)}</b>, ${st.day===0?'today':wd(d)+' '+d.getDate()} at <b>${st.time}</b> · ${s.min} min · <b>£${s.price}</b>`:'Pick a time to see your booking.';
  $('go').disabled=!st.time;
 }
 function firstOpenDay(){const i=days.findIndex(d=>slots(d).some(t=>!taken(d,t)));st.day=i<0?0:i}
@@ -259,37 +259,37 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.tr
  st.booked[d.toDateString()+st.time+st.brb]=1;
  $('ok').hidden=false;$('ok').innerHTML=`<h3>You're booked, ${esc(n.split(' ')[0])}!</h3><p>${esc(s.name)} with ${esc(b.name)}, ${st.day===0?'today':wd(d)+' '+d.getDate()} at ${st.time}. A text reminder goes to ${esc(p)} 24 hours before. Need to change it? Reply to the text.</p><p style="margin-top:6px;font-size:13px;opacity:.8">Demo: no real booking was made.</p>`;
  st.time=null;render()});
-$('menu').innerHTML=SERVICES.map(s=>`<div class="row"><b>${esc(s.name)}</b><span>${s.min} min</span><em>€${s.price}</em><p>${esc(s.note)}</p></div>`).join('');
+$('menu').innerHTML=SERVICES.map(s=>`<div class="row"><b>${esc(s.name)}</b><span>${s.min} min</span><em>£${s.price}</em><p>${esc(s.note)}</p></div>`).join('');
 $('tmz').innerHTML=BARBERS.slice(1).map(b=>`<div class="barber" style="display:flex;gap:14px;align-items:center"><div class="av" style="background:${b.c};margin:0">${esc(b.name[0])}</div><div><h3>${esc(b.name)}</h3><p>${esc(b.role)} · works ${esc(b.days)}</p></div></div>`).join('');
 const todayW=wd(today);
 $('hrs').innerHTML=HOURS.map(([d,h])=>`<span class="${d===todayW?'now':''}">${d}${d===todayW?' (today)':''}</span><span class="${d===todayW?'now':''}">${h}</span>`).join('');
 firstOpenDay();render();
 
 /* ---- chatbot: answers from the shop's own info ---- */
-const priceList=SERVICES.map(s=>`${s.name}: €${s.price} (${s.min} min)`).join('\n');
+const priceList=SERVICES.map(s=>`${s.name}: £${s.price} (${s.min} min)`).join('\n');
 const RULES=[
- {k:['price','cost','how much','€','euro','cheap','expensive'],a:()=>`Here are our prices:\n${priceList}`},
+ {k:['price','cost','how much','£','$','pound','dollar','cheap','expensive'],a:()=>`Here are our prices:\n${priceList}`},
  {k:['open','hour','close','time','today','sunday','saturday'],a:()=>`We're open:\n${HOURS.map(h=>h.join(' ')).join('\n')}`},
- {k:['where','address','location','find','parking','park','luas'],a:()=>'We are at 14 Harbour Lane, Dublin 2, two minutes from the Luas stop. There is paid street parking right outside.'},
- {k:['book','appointment','reserve','slot','availab','when','come','free','next','tomorrow','soon','earliest','space'],a:()=>{const out=[];for(const d of days){for(const t of slots(d)){if(!taken(d,t))out.push({d,t});if(out.length>=3)break}if(out.length>=3)break}if(!out.length)return 'We are fully booked this week, sorry! Call 01 555 0142 and we will try to squeeze you in.';const d0=out[0].d;const lbl=d=>d.getTime()===today.getTime()?'today':`${wd(d)} ${d.getDate()}`;return `The next free times are:\n${out.map(o=>`${lbl(o.d)} at ${o.t}`).join('\n')}\nWant to grab one? It takes about 20 seconds.`},go:true},
- {sp:1,k:['fade','skin'],a:()=>'A skin fade is €30 and takes about 45 minutes. Seán is our fade specialist.'},
- {sp:1,k:['beard','shave','razor','towel'],a:()=>'Beard trim is €15, cut + beard is €38, and a hot towel shave is €28. Tomas does most of our shaves.'},
- {sp:1,k:['kid','child',' son','my son','boy','girl','toddler'],a:()=>'Yes! Kids cuts (under 12) are €18. Aoife is great with little ones.'},
+ {k:['where','address','location','find','parking','park','station','tube'],a:()=>'We are in London E1, two minutes from the station. There is paid street parking right outside.'},
+ {k:['book','appointment','reserve','slot','availab','when','come','free','next','tomorrow','soon','earliest','space'],a:()=>{const out=[];for(const d of days){for(const t of slots(d)){if(!taken(d,t))out.push({d,t});if(out.length>=3)break}if(out.length>=3)break}if(!out.length)return 'We are fully booked this week, sorry! Call 020 7946 0142 and we will try to squeeze you in.';const d0=out[0].d;const lbl=d=>d.getTime()===today.getTime()?'today':`${wd(d)} ${d.getDate()}`;return `The next free times are:\n${out.map(o=>`${lbl(o.d)} at ${o.t}`).join('\n')}\nWant to grab one? It takes about 20 seconds.`},go:true},
+ {sp:1,k:['fade','skin'],a:()=>'A skin fade is £30 and takes about 45 minutes. Sean is our fade specialist.'},
+ {sp:1,k:['beard','shave','razor','towel'],a:()=>'Beard trim is £15, cut + beard is £38, and a hot towel shave is £28. Tomas does most of our shaves.'},
+ {sp:1,k:['kid','child',' son','my son','boy','girl','toddler'],a:()=>'Yes! Kids cuts (under 12) are £18. Aoife is great with little ones.'},
  {k:['pay','card','cash','revolut','apple'],a:()=>'We take cash, all cards, Apple Pay and Google Pay.'},
- {n:'Groups and weddings',sp:1,k:['wedding','group','stag','party','groom','friends','4 people','5 people'],a:()=>'We love groups! For 4 or more people (weddings, stag parties) we can open early just for you, with drinks. Leave your number here or call 01 555 0142 to plan it.'},
- {n:'Discounts',k:['discount','student','senior','pension','offer','deal','loyalty','cheaper'],a:()=>'Kids, students and 65+ get €5 off any cut, Monday to Thursday. And every 8th cut is free with our loyalty card.'},
+ {n:'Groups and weddings',sp:1,k:['wedding','group','stag','party','groom','friends','4 people','5 people'],a:()=>'We love groups! For 4 or more people (weddings, stag parties) we can open early just for you, with drinks. Leave your number here or call 020 7946 0142 to plan it.'},
+ {n:'Discounts',k:['discount','student','senior','pension','offer','deal','loyalty','cheaper'],a:()=>'Kids, students and 65+ get £5 off any cut, Monday to Thursday. And every 8th cut is free with our loyalty card.'},
  {k:['walk','without'],a:()=>'Walk-ins are welcome when a chair is free, but booking guarantees your time.'},
- {k:['cancel','change','late','resched'],a:()=>'No problem: reply to your reminder text or call 01 555 0142. Please let us know at least 2 hours before.'},
+ {k:['cancel','change','late','resched'],a:()=>'No problem: reply to your reminder text or call 020 7946 0142. Please let us know at least 2 hours before.'},
  {k:['hello','hi','hey','yo','sup','hiya','heya','howdy','good morning','good evening','howya'],a:()=>'Hi! How can I help? I can tell you prices, opening hours, where we are, or help you book.'},
  {k:['thank','cheers','great'],a:()=>'You\'re welcome. See you in the chair!'},
- {n:'A real person',sp:1,k:['human','person','someone','staff','real person','speak','talk to','manager','owner','call me','phone me','ring me','barber call'],a:()=>{waitingPhone=true;return 'Of course! You can call us on 01 555 0142 (Mon–Sat), or type your mobile number here and a barber will text you back.'}},
+ {n:'A real person',sp:1,k:['human','person','someone','staff','real person','speak','talk to','manager','owner','call me','phone me','ring me','barber call'],a:()=>{waitingPhone=true;return 'Of course! You can call us on 020 7946 0142 (Mon–Sat), or type your mobile number here and a barber will text you back.'}},
  {n:'Help',k:['help','question','problem','support','assist'],a:()=>'Happy to help! What do you need? Pick one below, or just type your question.',opts:['Prices','Free times','Opening hours','Where we are'],human:true}];
 const QUICK=['Prices','Opening hours','Where are you?','Book a cut'];
 const NAMES=['Prices','Opening hours','Where we are','Free times','Skin fade','Beards and shaves','Kids cuts','Paying','Groups and weddings','Discounts','Walk-ins','Cancel or change','Hello','Thanks'];
 RULES.forEach((r,i)=>r.n=r.n||NAMES[i]);
-const words=t=>t.toLowerCase().replace(/[^a-z0-9€ ]/g,' ').split(/\s+/).filter(Boolean);
+const words=t=>t.toLowerCase().replace(/[^a-z0-9£$ ]/g,' ').split(/\s+/).filter(Boolean);
 function lev(x,y){if(Math.abs(x.length-y.length)>1)return 9;const d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]}
-function hit(k,t,ws){if(k.includes(' ')||k==='€')return t.includes(k.trim());if(k.length<=3)return ws.includes(k);return ws.some(w=>w.startsWith(k))||t.includes(k)}
+function hit(k,t,ws){if(k.includes(' ')||(k==='£'||k==='$'))return t.includes(k.trim());if(k.length<=3)return ws.includes(k);return ws.some(w=>w.startsWith(k))||t.includes(k)}
 function near(k,ws){if(k.includes(' ')||k.length<5)return false;return ws.some(w=>w.length>=5&&lev(w.slice(0,k.length+1),k)<=1)}
 function answer(q){const t=' '+q.toLowerCase()+' ',ws=words(q);let best=null,score=0;
  for(const r of RULES){let s=r.k.filter(k=>hit(k,t,ws)).length;if(s&&r.sp)s+=0.5;if(s>score){score=s;best=r}}
@@ -304,7 +304,7 @@ function btn(label,fn,primary){const b=document.createElement('button');b.type='
 function ask(q){add(q,'me');const r=answer(q);const t=add('typing…','bot typing');setTimeout(()=>{t.classList.remove('typing');t.textContent=r.a();const box=$('msgs');
  if(r.go)box.appendChild(btn('Go to booking',()=>{$('chat').hidden=true;$('book').scrollIntoView({behavior:'smooth'})},true));
  if(r.opts){const row=document.createElement('div');row.className='chips';row.style.alignSelf='flex-start';r.opts.forEach(o=>row.appendChild(btn(o,()=>ask(o))));box.appendChild(row)}
- if(r.human||r.more)box.appendChild(btn('Talk to a person',()=>{add('Talk to a person','me');waitingPhone=true;const m=add('typing…','bot typing');setTimeout(()=>{m.classList.remove('typing');m.textContent='Sure! Call us on 01 555 0142 (Mon–Sat), or type your mobile number here and a barber will text you back.';box.scrollTop=box.scrollHeight},600)},true));
+ if(r.human||r.more)box.appendChild(btn('Talk to a person',()=>{add('Talk to a person','me');waitingPhone=true;const m=add('typing…','bot typing');setTimeout(()=>{m.classList.remove('typing');m.textContent='Sure! Call us on 020 7946 0142 (Mon–Sat), or type your mobile number here and a barber will text you back.';box.scrollTop=box.scrollHeight},600)},true));
  box.scrollTop=box.scrollHeight},650)}
 $('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
 $('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
@@ -314,6 +314,6 @@ $('fab').addEventListener('click',()=>{const c=$('chat');c.hidden=!c.hidden;if(!
 $('x').addEventListener('click',()=>{$('chat').hidden=true});
 }</script>
 
-<script>window.OWL_DEMO={name:"Harbour Cuts",city:["Dublin 2, Ireland","Dublin 2"]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Harbour Cuts",city:["London E1"],tel:"020 7946 0142",us:[["£","$"]]}</script><script src="../personalize.js"></script>
 </body>
 </html>

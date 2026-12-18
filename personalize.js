@@ -3,7 +3,8 @@
    ?b=Business+Name&c=City (unlisted personal previews): swaps in the name and city,
    adds noindex, and shows a top bar with "Approve this preview" and "Ask a question".
    Optional: &p=Phone shows the lead's own number on [data-phone] links (otherwise a neutral
-   "Call us" in personal previews, so nobody sees a foreign demo number); &m=us|uk sets the
+   "Call us" in personal previews, so nobody sees a foreign demo number); OWL_DEMO.tel (demo number in plain text,
+   e.g. chat answers) is swapped for &p= too; &m=us|uk sets the
    market (guessed from c= when missing, e.g. "Austin, TX") and applies OWL_DEMO.us word swaps.
    In personal previews with a city, [data-local] bits (demo street, demo suburbs) are hidden. */
 (function(){
@@ -17,7 +18,7 @@
  if(mk!=='us'&&mk!=='uk'){var st=(c.match(/,\s*([A-Za-z]{2})\.?$/)||[])[1];mk=(st&&ST.indexOf(st.toUpperCase())>-1)||USC.test(c)?'us':'uk'}
  var us=personal&&mk==='us';
  var kind=(location.pathname.split('/')[1]||'demo');
- var pairs=[];if(personal){pairs.push([cfg.name,b]);if(c&&cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c])});if(us&&cfg.us)pairs=pairs.concat(cfg.us)}
+ var pairs=[];if(personal){pairs.push([cfg.name,b]);if(c&&cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c])});if(ph&&cfg.tel)[].concat(cfg.tel).forEach(function(x){pairs.push([x,ph])});if(us&&cfg.us)pairs=pairs.concat(cfg.us)}
  function fix(s){pairs.forEach(function(p){s=s.split(p[0]).join(p[1])});return s}
  function walk(n){if(!pairs.length)return;if(n.nodeType===3){var v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||(n.hasAttribute&&n.hasAttribute('data-owl')))return;
@@ -46,11 +47,16 @@
    document.body.insertBefore(bar,document.body.firstChild);
    new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(walk);if(x.type==='characterData')walk(x.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
   }else{
-   var foot=el('div','position:fixed;left:12px;bottom:12px;z-index:98;max-width:calc(100% - 24px);background:#2b2170;color:#fff3d1;font:600 13.5px/1.35 system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;flex-wrap:wrap');
+   var foot=el('div','position:fixed;left:12px;bottom:12px;z-index:19;max-width:calc(100% - 24px);background:#2b2170;color:#fff3d1;font:600 13.5px/1.35 system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;flex-wrap:wrap');
    foot.appendChild(el('span','','Demo site by Owlbook. Want one like it?'));
    var go=el('a',BTN+'background:#ff6a4d;color:#fff','Free preview');go.href='https://getowlbook.com/?from='+encodeURIComponent(kind)+'#contact';
    var x=el('button','background:none;border:0;color:#fff3d1;font:700 16px system-ui;cursor:pointer;padding:2px 6px','×');x.setAttribute('aria-label','Hide');x.onclick=function(){foot.remove()};
    foot.appendChild(go);foot.appendChild(x);document.body.appendChild(foot);
+   // never cover the demo's own chat button (.fab): on narrow screens lift the bar above it
+   var fab=document.querySelector('.fab');
+   function lift(){if(!fab||!foot.isConnected)return;foot.style.bottom='12px';var a=foot.getBoundingClientRect(),f=fab.getBoundingClientRect();
+    if(a.right>f.left&&a.left<f.right&&a.bottom>f.top&&a.top<f.bottom)foot.style.bottom=(innerHeight-f.top+8)+'px'}
+   lift();addEventListener('resize',lift);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
