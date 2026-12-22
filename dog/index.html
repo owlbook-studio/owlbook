@@ -125,7 +125,7 @@ footer b{font-family:"Baloo 2",sans-serif;font-size:22px}
 <header><div class="wrap nav">
   <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="20" r="8" fill="#e0663a"/><circle cx="8" cy="11" r="4" fill="#e0663a"/><circle cx="15" cy="7" r="4" fill="#e0663a"/><circle cx="22" cy="7" r="4" fill="#e0663a"/><circle cx="28" cy="12" r="4" fill="#e0663a"/></svg>Waggle &amp; Wash</a>
   <nav><a href="#prices">Prices</a><a href="#gallery">Before and after</a><a href="#first">First visit</a><a href="#visit">Find us</a></nav>
-  <div class="hcta"><span>01273 960 321</span><a class="btn" href="#book">Book a groom</a></div>
+  <div class="hcta"><span data-phone="" data-phone-hide>01273 960 321</span><a class="btn" href="#book">Book a groom</a></div>
 </div></header>
 
 <main id="top">
@@ -133,7 +133,7 @@ footer b{font-family:"Baloo 2",sans-serif;font-size:22px}
   <div>
     <h1>Happy dogs, fresh coats.</h1>
     <p class="sub">Gentle dog grooming in Brighton for every size, from chihuahuas to great danes. Calm room for nervous dogs. Book in under a minute.</p>
-    <div class="facts"><span><b>Open</b> Tue–Sat 9:00–17:00</span><span><b>Where</b> Central Brighton</span><span><b>Call</b> 01273 960 321</span></div>
+    <div class="facts"><span><b>Open</b> Tue–Sat 9:00–17:00</span><span><b>Where</b> Central Brighton</span><span data-phone-only><b>Call</b> <i data-phone="" style="font-style:normal">01273 960 321</i></span></div>
     <div class="book" id="book">
       <h2>Book a groom</h2>
       <div class="step">1. How big is your dog?</div><div class="chips" id="size"></div>
@@ -185,7 +185,7 @@ footer b{font-family:"Baloo 2",sans-serif;font-size:22px}
 <section class="band" id="visit"><div class="wrap info">
   <div><h3>Find us</h3><p><span data-local>12 Kensington Gardens<br></span>Brighton BN1 4AL<br>Parking behind the building</p></div>
   <div><h3>Opening hours</h3><p>Tue–Fri 9:00–17:00<br>Sat 9:00–15:00<br>Sun–Mon closed</p></div>
-  <div><h3>Contact</h3><p>01273 960 321<br>hello@waggleandwash.example<br>Pay by card or cash</p></div>
+  <div><h3>Contact</h3><p><span data-phone-only><span data-phone="">01273 960 321</span><br></span>hello@waggleandwash.example<br>Pay by card or cash</p></div>
 </div></section>
 </main>
 
@@ -311,6 +311,8 @@ $('fab').addEventListener('click',()=>{const c=$('chat');c.hidden=!c.hidden;if(!
 $('x').addEventListener('click',()=>{$('chat').hidden=true});
 }</script>
 
-<script>window.OWL_DEMO={name:"Waggle & Wash",city:["Brighton BN1 4AL","Central Brighton","central Brighton","Brighton"],tel:"01273 960 321",us:[["£","$"],["07700 900123","(555) 123-4567"]]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Waggle & Wash",city:["Brighton BN1 4AL","Central Brighton","central Brighton","Brighton"],tel:"01273 960 321",
+ noTel:[["or call 01273 960 321","or ask here in the chat"],["Call us on 01273 960 321 (Tue–Sat), or type your mobile number here","Type your mobile number here"]],
+ us:[["£","$"],["07700 900123","(555) 123-4567"],["under 10 kg","under 22 lb"],["10–25 kg","22–55 lb"],["25–40 kg","55–90 lb"],["over 40 kg","over 90 lb"],["record, a lead,","record, a leash,"],["record and a lead.","record and a leash."],["specialises","specializes"]]}</script><script src="../personalize.js"></script>
 </body>
 </html>
