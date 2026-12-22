@@ -164,7 +164,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   <h1>Your shop, looking as good online as <em>your cuts.</em></h1>
   <p class="lead">Most new clients pick a barber on their phone: Google Maps, the photos, the reviews. We make that first look count, and we keep it that way every month, so you can stay behind the chair.</p>
   <div class="ctas"><a class="btn" href="#start">See a free preview of your shop</a><a class="btn ghost" href="#look">What clients will see</a></div>
-  <div class="proof"><div><b>$59</b>a month, all in</div><div><b>0</b>setup fee</div><div><b>2 days</b>max to answer a review</div></div>
+  <div class="proof"><div><b id="pp2">$59</b>a month, all in</div><div><b>0</b>setup fee</div><div><b>2 days</b>max to answer a review</div></div>
  </div>
 </section>
 
@@ -174,9 +174,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   <div class="phone"><div class="screen">
    <div class="top"><img src="img/crew.webp" alt=""><div class="t"><span>Est. 2016 · East London</span><b>Harbour Cuts</b></div></div>
    <div class="bk">Book a chair</div>
-   <div class="row">Skin fade <i>£24</i></div>
-   <div class="row">Cut + beard <i>£32</i></div>
-   <div class="row">Hot towel shave <i>£20</i></div>
+   <div class="row">Skin fade <i>£30</i></div>
+   <div class="row">Cut + beard <i>£38</i></div>
+   <div class="row">Hot towel shave <i>£28</i></div>
    <div class="gal"><img src="img/fade.webp" alt=""><img src="img/chairs.webp" alt=""><img src="img/window.webp" alt=""></div>
   </div></div>
   <span class="tagpill p2">Your Google profile</span>
@@ -253,7 +253,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  <p class="eyebrow">How it works</p>
  <h2>Live in about a week</h2>
  <div class="grid3" style="margin-top:28px">
-  <div class="card"><span class="n">Step 1</span><h3>Free preview</h3><p>Tell us your shop name and city. Within one working day you get a link to a preview of your site.</p></div>
+  <div class="card"><span class="n">Step 1</span><h3>Free preview</h3><p>Tell us your shop name and city. Usually within 3 working days you get a link to a preview of your site.</p></div>
   <div class="card"><span class="n">Step 2</span><h3>You say yes</h3><p>Send prices and photos. Invite us as a manager on your Google profile. We go live within about a week.</p></div>
   <div class="card"><span class="n">Step 3</span><h3>We look after it</h3><p>Posts, review replies and edits every month. One short note a month, nothing else for you to do.</p></div>
  </div>
@@ -304,7 +304,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 </main>
 <footer><div class="wrap">
  <div><b style="font:800 20px Outfit,sans-serif;color:var(--ink)">Owlbook</b><br>Websites and Google profiles for barbershops. Sample photos: Pexels.</div>
- <nav aria-label="Footer"><a href="/">Home</a><a href="/barber/">Example site</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+ <nav aria-label="Footer"><a href="/">Home</a><a href="/barber/?from=barbers">Example site</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
 </div></footer>
 <script>{
 const $=id=>document.getElementById(id);
@@ -312,7 +312,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PRICE={usd:'$59',gbp:'£49'};
 let cur=/^en-gb/i.test(navigator.language||'')||/Europe\/London/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'gbp':'usd';
 const q=new URLSearchParams(location.search).get('m');if(q==='uk')cur='gbp';if(q==='us')cur='usd';
-function setCur(c){cur=c;$('pp').textContent=PRICE[c];document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)))}
+function setCur(c){cur=c;$('pp').textContent=PRICE[c];$('pp2').textContent=PRICE[c];document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)))}
 document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.c)));setCur(cur);
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(!f.checkValidity()){f.reportValidity();return}
