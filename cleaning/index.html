@@ -137,13 +137,13 @@ footer b{font-family:Fredoka,sans-serif;font-size:20px}
 <div class="top">
   <div class="wrap nav">
     <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 L31 15 V30 H3 V15Z" fill="#fff" stroke="#06281f" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 13 l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#12b886"/></svg>Fresh Nest Cleaning</a>
-    <nav><a href="#quote">Instant price</a><a href="#how">How it works</a><a href="#area">Areas</a></nav><div class="hcta"><span>0161 496 0199</span><a class="hbtn" href="#quote">Get my price</a></div>
+    <nav><a href="#quote">Instant price</a><a href="#how">How it works</a><a href="#area">Areas</a></nav><div class="hcta"><span data-phone="" data-phone-hide>0161 496 0199</span><a class="hbtn" href="#quote">Get my price</a></div>
   </div>
   <div class="wrap hero" id="top">
     <h1>See your cleaning price in 10 seconds</h1>
-    <p class="sub">Home, deep and end-of-tenancy cleans across Manchester. Tap your number of rooms and see the exact price. No hidden extras.</p>
+    <p class="sub">Home, deep and end-of-tenancy cleans across <span id="hcity">Manchester</span>. Tap your number of rooms and see the exact price. No hidden extras.</p>
     <div class="ctas"><a class="btn" href="#quote">Calculate my price</a><button type="button" class="btn ghost" id="bk">Book a clean</button></div>
-    <p class="call">Prefer to talk? Call <b>0161 496 0199</b> or <button type="button" id="cb">get a call back</button></p>
+    <p class="call">Prefer to talk? <span data-phone-only>Call <b data-phone="">0161 496 0199</b> or </span><button type="button" id="cb">get a call back</button></p>
   </div>
 </div>
 
@@ -204,7 +204,7 @@ footer b{font-family:Fredoka,sans-serif;font-size:20px}
 <section class="band" id="area"><div class="wrap info">
   <div><h3>Areas we cover</h3><p id="areatxt">Manchester, Salford, Stockport and Trafford. Postcodes M, SK and most of WA14–WA15.</p></div>
   <div><h3>Opening hours</h3><p>Cleans Mon–Sat, 8:00–18:00<br>Office phone Mon–Fri, 9:00–17:00</p></div>
-  <div><h3>Contact</h3><p><span id="ctel">0161 496 0199<br></span>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
+  <div><h3>Contact</h3><p><span data-phone-only><span data-phone="">0161 496 0199</span><br></span>hello@freshnest.example<br>Insured and DBS-checked cleaners</p></div>
 </div></section>
 </main>
 
@@ -227,10 +227,10 @@ const TYPES=[
 const EXTRAS=[{id:'oven',name:'Oven clean',p:40},{id:'fridge',name:'Inside fridge',p:20},{id:'win',name:'Inside windows',p:25},{id:'carpet',name:'Carpet steam (per room)',p:30,perBed:true},{id:'iron',name:'Ironing (1 hour)',p:18},{id:'balc',name:'Balcony or patio',p:15}];
 const FREQ=[{id:'once',name:'One-off',d:0},{id:'month',name:'Monthly',d:5},{id:'fort',name:'Every 2 weeks',d:10},{id:'week',name:'Weekly',d:15}];
 const AREAS=['M','SK','WA14','WA15'];
-/* personal preview (?b=&c=): the lead's own town, so any postcode or ZIP is accepted and the Manchester areas/number are hidden */
-const LOCAL=(()=>{const q=new URLSearchParams(location.search);return q.get('b')&&q.get('c')?q.get('c').trim().slice(0,40):''})();
+/* personal preview (?b=&c=): the lead's own town, so any postcode or ZIP is accepted and the Manchester areas are hidden */
+const LOCAL=(()=>{const q=new URLSearchParams(location.search);return (q.get('b')||'').trim()?(q.get('c')||'').trim().slice(0,40)||'your town':''})();
 const $=id=>document.getElementById(id);
-if(LOCAL){$('areatxt').textContent=LOCAL+' and the surrounding area. Type your postcode or ZIP in the booking form to check.';$('ctel').remove();$('pc').placeholder='Your postcode or ZIP'}
+if(LOCAL){$('hcity').textContent=LOCAL;$('areatxt').textContent='We cover '+LOCAL+' and the surrounding area. Type your postcode or ZIP in the booking form to check.';$('pc').placeholder='Your postcode or ZIP'}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={type:'reg',bed:2,bath:1,ex:new Set(),freq:'once'};
 const pad=n=>String(n).padStart(2,'0');
@@ -330,6 +330,8 @@ $('fab').addEventListener('click',()=>{const c=$('chat');c.hidden=!c.hidden;if(!
 $('x').addEventListener('click',()=>{$('chat').hidden=true});
 }</script>
 
-<script>window.OWL_DEMO={name:"Fresh Nest",city:"",us:[["£","$"]]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:["Fresh Nest Cleaning","Fresh Nest"],city:"",tel:"0161 496 0199",
+ noTel:[["get a call back","Get a call back"],["or call 0161 496 0199","or ask here in the chat"],["Call us on 0161 496 0199 (Mon–Fri, 9:00–17:00), or type your mobile number here","Type your mobile number here"]],
+ us:[["£","$"],["End of tenancy","Move-out clean"],["end-of-tenancy","move-out"],["end of tenancy","move-out clean"],["Checklist that letting agents use","Checklist that landlords use"],["checklist letting agents use","checklist landlords use"],["if your agent flags","if your landlord flags"],["If your agent flags","If your landlord flags"],["DBS-checked","background-checked"],["Skirting boards","Baseboards"],["skirting","baseboards"],["Limescale","Hard-water stain"],["limescale","hard-water stains"],["postcode or ZIP","ZIP code"],["Postcode","ZIP code"],["postcode","ZIP code"],["07700 900123","(555) 123-4567"]]}</script><script src="../personalize.js"></script>
 </body>
 </html>

@@ -6,7 +6,9 @@
    "Call us" in personal previews, so nobody sees a foreign demo number); OWL_DEMO.tel (demo number in plain text,
    e.g. chat answers) is swapped for &p= too; &m=us|uk sets the
    market (guessed from c= when missing, e.g. "Austin, TX") and applies OWL_DEMO.us word swaps.
-   In personal previews with a city, [data-local] bits (demo street, demo suburbs) are hidden. */
+   Outreach links should always carry &m=us for US leads: a town without its state can't be guessed.
+   In personal previews [data-local] bits (demo street, demo suburbs) are hidden, and a missing c= becomes "your area".
+   Without &p=, [data-phone-only] bits are hidden and OWL_DEMO.noTel swaps the chat answers that quote the demo number. */
 (function(){
  var MAIL='hello@tryowlbook.com';
  var q=new URLSearchParams(location.search),b=(q.get('b')||'').trim().slice(0,60),c=(q.get('c')||'').trim().slice(0,40);
@@ -18,7 +20,7 @@
  if(mk!=='us'&&mk!=='uk'){var st=(c.match(/,\s*([A-Za-z]{2})\.?$/)||[])[1];mk=(st&&ST.indexOf(st.toUpperCase())>-1)||USC.test(c)?'us':'uk'}
  var us=personal&&mk==='us';
  var kind=(location.pathname.split('/')[1]||'demo');
- var pairs=[];if(personal){pairs.push([cfg.name,b]);if(c&&cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c])});if(ph&&cfg.tel)[].concat(cfg.tel).forEach(function(x){pairs.push([x,ph])});if(us&&cfg.us)pairs=pairs.concat(cfg.us)}
+ var pairs=[];if(personal){[].concat(cfg.name).forEach(function(x){pairs.push([x,b])});if(!c&&cfg.noCity)pairs=pairs.concat(cfg.noCity);if(cfg.city)[].concat(cfg.city).forEach(function(x){if(x)pairs.push([x,c||'your area'])});if(!ph&&cfg.noTel)pairs=pairs.concat(cfg.noTel);if(ph&&cfg.tel)[].concat(cfg.tel).forEach(function(x){pairs.push([x,ph])});if(us&&cfg.us)pairs=pairs.concat(cfg.us)}
  function fix(s){pairs.forEach(function(p){s=s.split(p[0]).join(p[1])});return s}
  function walk(n){if(!pairs.length)return;if(n.nodeType===3){var v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||(n.hasAttribute&&n.hasAttribute('data-owl')))return;
@@ -35,7 +37,8 @@
     else if(a.hasAttribute('data-phone-hide'))a.style.display='none';
     else{a.href='#'+(a.getAttribute('data-phone-alt')||'top');a.textContent=a.getAttribute('data-phone-none')||'Call us'}
     a.setAttribute('data-owl','')});
-   if(c)document.querySelectorAll('[data-local]').forEach(function(e){e.style.display='none'});
+   if(!ph)document.querySelectorAll('[data-phone-only]').forEach(function(e){e.style.display='none'});
+   document.querySelectorAll('[data-local]').forEach(function(e){e.style.display='none'});
    document.title=fix(document.title);walk(document.body);
    var bar=el('div','position:sticky;top:0;z-index:99;background:#2b2170;color:#fff3d1;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px');
    bar.appendChild(el('span','margin-right:6px','Free preview made for '+b+' by Owlbook.'));

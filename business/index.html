@@ -95,7 +95,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <div class="disc">Demo website by <a href="/">Owlbook</a> · the company, prices and contact details are made up</div>
 <header class="hdr"><div class="wrap nav">
- <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ffd23f"/><path d="M17 4l-8 13h5l-1 9 8-13h-5z" fill="#0f1d3a"/></svg>Brightside Electric</a>
+ <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ffd23f"/><path id="logomark" d="M17 4l-8 13h5l-1 9 8-13h-5z" fill="#0f1d3a"/></svg>Brightside Electric</a>
  <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
  <a class="btn" href="#quote">Get a free quote</a>
 </div></header>
@@ -104,10 +104,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="hero"><div class="wrap">
  <div>
   <div class="pill"><i></i>Taking bookings this week in Leeds</div>
-  <h1>Electrical work, done <span>right the first time.</span></h1>
-  <p>Rewires, fuse boards, EV chargers and fault finding for homes and small businesses across Leeds. Fixed quotes, tidy work, certified on completion.</p>
+  <h1><i id="h1a" style="font-style:normal">Electrical work, done</i> <span id="h1b">right the first time.</span></h1>
+  <p id="herop">Rewires, fuse boards, EV chargers and fault finding for homes and small businesses across Leeds. Fixed quotes, tidy work, certified on completion.</p>
   <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="tel:01134960148" data-phone="Call " data-phone-alt="quote" data-phone-none="Call us">Call 0113 496 0148</a></div>
-  <div class="badges"><span>Fully insured</span><span>Fixed written quotes</span><span>12-month guarantee</span></div>
+  <div class="badges" id="badges"><span>Fully insured</span><span>Fixed written quotes</span><span>12-month guarantee</span></div>
  </div>
  <svg class="house" viewBox="0 0 480 400" aria-hidden="true">
   <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
@@ -118,31 +118,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <path d="M90 360V190l150-100 150 100v170z" fill="#223a6b"/>
   <path d="M70 200l170-114 170 114" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="300" y="110" width="30" height="50" fill="#223a6b"/>
-  <rect x="130" y="220" width="70" height="60" rx="6" fill="#ffd23f"/><path d="M165 220v60M130 250h70" stroke="#223a6b" stroke-width="5"/>
+  <g id="front"><rect x="130" y="220" width="70" height="60" rx="6" fill="#ffd23f"/><path d="M165 220v60M130 250h70" stroke="#223a6b" stroke-width="5"/>
   <rect x="280" y="220" width="70" height="60" rx="6" fill="#ffd23f"/><path d="M315 220v60M280 250h70" stroke="#223a6b" stroke-width="5"/>
-  <rect x="210" y="290" width="60" height="70" rx="5" fill="#0f1d3a"/><circle cx="258" cy="328" r="4" fill="#ffd23f"/>
-  <circle cx="240" cy="160" r="22" fill="#ffd23f"/><path d="M243 146l-9 15h6l-2 12 9-15h-6z" fill="#0f1d3a"/>
-  <rect x="398" y="300" width="26" height="60" rx="5" fill="#fff"/><rect x="404" y="308" width="14" height="14" rx="3" fill="#4ade80"/><path d="M424 330q22 0 22 30" fill="none" stroke="#fff" stroke-width="4"/>
+  <rect x="210" y="290" width="60" height="70" rx="5" fill="#0f1d3a"/><circle cx="258" cy="328" r="4" fill="#ffd23f"/></g>
+  <circle cx="240" cy="160" r="22" fill="#ffd23f"/><path id="housemark" d="M243 146l-9 15h6l-2 12 9-15h-6z" fill="#0f1d3a"/>
+  <g id="charger"><rect x="398" y="300" width="26" height="60" rx="5" fill="#fff"/><rect x="404" y="308" width="14" height="14" rx="3" fill="#4ade80"/><path d="M424 330q22 0 22 30" fill="none" stroke="#fff" stroke-width="4"/></g>
  </svg>
 </div></section>
 
 <section class="band" id="services"><div class="wrap">
  <h2>What we do</h2>
- <p class="lead">From a broken socket to a full rewire. Every job gets a written, fixed quote before we start.</p>
+ <p class="lead" id="svclead">From a broken socket to a full rewire. Every job gets a written, fixed quote before we start.</p>
  <div class="svc" id="svc"></div>
 </div></section>
 
 <section class="stats"><div class="wrap">
- <div><b>15+</b><span>years on the tools</span></div><div><b>24h</b><span>quote turnaround</span></div><div><b>12 mo</b><span>guarantee on all work</span></div><div><b>£0</b><span>call-out fee for quotes</span></div>
+ <div><b>15+</b><span id="yrs">years on the tools</span></div><div><b>24h</b><span>quote turnaround</span></div><div><b id="g1">12 mo</b><span id="g2">guarantee on all work</span></div><div><b>£0</b><span id="fee">call-out fee for quotes</span></div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
  <h2>How it works</h2>
  <p class="lead">Three steps, no surprises on the invoice.</p>
  <ol class="steps">
-  <li><h3>Tell us the job</h3><p>Use the form or call. A couple of photos help us quote faster.</p></li>
+  <li><h3 id="step1h">Tell us the job</h3><p id="step1">Use the form or call. A couple of photos help us quote faster.</p></li>
   <li><h3>Get a fixed quote</h3><p>Within 24 hours, in writing. The price you see is the price you pay.</p></li>
-  <li><h3>We do the work</h3><p>On the agreed day, tidy and certified. You get the paperwork by email.</p></li>
+  <li><h3 id="step3h">We do the work</h3><p id="step3">On the agreed day, tidy and certified. You get the paperwork by email.</p></li>
  </ol>
 </div></section>
 
@@ -155,36 +155,96 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="faq"><div class="wrap two">
  <div><h2>Common questions</h2><p class="lead">Not here? Call us, we are happy to talk it through.</p></div>
  <div>
-  <details open><summary>Do you charge for quotes?</summary><p>No. Quotes are free and there is no call-out fee to come and look at a job.</p></details>
-  <details><summary>How soon can you come?</summary><p>Small jobs are usually done within a week. Emergencies such as no power are seen the same day where possible.</p></details>
-  <details><summary>Will I get a certificate?</summary><p>Yes. All notifiable work is certified and you receive the certificate by email.</p></details>
-  <details><summary>Do you work for landlords and businesses?</summary><p>Yes. We carry out electrical safety reports (EICR), PAT testing and maintenance for landlords, shops and offices.</p></details>
+  <details open><summary>Do you charge for quotes?</summary><p id="faq1a">No. Quotes are free and there is no call-out fee to come and look at a job.</p></details>
+  <details><summary>How soon can you come?</summary><p id="faqsoon">Small jobs are usually done within a week. Emergencies such as no power are seen the same day where possible.</p></details>
+  <details><summary id="faq3q">Will I get a certificate?</summary><p id="faq3a">Yes. All notifiable work is certified and you receive the certificate by email.</p></details>
+  <details><summary id="faq4q">Do you work for landlords and businesses?</summary><p id="faq4a">Yes. We carry out electrical safety reports (EICR), PAT testing and maintenance for landlords, shops and offices.</p></details>
  </div>
 </div></section>
 
 <section class="band" id="quote" style="background:#efece3"><div class="wrap two">
  <div>
   <h2>Get a free quote</h2>
-  <p class="lead" style="margin-bottom:14px">Tell us about the job and we reply within 24 hours.</p>
+  <p class="lead" id="quotelead" style="margin-bottom:14px">Tell us about the job and we reply within 24 hours.</p>
   <a class="tel" href="tel:01134960148" data-phone="" data-phone-hide>0113 496 0148</a>
-  <ul class="hours"><li><span>Mon to Fri</span><span>7:30 to 18:00</span></li><li><span>Saturday</span><span>8:00 to 13:00</span></li><li><span>Emergencies</span><span>24 hours</span></li></ul>
+  <ul class="hours"><li><span>Mon to Fri</span><span>7:30 to 18:00</span></li><li><span>Saturday</span><span>8:00 to 13:00</span></li><li><span id="urgl">Emergencies</span><span id="urg">24 hours</span></li></ul>
  </div>
  <form id="qf">
   <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
-  <div class="row2"><label>Postcode<input name="postcode" required autocomplete="postal-code"></label><label>Type of job<select name="job"><option>Fault or repair</option><option>Fuse board upgrade</option><option>EV charger</option><option>Rewire</option><option>Lighting</option><option>Safety report (EICR)</option><option>Something else</option></select></label></div>
-  <label>What needs doing?<textarea name="msg" rows="3" placeholder="e.g. Kitchen sockets keep tripping"></textarea></label>
+  <div class="row2"><label>Postcode<input name="postcode" required autocomplete="postal-code"></label><label>Type of job<select name="job" id="job"><option>Fault or repair</option><option>Fuse board upgrade</option><option>EV charger</option><option>Rewire</option><option>Lighting</option><option>Safety report (EICR)</option><option>Something else</option></select></label></div>
+  <label>What needs doing?<textarea id="msg" name="msg" rows="3" placeholder="e.g. Kitchen sockets keep tripping"></textarea></label>
   <button class="btn" type="submit">Send my request</button>
   <div class="ok" id="ok" hidden role="status">Thanks. This is a demo, so nothing was sent. On a real site this lands in your inbox and the customer gets a confirmation.</div>
  </form>
 </div></section>
 </main>
-<footer><div class="wrap"><div><b>Brightside Electric</b> · <span data-local>22 Otley Road, </span>Leeds</div><div>hello@brightside-electric.example · Demo website by <a href="/">Owlbook</a></div></div></footer>
+<footer><div class="wrap"><div><b>Brightside Electric</b> · <span data-local>22 Otley Road, </span>Leeds</div><div><span id="mail">hello@brightside-electric.example</span> · Demo website by <a href="/">Owlbook</a></div></div></footer>
 <script>{
 const I={fault:'<circle cx="13" cy="13" r="9" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M13 8v6M13 17.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',board:'<rect x="4" y="5" width="18" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 10v6M13 10v6M17 10v6" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>',ev:'<rect x="6" y="4" width="10" height="18" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9l-2.5 4h3L10 17" stroke="#ffd23f" stroke-width="2" fill="none"/><path d="M16 12h3v6a1.5 1.5 0 0 0 3 0" stroke="#fff" stroke-width="2" fill="none"/>',wire:'<path d="M4 20c6 0 4-14 9-14s3 14 9 14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="4" cy="20" r="2" fill="#ffd23f"/><circle cx="22" cy="20" r="2" fill="#ffd23f"/>',light:'<path d="M13 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 13 3z" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M10 22h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',report:'<rect x="5" y="3" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l3 3 5-6" stroke="#ffd23f" stroke-width="2.4" fill="none"/>'};
-const S=[['fault','Fault finding and repairs','Tripping circuits, dead sockets and flickering lights traced and fixed.','From £75'],['board','Fuse board upgrades','Old fuse boxes replaced with modern consumer units and surge protection.','From £480'],['ev','EV charger installation','Home and workplace chargers fitted, tested and registered.','From £850'],['wire','Rewires','Full and partial rewires for houses, flats and extensions.','Quoted per home'],['light','Lighting','Downlights, outdoor and garden lighting, smart switches.','From £120'],['report','Safety reports (EICR)','Landlord and homebuyer electrical safety reports.','From £160']];
+let S=[['fault','Fault finding and repairs','Tripping circuits, dead sockets and flickering lights traced and fixed.','From £75'],['board','Fuse board upgrades','Old fuse boxes replaced with modern consumer units and surge protection.','From £480'],['ev','EV charger installation','Home and workplace chargers fitted, tested and registered.','From £850'],['wire','Rewires','Full and partial rewires for houses, flats and extensions.','Quoted per home'],['light','Lighting','Downlights, outdoor and garden lighting, smart switches.','From £120'],['report','Safety reports (EICR)','Landlord and homebuyer electrical safety reports.','From £160']];
+/* Same page, other trades: ?t=plumber|roofer|painter|landscaper|auto|detailing|hvac|restoration|accountant|general
+   (personal previews only, so with ?b=). No t= or an unknown one keeps the electrician. Icons are drawn on a 26x26 grid. */
+Object.assign(I,{
+ drop:'<path d="M13 3c4 5 6.5 8.2 6.5 12a6.5 6.5 0 0 1-13 0C6.5 11.2 9 8 13 3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 15.5a3 3 0 0 0 3 3" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ roof:'<path d="M3 14L13 5l10 9" fill="none" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 13v8h14v-8" fill="none" stroke="#fff" stroke-width="2"/>',
+ brush:'<rect x="4" y="4" width="16" height="7" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 7h2.5v6H13v3" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 16v6" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"/>',
+ leaf:'<path d="M5 20C4 10 11 5 22 5c0 11-6 17-15 15z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 22L15 12" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 17v-4l3-6h12l3 6v4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 12.5h16" stroke="#fff" stroke-width="2"/><circle cx="8.5" cy="19" r="2.5" fill="#ffd23f"/><circle cx="17.5" cy="19" r="2.5" fill="#ffd23f"/>',
+ flame:'<path d="M13 3c1 5 6 6.5 6 12a6 6 0 0 1-12 0c0-3 2-4 2.5-6.5C11.5 9.5 13 7 13 3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="16" r="2.5" fill="#ffd23f"/>',
+ doc:'<path d="M6 3h10l4 4v16H6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M10 12h6M10 16.5h6" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/>',
+ tick:'<circle cx="13" cy="13" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13.5l3 3 5.5-6" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ clock:'<circle cx="13" cy="13" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 8v5.5l3.5 2" fill="none" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/>'});
+/* mark: one-colour 30x30 glyph for the logo and the hero */
+const MARK={drop:'M15 5c4 5 7 8.5 7 12.5a7 7 0 0 1-14 0C8 13.5 11 10 15 5z',roof:'M4 16L15 6l11 10h-4v8H8v-8z',brush:'M7 6h14v6H7zM13 12h4v4h-4zM12.5 16h5v9h-5z',leaf:'M7 23C5 12 13 7 25 6c0 12-7 19-16 16l-2 3z',car:'M5 20v-5l3-7h14l3 7v5h-3a2.5 2.5 0 0 1-5 0h-4a2.5 2.5 0 0 1-5 0zM10 10.5L8.5 14h13L20 10.5z',flame:'M15 4c1 6 7 7.5 7 14a7 7 0 0 1-14 0c0-3.5 2.5-5 3-7.5C13 11.5 15 9 15 4z',doc:'M8 5h10l4 4v16H8zM11 13v2h8v-2zM11 18v2h8v-2z',tick:'M6 16l3-3 4 4 9-9 3 3-12 12z'};
+const TRADES={
+ plumber:{m:'drop',title:'Local plumbers',h:['Plumbing work, done','right the first time.'],p:'Leaks, bathrooms, boilers and blocked drains for homes and small businesses across Leeds. Fixed quotes, tidy work, no mess left behind.',lead:'From a dripping tap to a full bathroom. Every job gets a written, fixed quote before we start.',
+  s:[['drop','Leaks and repairs','Dripping taps, burst pipes and running toilets found and fixed.','From £75'],['flame','Boilers and heating','Repairs, servicing and replacements, with clear advice on what is worth fixing.','From £90'],['tick','Bathrooms','Full bathroom fitting, from the first pipe to the last tile.','Quoted per room'],['fault','Blocked drains','Sinks, showers and outside drains cleared, and the cause found.','From £85'],['roof','Kitchens and appliances','Sinks, dishwashers and washing machines connected and tested.','From £80'],['clock','Emergency call-outs','No water or a bad leak? We come the same day where possible.','From £120']],
+  soon:'Small jobs are usually done within a week. Emergencies such as a burst pipe are seen the same day where possible.',q3:['Do you guarantee your work?','Yes. All our work has a 12-month guarantee, and we come back free if something we fitted is not right.'],q4:'Yes. We look after rentals, shops and offices, with one contact and clear invoices.',ph:'e.g. Kitchen sink is leaking underneath'},
+ roofer:{m:'roof',title:'Local roofers',h:['Roofing work, done','right the first time.'],p:'Leaks, new roofs, flat roofs and gutters for homes and small businesses across Leeds. Fixed quotes, tidy work, photos of every repair.',lead:'From one slipped tile to a whole new roof. Every job gets a written, fixed quote before we start.',
+  s:[['drop','Leak repairs','The cause found, not only the damp patch covered up.','From £120'],['roof','New roofs','Old roof off, new roof on, with the site left clean every evening.','Quoted per roof'],['tick','Flat roofs','Garages, extensions and porches sealed with modern materials.','From £650'],['leaf','Gutters','Cleaned, repaired or replaced so water goes where it should.','From £80'],['fault','Storm damage','Made safe quickly, then repaired properly.','From £150'],['doc','Roof inspections','A written report with photos and honest advice.','From £95']],
+  soon:'Small repairs are usually done within a week. Active leaks are seen first, weather permitting.',q3:['Do you guarantee your work?','Yes. Repairs have a 12-month guarantee, and new roofs have a longer one in writing.'],q4:'Yes. We repair and maintain roofs for landlords, shops and offices.',ph:'e.g. Damp patch on the bedroom ceiling'},
+ painter:{m:'brush',title:'Local painters',h:['Painting work, done','right the first time.'],p:'Inside and outside painting for homes and businesses across Leeds. Careful prep, clean edges and a fixed quote before we open a tin.',lead:'From one bedroom to a whole building. Every job gets a written, fixed quote before we start.',
+  s:[['brush','Interior painting','Walls, ceilings and trim, with floors and furniture covered.','From £250 a room'],['roof','Exterior painting','Washed, scraped, primed and painted to last through the weather.','Quoted per home'],['tick','Commercial painting','Shops, offices and larger buildings, evenings and weekends if needed.','Quoted per job'],['fault','Prep and repairs','Cracks filled, plaster patched and stains sealed before we paint.','From £90'],['doc','Cabinets and doors','Sprayed or brushed for a smooth, hard finish.','From £180'],['leaf','Decks and fences','Cleaned, stained and sealed.','From £200']],
+  soon:'Most rooms are booked within two weeks. Outside work depends on the weather, and we tell you early if a day has to move.',q3:['Do I need to move my furniture?','Only small and fragile things. We move and cover the rest, and put it back when the paint is dry.'],q4:'Yes. We paint rentals between tenants, shops and offices, outside opening hours if that helps.',ph:'e.g. Living room and hallway, two coats'},
+ landscaper:{m:'leaf',title:'Local lawn care and landscaping',h:['Lawns and gardens, done','right the first time.'],p:'Mowing, planting, patios and clean-ups for homes and small businesses across Leeds. Fixed quotes, a regular crew and a tidy finish.',lead:'From a weekly mow to a full landscaping project. Every job gets a written, fixed quote before we start.',
+  s:[['leaf','Lawn mowing','Weekly or every two weeks, edged and blown clean.','From £40 a visit'],['tick','Planting and beds','Beds dug, planted and mulched with plants that suit your soil.','From £180'],['roof','Patios and paths','Stone, gravel and paving laid level and drained properly.','Quoted per job'],['fault','Trees and hedges','Trimmed, shaped or removed, with everything taken away.','From £120'],['drop','Watering systems','Sprinklers and drip lines fitted, repaired and set for the season.','From £150'],['clock','Seasonal clean-ups','Leaves, branches and beds cleared in spring and autumn.','From £140']],
+  soon:'Regular mowing usually starts within a week. Bigger projects get a start date with the quote.',q3:['Do I need to be home?','No. Leave the gate open and we send you a photo when the work is done.'],q4:'Yes. We look after rentals, shops and offices on a regular schedule with one monthly invoice.',ph:'e.g. Front and back lawn, every two weeks',yrs:'years in the business',fee:'to come and give a quote'},
+ auto:{m:'car',title:'Local auto repair',h:['Car repairs, done','right the first time.'],p:'Servicing, brakes, diagnostics and tyres for drivers across Leeds. Clear prices, honest advice and no work without your OK.',lead:'From an oil change to a full engine repair. You approve the price before we start.',garage:1,
+  s:[['drop','Oil and servicing','Oil, filters and a full check, with a list of what can wait.','From £60'],['tick','Brakes','Pads, discs and fluid checked, replaced and road-tested.','From £140'],['fault','Diagnostics','Warning lights read and explained in plain words.','From £50'],['car','Tyres and alignment','Fitted, balanced and lined up so they wear evenly.','From £70'],['clock','Engine and gearbox','Repairs and replacements with a written price first.','Quoted per job'],['leaf','Air conditioning','Checked for leaks, recharged and repaired.','From £85']],
+  soon:'Most cars are seen within a few days. If yours is not safe to drive, call us and we fit you in.',q3:['Do you guarantee your work?','Yes. Parts and labour have a 12-month guarantee.'],q4q:'Do you look after company vehicles?',q4:'Yes. We service vans and small fleets, with reminders and one monthly invoice.',how:['Tell us the problem','Use the form or call. Tell us the make, the year and what you noticed.'],s3:'On the agreed day. We call you before any extra work and explain what we did.',ph:'e.g. Squeaking when I brake, 2016 Honda Civic',fee:'charge for a written quote',pick:'We fix the car'},
+ detailing:{m:'car',title:'Local car detailing',h:['Car detailing, done','right the first time.'],p:'Washes, interiors, polishing and protection for drivers across Leeds. Clear package prices, and we can come to you.',lead:'From a quick wash to a full detail. You see the price before we start.',garage:1,
+  s:[['drop','Wash and wax','Hand wash, dry and wax, wheels and windows included.','From £50'],['tick','Interior detail','Seats, carpets, dash and vents cleaned by hand.','From £90'],['car','Full detail','Inside and outside, the closest thing to new.','From £160'],['brush','Paint correction','Swirls and light scratches polished out.','From £250'],['roof','Coatings','Long-lasting protection that keeps dirt from sticking.','From £400'],['clock','Regular plans','Every two weeks or monthly, at a lower price per visit.','From £45 a visit']],
+  soon:'Most cars are booked within a week, weekends included.',q3:['Do you come to me?','Yes. We bring everything with us. We only need room to open the doors.'],q4q:'Do you clean company vehicles?',q4:'Yes. We look after vans and small fleets with one monthly invoice.',how:['Tell us about the car','Use the form or call. Make, size and a photo help us quote faster.'],s3:'On the agreed day. We walk around the car with you when it is done.',ph:'e.g. Full detail for a mid-size SUV, dog hair in the back',yrs:'years of detailing',fee:'charge for a quote',pick:'We clean the car'},
+ hvac:{m:'flame',title:'Local heating and cooling',h:['Heating and cooling, done','right the first time.'],p:'Repairs, new systems and yearly check-ups for homes and small businesses across Leeds. Fixed quotes, tidy work and clear advice.',lead:'From a noisy fan to a whole new system. Every job gets a written, fixed quote before we start.',
+  s:[['flame','Heating repairs','No heat or strange noises, found and fixed.','From £90'],['leaf','Air conditioning','Repairs, recharges and new units, sized for your rooms.','From £90'],['tick','New systems','Clear options, a fixed price and a clean installation.','Quoted per home'],['clock','Yearly check-ups','Cleaned, tested and tuned before the season starts.','From £80'],['drop','Air quality','Filters, ducts and humidity sorted.','From £110'],['fault','Emergency call-outs','No heat in winter? You go to the front of the line.','From £130']],
+  soon:'Small jobs are usually done within a week. No heat in winter is seen the same day where possible.',q3:['Do you guarantee your work?','Yes. Our work has a 12-month guarantee, on top of the maker\'s warranty on new units.'],q4:'Yes. We maintain systems for landlords, shops and offices, with reminders before each season.',ph:'e.g. Upstairs stays cold, system is about 12 years old'},
+ restoration:{m:'drop',title:'Fire and water damage repair',h:['Damage cleaned up, done','right the first time.'],p:'Water, fire, smoke and mold clean-up for homes and small businesses across Leeds. Fast response, careful drying and a clear written plan.',lead:'From a wet carpet to a full rebuild. You get a written plan and price before the work starts.',
+  s:[['drop','Water damage','Water out, everything dried and checked with meters.','Quoted per job'],['flame','Fire and smoke','Soot and smell removed, and what can be saved is saved.','Quoted per job'],['leaf','Mold removal','The cause fixed first, then the mold removed safely.','Quoted per job'],['roof','Repairs and rebuild','Walls, floors and ceilings put back, by one team.','Quoted per job'],['tick','Contents cleaning','Furniture and belongings cleaned, listed and stored.','Quoted per job'],['doc','Insurance paperwork','Photos, readings and a report your insurer can use.','Included']],
+  soon:'Emergencies are answered day and night. We aim to be with you the same day.',q3:['Do you work with my insurance?','Yes. We take photos and readings from the first day and send your insurer a clear report.'],q4:'Yes. We help landlords, shops and offices get open again quickly.',ph:'e.g. Washing machine leaked, hallway floor is wet',yrs:'years of experience',fee:'charge for the first visit'},
+ accountant:{m:'doc',title:'Local accountants',h:['Your books, done','right the first time.'],p:'Bookkeeping, payroll, tax and new business setup for small companies across Leeds. Fixed monthly prices and answers in plain words.',lead:'From your first invoice to year end. You know the price before we start.',
+  s:[['doc','Bookkeeping','Your books kept up to date every month.','From £120 a month'],['clock','Payroll','Staff paid correctly and on time, with the filings done.','From £50 a month'],['tick','Tax returns','Prepared, checked and filed before the deadline.','From £150'],['roof','New business setup','Registration, accounts and a simple checklist for month one.','From £200'],['fault','Catch-up work','Behind on the books? We sort the box of receipts.','Quoted per job'],['leaf','Advice','A call before big decisions, not only at year end.','Included']],
+  badges:['Fixed prices','Answers within a day','Your data kept private'],steps:'Three steps, no surprises on the invoice.',soon:'New clients usually start within a week. If a deadline is close, tell us and we look at it first.',how:['Tell us what you need','Use the form or call. A few lines about your business are enough.'],s3:'Every month, on time. You get a short summary you can actually read.',pick:'We do the paperwork',q1:'No. The first call is free, and you get a fixed price in writing.',q3:['Can you take over from my current accountant?','Yes. We ask them for the files and handle the switch for you.'],q4q:'Do you work with brand new businesses?',q4:'Yes. We help you register, choose simple software and get paid from the first month.',ph:'e.g. New company, two employees, need payroll',yrs:'years with small businesses',g:['1','person who knows your business'],fee:'for the first call',hours:['Evenings','By appointment'],lead2:'Tell us about your business and we reply within 24 hours.'},
+ general:{m:'tick',title:'Local home services',h:['Work around your home, done','right the first time.'],p:'Repairs, upkeep and bigger projects for homes and small businesses across Leeds. Fixed quotes, tidy work and people who turn up on time.',lead:'From a small repair to a big project. Every job gets a written, fixed quote before we start.',
+  s:[['fault','Repairs','Small problems fixed before they become big ones.','From £60'],['clock','Regular upkeep','A visit every month or season, so nothing is forgotten.','From £50 a visit'],['tick','Installations','Fitted, tested and explained before we leave.','From £80'],['roof','Bigger projects','One plan, one price and one person to call.','Quoted per job'],['doc','Inspections and advice','An honest look at what needs doing now and what can wait.','From £50'],['leaf','Clean-ups','Everything cleared and taken away.','From £90']],
+  soon:'Small jobs are usually done within a week. Urgent problems are seen first.',q3:['Do you guarantee your work?','Yes. All our work has a 12-month guarantee.'],q4:'Yes. We work for landlords, shops and offices, with one contact and clear invoices.',ph:'e.g. A few small repairs before we sell the house'}};
+const Q=new URLSearchParams(location.search),TK=(Q.get('t')||'').toLowerCase(),tr=(Q.get('b')||'').trim()&&Object.hasOwn(TRADES,TK)?TRADES[TK]:null;
+if(tr){const $=x=>document.getElementById(x),put=(x,v)=>{if(v)$(x).textContent=v};
+ document.title='Brightside Electric | '+tr.title+' (demo business site by Owlbook)';
+ put('h1a',tr.h[0]);put('h1b',tr.h[1]);put('herop',tr.p);put('svclead',tr.lead);put('faqsoon',tr.soon);
+ put('faq3q',tr.q3[0]);put('faq3a',tr.q3[1]);put('faq4q',tr.q4q);put('faq4a',tr.q4);put('faq1a',tr.q1);
+ put('step3',tr.s3||'On the agreed day, and tidy when we leave. You get the paperwork by email.');
+ if(tr.how){put('step1h',tr.how[0]);put('step1',tr.how[1])}put('step3h',tr.pick);
+ put('yrs',tr.yrs);put('fee',tr.fee);if(tr.g){put('g1',tr.g[0]);put('g2',tr.g[1])}if(tr.hours){put('urgl',tr.hours[0]);put('urg',tr.hours[1])};put('quotelead',tr.lead2);
+ if(tr.badges)$('badges').innerHTML=tr.badges.map(x=>`<span>${x}</span>`).join('');
+ $('mail').textContent='hello@yourbusiness.example';$('msg').placeholder=tr.ph;
+ $('job').innerHTML=tr.s.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Something else</option>';
+ $('charger').remove();$('logomark').setAttribute('d',MARK[tr.m]);$('logomark').setAttribute('fill-rule','evenodd');
+ $('housemark').setAttribute('d',MARK[tr.m]);$('housemark').setAttribute('fill-rule','evenodd');$('housemark').setAttribute('transform','translate(225 145)');
+ if(tr.garage)$('front').innerHTML='<rect x="140" y="225" width="200" height="135" rx="6" fill="#ffd23f"/><path d="M140 252h200M140 279h200" stroke="#223a6b" stroke-width="4"/><path d="M172 345v-24l16-28h104l16 28v24z" fill="#0f1d3a"/><path d="M190 319l9-17h82l9 17z" fill="#fff"/><circle cx="196" cy="347" r="13" fill="#0a142a" stroke="#fff" stroke-width="4"/><circle cx="284" cy="347" r="13" fill="#0a142a" stroke="#fff" stroke-width="4"/>';
+ S=tr.s}
 document.getElementById('svc').innerHTML=S.map(s=>`<div class="s"><div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></div>`).join('');
 document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
 }</script>
-<script>window.OWL_DEMO={name:"Brightside Electric",city:["Leeds city centre","Leeds"],us:[["£","$"],["Postcode","ZIP code"],["Fuse board upgrades","Panel upgrades"],["Fuse board upgrade","Panel upgrade"],["fuse boxes replaced with modern consumer units","fuse boxes and old panels replaced with modern breaker panels"],["fuse boards","panel upgrades"],["Safety reports (EICR)","Safety inspections"],["Safety report (EICR)","Safety inspection"],["electrical safety reports (EICR), PAT testing and maintenance","electrical safety inspections and maintenance"],["Landlord and homebuyer electrical safety reports.","Electrical safety inspections for landlords and home buyers."]]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Brightside Electric",city:["Leeds city centre","Leeds"],us:[["£","$"],["All notifiable work is certified and you receive the certificate by email.","We arrange the permit and the inspection, and you get the paperwork by email."],["Boiler","Water heater"],["boiler","water heater"],["Dripping taps","Dripping faucets"],["dripping tap","dripping faucet"],["open a tin","open a can"],["discs","rotors"],["gearbox","transmission"],["labour","labor"],["spring and autumn","spring and fall"],["tyres","tires"],["Tyres","Tires"],["Postcode","ZIP code"],["Fuse board upgrades","Panel upgrades"],["Fuse board upgrade","Panel upgrade"],["fuse boxes replaced with modern consumer units","fuse boxes and old panels replaced with modern breaker panels"],["fuse boards","panel upgrades"],["Safety reports (EICR)","Safety inspections"],["Safety report (EICR)","Safety inspection"],["electrical safety reports (EICR), PAT testing and maintenance","electrical safety inspections and maintenance"],["Landlord and homebuyer electrical safety reports.","Electrical safety inspections for landlords and home buyers."]]}</script><script src="../personalize.js"></script>
 </body>
 </html>

@@ -116,7 +116,7 @@ footer b{font-family:"Big Shoulders Display",sans-serif;font-size:22px}
 <div class="disc">Demo website by <a href="/" style="color:inherit">Owlbook</a> · the shop, prices and contact details are made up</div>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><i></i>Harbour Cuts</a>
-  <nav><a href="#services">Prices</a><a href="#team">Barbers</a><a href="#visit">Find us</a></nav><div class="hcta"><span>020 7946 0142</span><a class="btn" href="#book">Book now</a></div>
+  <nav><a href="#services">Prices</a><a href="#team">Barbers</a><a href="#visit">Find us</a></nav><div class="hcta"><span data-phone="" data-phone-hide>020 7946 0142</span><a class="btn" href="#book">Book now</a></div>
 </div></header>
 
 <main id="top">
@@ -201,7 +201,7 @@ footer b{font-family:"Big Shoulders Display",sans-serif;font-size:22px}
 <section class="band" id="visit"><div class="wrap info">
   <div><h3>Find us</h3><p style="margin:0"><span data-local>14 Harbour Lane<br></span>London E1<br>2 minutes from the station</p></div>
   <div><h3>Opening hours</h3><div class="hours" id="hrs"></div></div>
-  <div><h3>Contact</h3><p style="margin:0">Phone: 020 7946 0142<br>Email: hello@harbourcuts.example<br>Walk-ins welcome when a chair is free</p></div>
+  <div><h3>Contact</h3><p style="margin:0"><span data-phone-only>Phone: <span data-phone="">020 7946 0142</span><br></span>Email: hello@harbourcuts.example<br>Walk-ins welcome when a chair is free</p></div>
 </div></section>
 </main>
 
@@ -314,6 +314,6 @@ $('fab').addEventListener('click',()=>{const c=$('chat');c.hidden=!c.hidden;if(!
 $('x').addEventListener('click',()=>{$('chat').hidden=true});
 }</script>
 
-<script>window.OWL_DEMO={name:"Harbour Cuts",city:["London E1"],tel:"020 7946 0142",us:[["£","$"]]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Harbour Cuts",city:["London E1"],tel:"020 7946 0142",noTel:[["Call 020 7946 0142 and we will","Leave your number and we will"],["Leave your number here or call 020 7946 0142 to plan it.","Leave your number here and we will plan it with you."],["or call 020 7946 0142. Please","or ask here in the chat. Please"],["You can call us on 020 7946 0142 (Mon–Sat), or type your mobile number here","Type your mobile number here"],["Call us on 020 7946 0142 (Mon–Sat), or type your mobile number here","Type your mobile number here"]],us:[["£","$"]]}</script><script src="../personalize.js"></script>
 </body>
 </html>

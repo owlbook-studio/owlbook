@@ -135,7 +135,7 @@ footer{padding-block:28px;font-size:14px;color:var(--mute);text-align:center}
  <div><h3>Easy returns</h3><p>Not right? Send it back within 30 days for a full refund.</p></div>
 </div></section>
 </main>
-<footer>Marlow Clay · 14 Kiln Lane, Bristol · hello@marlowclay.example · Demo website by <a href="/">Owlbook</a></footer>
+<footer>Marlow Clay · <span data-local>14 Kiln Lane, </span>Bristol · hello@marlowclay.example · Demo website by <a href="/">Owlbook</a></footer>
 
 <div class="shade" id="shade" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-label="Your cart" aria-modal="true">
@@ -207,6 +207,6 @@ $('pay').onclick=()=>{$('paymsg').hidden=false};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);$('modal').hidden=true}});
 draw();
 }</script>
-<script>window.OWL_DEMO={name:"Marlow Clay",city:["Bristol"],us:[["£","$"]]}</script><script src="../personalize.js"></script>
+<script>window.OWL_DEMO={name:"Marlow Clay",city:["Bristol"],noCity:[["our Bristol studio","our own studio"]],us:[["£","$"],["UK delivery","US delivery"]]}</script><script src="../personalize.js"></script>
 </body>
 </html>
