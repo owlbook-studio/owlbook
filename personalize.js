@@ -53,6 +53,7 @@
    var foot=el('div','position:fixed;left:12px;bottom:12px;z-index:19;max-width:calc(100% - 24px);background:#2b2170;color:#fff3d1;font:600 13.5px/1.35 system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;flex-wrap:wrap');
    foot.appendChild(el('span','','Demo site by Owlbook. Want one like it?'));
    var go=el('a',BTN+'background:#ff6a4d;color:#fff','Free preview');go.href='https://getowlbook.com/?from='+encodeURIComponent(kind)+'#contact';
+   if(q.get('from')==='barbers')go.href='/barbers/#start'; // came from the barbershop plan page: keep that plan
    var x=el('button','background:none;border:0;color:#fff3d1;font:700 16px system-ui;cursor:pointer;padding:2px 6px','×');x.setAttribute('aria-label','Hide');x.onclick=function(){foot.remove()};
    foot.appendChild(go);foot.appendChild(x);document.body.appendChild(foot);
    // never cover the demo's own chat button (.fab): on narrow screens lift the bar above it
